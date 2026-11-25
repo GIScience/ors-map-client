@@ -11,7 +11,7 @@
  */
 
 const defaultMapSettings = {
-  apiBaseUrl: 'https://api.openrouteservice.org',
+  apiBaseUrl: 'https://api.heigit.org',
   saveToLocalStorage: true,
   elevationProfile: true,
   apiKey: null,

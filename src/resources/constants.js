@@ -5,18 +5,18 @@ const constants = {
   publicEndpoints: {
     directions: 'pdirections',
     isochrones: 'pisochrones',
-    geocodeSearch: 'pgeocode/search',
-    autocomplete: 'pgeocode/autocomplete',
+    geocodeSearch: 'pelias/v1/search',
+    autocomplete: 'pelias/v1/autocomplete',
     pois: 'ppois',
-    reverseGeocode: 'pgeocode/reverse'
+    reverseGeocode: 'pelias/v1/reverse'
   },
   endpoints: {
     directions: 'directions',
     isochrones: 'isochrones',
-    geocodeSearch: 'geocode/search',
-    autocomplete: 'geocode/autocomplete',
+    geocodeSearch: 'pelias/v1/search',
+    autocomplete: 'pelias/v1/autocomplete',
     pois: 'pois',
-    reverseGeocode: 'geocode/reverse'
+    reverseGeocode: 'pelias/v1/reverse'
   },
   roundTripFilterName: 'round_trip',
   avoidPolygonsFilterName: 'avoid_polygons',

@@ -57,11 +57,11 @@ const routeData = {
       }
     } else {
       switch (endpoint) {
-        case '/geocode/search':
-        case '/geocode/autocomplete':
-        case '/geocode/search/structured':
+        case '/pelias/v1/search':
+        case '/pelias/v1/autocomplete':
+        case '/pelias/v1/search/structured':
           return 'geocodeSearch'
-        case '/geocode/reverse':
+        case '/pelias/v1/reverse':
           return 'geocodeReverse'
         case '/isochrones':
           return 'isochrones'
