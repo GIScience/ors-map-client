@@ -7,6 +7,7 @@
           v-model="model.placeName"
           clearable
           :variant="box ? 'filled' : 'underlined'"
+          :density="box ? 'default' : 'compact'"
           :hide-details="hideDetails"
           :hint="hint"
           :persistent-hint="!hideDetails"

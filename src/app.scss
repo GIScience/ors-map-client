@@ -1,5 +1,48 @@
 html {
   overflow: hidden;
+  /* The Vuetify sizes (rem) scale with the root font size */
+  font-size: 14px;
+}
+
+@layer vuetify-core.reset {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer vuetify-core.base {
+  a {
+    color: rgb(var(--v-theme-primary));
+  }
+  p {
+    margin-bottom: 16px;
+  }
+}
+
+@layer vuetify-overrides {
+  .v-expansion-panel-title,
+  .v-expansion-panel--active > .v-expansion-panel-title {
+    min-height: 48px;
+    padding: 12px 24px;
+  }
+  .v-expansion-panel-text__wrapper {
+    padding: 0;
+  }
+  .v-dialog > .v-overlay__content {
+    max-height: 90%;
+    overflow-y: auto;
+  }
+}
+
+/* static/css/material-icons.css sets a fixed size, let Vuetify size its icons (layered css) */
+.v-icon.material-icons {
+  font-size: revert-layer;
+}
+
+/* Icons inside buttons keep their regular size */
+.v-btn .v-icon {
+  --v-icon-size-multiplier: 1;
 }
 
 /* Set the app default global progress bar component position */

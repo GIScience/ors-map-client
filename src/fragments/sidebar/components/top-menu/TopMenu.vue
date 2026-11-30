@@ -1,5 +1,5 @@
 <template>
-  <v-row no-gutters class="top-menu">
+  <v-row no-gutters class="top-menu flex-nowrap">
     <v-col sm="4" v-if="$mdAndUpResolution">
       <v-btn class="no-padding" v-if="$mdAndUpResolution"
         variant="text" @click="settingsClicked"
@@ -13,8 +13,8 @@
     <v-col v-if="!$mdAndUpResolution">
       <floating-menu show-settings :open-on-hover="false" class="no-padding"></floating-menu>
     </v-col>
-    <v-col sm="4">
-      <v-btn variant="text" class="no-padding" v-if="$mdAndDownResolution" @click="toggleSidebarIsPinned()">
+    <v-col sm="4" v-if="$mdAndDownResolution">
+      <v-btn variant="text" class="no-padding" @click="toggleSidebarIsPinned()">
         <v-icon :title="$t('topMenu.pinSidebar')" :size="$lowResolution ? 28 : undefined"
           :color="isPinned ? 'primary': 'dark'">
           lock</v-icon>

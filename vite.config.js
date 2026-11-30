@@ -20,7 +20,7 @@ const appEnv = {
 
 export default defineConfig({
   plugins: [
-    vue(),
+    vue({ template: { compilerOptions: { whitespace: 'preserve' } } }),
     vuetify({
       // the app has its own v-click-outside directive (src/directives/click-outside.js)
       autoImport: { ignore: ['ClickOutside'] },

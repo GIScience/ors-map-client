@@ -1,5 +1,7 @@
 // Leaflet must be loaded first: its plugins expect the global `L`
 import 'leaflet'
+// The Vuetify styles declare the order of the css layers, so they must come before any component css
+import 'vuetify/styles'
 import AppLoader from '@/app-loader'
 import AppRootComponent from '@/App.vue'
 import {EventBus} from '@/common/event-bus'

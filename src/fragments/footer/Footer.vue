@@ -2,7 +2,7 @@
   <v-footer theme="dark"
   :style="{'margin-top':'-' + $store.getters.footerHeight + 'px'}"
   :height="$store.getters.footerHeight">
-      <div class="d-flex flex-column justify-center flex-wrap footer-content">
+      <div class="d-flex flex-column align-center justify-center flex-wrap w-100">
         <span><a :style="linkColor" target="_blank" href="https://github.com/GIScience/ors-map-client">v{{ appVersion }}</a>&nbsp;|&nbsp;© {{currentYear}} <strong>{{footerMainSiteName}}</strong></span>
         <div>{{ $t('global.developedByIntro') }}
             <a :style="linkColor" target="_blank" :title="$t('global.developedBy')" :href="footerLink">{{ $t('global.developedBy') }}</a>

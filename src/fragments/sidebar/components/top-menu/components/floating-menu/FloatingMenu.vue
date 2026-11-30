@@ -1,7 +1,7 @@
 <template>
   <v-menu v-if="menuItemsReady" class="info-menu" :open-on-hover="openOnHover" :open-on-click="!openOnHover" location="bottom" :offset="-10" attach="body">
     <template #activator="{ props }">
-      <v-btn v-bind="props" class="no-padding pl2 pr2" variant="text" @click="menuClicked"
+      <v-btn v-bind="props" class="info-menu-activator no-padding pl2 pr2" variant="text" @click="menuClicked"
         v-smart-tooltip="{show: showSettingsTooltip, text: $t('floatingTopMenu.settingsTooltip'), position: 'bottom', dark: true, showOnce: true, name: 'settingsTooltip'}">
         <v-icon>{{showSettings ? 'more_vert' : 'info'}}</v-icon>
       </v-btn>
