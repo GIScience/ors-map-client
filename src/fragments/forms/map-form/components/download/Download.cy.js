@@ -39,11 +39,12 @@ describe('<Download />', () => {
     store.commit('mapSettings',{
       apiKey: 'test',
       apiBaseUrl: mockUrl,
+      healRouteApiUrl: mockUrl,
       endpoints: {
         directions: '/directions'
       }
     })
-    cy.intercept(`${mockUrl}/v2/directions/*/*`, (req) => {
+    cy.intercept(`${mockUrl}/ors/v2/directions/*/*`, (req) => {
       req.reply({
         statusCode: 200,
         body: '<gpx version="1.0" creator="openrouteservice" xmlns="https://raw.githubusercontent.com/GIScience/openrouteservice-schema/master/gpx/v2/ors-gpx.xsd"><metadata>Mock</metadata></gpx>'
@@ -61,7 +62,7 @@ describe('<Download />', () => {
     choose_format_change_name_and_download(format, ext)
     // using Whitespace & Non-Whitespace characters as * doesn't work with line breaks
     // TODO: https://github.com/GIScience/ors-map-client/issues/321
-    cy.get('@output').should('match', /^<gpx [\S\s]*<\/gpx>$/)
+    cy.get('@output').should('match', /^(<\?xml[^>]*\?>)?<gpx [\S\s]*<\/gpx>$/)
   })
 
   it('downloads KML route', () => {
