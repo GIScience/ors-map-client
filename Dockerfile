@@ -1,17 +1,18 @@
 # Multistage build
 # 1. Stage: Build the app
-FROM node:20-alpine AS build-stage
+FROM node:24-alpine AS build-stage
 WORKDIR /opt/client/
 
 # System deps and app setup:
 RUN apk --no-cache add 'build-base>=0.5' 'git>=2.38' \
-    && npm install -g 'pnpm@^9'
+    && npm install -g 'pnpm@^12'
 
 # Add diretories with necessary config files
-COPY pnpm-lock.yaml package.json /opt/client/
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json /opt/client/
 
-# Only install production.
-RUN pnpm install --only=prod
+# The Cypress binary is only needed for tests
+ENV CYPRESS_INSTALL_BINARY=0
+RUN pnpm install --frozen-lockfile
 
 COPY build /opt/client/build
 COPY src /opt/client/src

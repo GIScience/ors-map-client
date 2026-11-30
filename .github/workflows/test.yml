@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: true # Good to fail all fast if one of the matrix runs fails.
       matrix:
-        node-version: [20]
+        node-version: [24]
         python-version: ["3.10"]
         os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
-      image: cypress/browsers:node-20.14.0-chrome-126.0.6478.114-1-ff-127.0.1-edge-126.0.2592.61-1
+      image: cypress/browsers:node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1
       options: --user 1001
 
     steps:
@@ -52,7 +52,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 12
           run_install: false
       - name: Get pnpm store directory
         id: pnpm-cache

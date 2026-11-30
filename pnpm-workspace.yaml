@@ -1,0 +1,9 @@
+allowBuilds:
+  '@parcel/watcher': false
+  chromedriver: false
+  core-js: false
+  cypress: true
+  es5-ext: false
+  geckodriver: false
+overrides:
+  Leaflet.PolylineMeasure: github:ppete2/Leaflet.PolylineMeasure

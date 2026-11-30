@@ -138,12 +138,7 @@
     "webpack-dev-server": "^4.15.1"
   },
   "engines": {
-    "node": ">=14.0.0",
-    "pnpm": ">=7.1.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "Leaflet.PolylineMeasure": "github:ppete2/Leaflet.PolylineMeasure"
-    }
+    "node": ">=22.12.0",
+    "pnpm": ">=12"
   }
 }
