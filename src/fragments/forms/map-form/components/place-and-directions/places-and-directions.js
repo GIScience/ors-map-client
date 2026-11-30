@@ -717,7 +717,7 @@ export default {
     handleCalculateDirectionsError(result) {
       this.$root.appHooks.run('beforeHandleDirectionsError', result)
 
-      const errorCode = this.lodash.get(result, constants.responseErrorCodePath)
+      const errorCode = lodash.get(result, constants.responseErrorCodePath)
       if (result === 'TimeoutError') {
         this.showError(this.$t('placesAndDirections.timeoutError'), {timeout: 0})
       } else if (errorCode) {
@@ -727,7 +727,7 @@ export default {
           errorMsg = this.$t('placesAndDirections.genericErrorMsg')
         }
         this.showError(errorMsg, {timeout: 0, mode: 'multi-line'})
-        console.error('Original error', this.lodash.get(result, 'response.error'))
+        console.error('Original error', lodash.get(result, 'response.error'))
       } else {
         if (this.hasRouteFilters(result.args)) {
           this.showError(this.$t('placesAndDirections.notRouteFoundWithFilters'), {timeout: 0})

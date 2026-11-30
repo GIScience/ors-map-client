@@ -1425,7 +1425,7 @@ export default {
      * @emits mapLeftClicked
      */
     handleShowLeftClickPlaceInfo(event) {
-      const drawPolygonToolbarActive = this.lodash.get(this.drawControlRef, '_toolbars.draw._activeMode')
+      const drawPolygonToolbarActive = lodash.get(this.drawControlRef, '_toolbars.draw._activeMode')
       const clickedOverPolyline = event.originalEvent && event.originalEvent.clickedOverPolyline === true
       if (this.showClickPopups && !drawPolygonToolbarActive && !clickedOverPolyline) {
         const insidePolygon = this.isPointInsidePolygons(event.latlng)

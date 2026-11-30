@@ -15,6 +15,7 @@ import {EventBus} from '@/common/event-bus'
 // Local components
 import IschronesDetails from './components/isochrones-details/IsochronesDetails'
 import MapFormMixin from '../map-form-mixin'
+import lodash from 'lodash'
 
 export default {
   mixins: [MapFormMixin],
@@ -265,7 +266,7 @@ export default {
     handleCalculateIsochronesError (result) {
       this.$root.appHooks.run('beforeHandleIsochronesError', result)
 
-      const errorCode = this.lodash.get(result, constants.responseErrorCodePath)
+      const errorCode = lodash.get(result, constants.responseErrorCodePath)
       if (result === 'TimeoutError') {
         this.showError(this.$t('isochrones.timeoutError'), { timeout: 0 })
       } else if (errorCode) {

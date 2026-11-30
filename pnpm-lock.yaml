@@ -173,9 +173,6 @@ importers:
       vue-loader:
         specifier: ^14.2.4
         version: 14.2.4(babel-core@7.0.0-bridge.0(@babel/core@7.29.0(supports-color@8.1.1)))(css-loader@3.6.0(webpack@5.105.4))(handlebars@4.7.8)(lodash@4.17.23)(vue-template-compiler@2.7.16)(webpack@5.105.4)
-      vue-lodash:
-        specifier: ^2.1.2
-        version: 2.1.2(vue@2.7.16)
       vue-resize:
         specifier: ^1.0.1
         version: 1.0.1(vue@2.7.16)
@@ -4784,11 +4781,6 @@ packages:
     peerDependenciesMeta:
       '@vue/compiler-sfc':
         optional: true
-
-  vue-lodash@2.1.2:
-    resolution: {integrity: sha512-6QsNC7/XjrK4xKxFhh6Ppvcrfm0uAeR/lFsySsMgfEFUWkvRztcAIS3MsqAI4bBnAaLo9ou+8tUfJ8d+yrljQg==}
-    peerDependencies:
-      vue: '>= 2.0.0'
 
   vue-resize@1.0.1:
     resolution: {integrity: sha512-z5M7lJs0QluJnaoMFTIeGx6dIkYxOwHThlZDeQnWZBizKblb99GSejPnK37ZbNE/rVwDcYcHY+Io+AxdpY952w==}
@@ -9904,10 +9896,6 @@ snapshots:
       - velocityjs
       - walrus
       - whiskers
-
-  vue-lodash@2.1.2(vue@2.7.16):
-    dependencies:
-      vue: 2.7.16
 
   vue-resize@1.0.1(vue@2.7.16):
     dependencies:
