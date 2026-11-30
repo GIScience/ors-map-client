@@ -29,7 +29,6 @@ const webpackConfig = merge(baseWebpackConfig, {
       test: /\.(sa|sc|c)ss$/,
       exclude: [
         resolveRoot("node_modules/leaflet/dist"),
-        resolveRoot("node_modules/leaflet-measure/dist"),
         resolveRoot("node_modules/vue2-leaflet-height-graph"),
         resolveRoot("node_modules/leaflet/dist"),
       ],
@@ -51,7 +50,6 @@ const webpackConfig = merge(baseWebpackConfig, {
       test: /\.css$/,
       include: [
         resolveRoot("node_modules/leaflet/dist"),
-        resolveRoot("node_modules/leaflet-measure/dist"),
         resolveRoot("node_modules/vue2-leaflet-height-graph"),
         resolveRoot("node_modules/leaflet/dist"),
       ],

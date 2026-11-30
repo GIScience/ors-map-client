@@ -9,11 +9,9 @@ import HMenu from '@/fragments/h-menu/HMenu'
 import uppercase from '@/filters/uppercase'
 import title from '@/directives/title'
 import focus from '@/directives/focus'
-import VeeValidate from 'vee-validate'
 import box from '@/fragments/box/Box'
 import theme from '@/config/theme'
 import VueLodash from 'vue-lodash'
-import VueMoment from 'vue-moment'
 import bg from '@/directives/bg'
 import lodash from 'lodash'
 import Vue from 'vue'
@@ -107,12 +105,6 @@ Vue.use(Vuetify, {
 
 const options = { lodash: lodash } // customize the way you want to call it
 Vue.use(VueLodash, options) // options is optional
-
-// Use vee validate to easily validate forms
-Vue.use(VeeValidate)
-
-// Managing Date and Times
-Vue.use(VueMoment)
 
 // turn off console message saying we are in dev mode
 Vue.config.productionTip = false

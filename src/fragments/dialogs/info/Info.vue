@@ -23,7 +23,4 @@
 .markdown-container {
   padding:10px;
 }
-.vue-json-pretty {
-  word-wrap: break-word;
-}
 </style>

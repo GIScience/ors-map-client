@@ -1,10 +1,6 @@
 import Box from './Box.vue'
 import I18nBuilder from '@/i18n/i18n-builder'
 import store from '@/store/store'
-//
-// // Solves the 'RegeneratorRuntime is not defined' issue according to
-// // https://stackoverflow.com/questions/28976748/regeneratorruntime-is-not-defined
-// import '@babel/polyfill'
 
 describe('Box', () => {
   const i18n = I18nBuilder.build()

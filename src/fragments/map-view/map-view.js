@@ -73,7 +73,6 @@ import Leaflet from 'leaflet'
 import lodash from 'lodash'
 // Import leaflet-related styles
 import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
-import 'leaflet-measure/dist/leaflet-measure.css'
 import 'vue-resize/dist/vue-resize.css'
 import 'leaflet/dist/leaflet.css'
 import {buildExtraHighlightPolylineData} from '@/support/heal-utils'
@@ -261,7 +260,6 @@ export default {
       let options = {
         zoomControl: this.showControls,
         attributionControl: true,
-        measureControl: true,
         gestureHandling: this.$store.getters.embed,
         gestureHandlingOptions: {
           text: this.$t('mapView.gestureHandling'),

@@ -170,6 +170,5 @@
 <script src="./map-view.js"></script>
 <style scoped src="./map-view.css"></style>
 <style src="./map-view-polyline-measurer.css"></style>
-<style src="./map-view-measurer.css"></style>
 <style src="./map-view-draw.css"></style>
 <style scoped src="./map-view-leaflet.css"></style>
