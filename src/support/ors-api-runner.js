@@ -7,6 +7,7 @@ import store from '@/store/store'
 import lodash from 'lodash'
 
 import OrsApiClient from 'openrouteservice-js'
+import NominatimGeocoder from '@/support/nominatim-geocoder'
 
 // By default, we use the openrouteservice-js npm package to query the API.
 // But, if it is needed to test and change the openrouteservice-js itself the lib source code
@@ -100,29 +101,41 @@ const Directions = (places, customArgs = null) => {
 }
 
 /**
+ * Get the settings used for the geocoding requests (Nominatim)
+ * @param {String} endpointKey - key of the endpoint in mapSettings.endpoints
+ * @returns {Object} {apiBaseUrl, endpoint, apiKey, language}
+ */
+const getGeocoderSettings = (endpointKey) => {
+  const mapSettings = store.getters.mapSettings
+  const locale = mapSettings.locale || ''
+  return {
+    apiBaseUrl: mapSettings.apiBaseUrl,
+    endpoint: mapSettings.endpoints[endpointKey],
+    apiKey: mapSettings.apiKey,
+    language: locale ? locale.split('-')[0] : null
+  }
+}
+
+/**
  * Get the Geocode function accessor
  * @param {String} term
  * @param {Number} size
  * @returns {Promise}
  */
 const Geocode = (term, size = 10) => {
-  const mapSettings = store.getters.mapSettings
-  const [host, service] = getCustomEndpointSettings(mapSettings.apiBaseUrl, mapSettings.endpoints.geocodeSearch)
-  const client = new OrsApiClient.Geocode({
-    api_key: mapSettings.apiKey,
-    host: host,
-    service: service
-  })
   const args = OrsParamsParser.buildPlaceSearchArgs(term)
   args.size = size
   return new Promise((resolve, reject) => {
-    client.geocode(args).then((response) => {
+    NominatimGeocoder.search({
+      ...getGeocoderSettings('geocodeSearch'),
+      text: args.text,
+      size: args.size,
+      bbox: args.boundary_bbox
+    }).then((response) => {
       const places = Place.placesFromFeatures(response.features)
       resolve(places)
     }).catch(err => {
-      err.response.json().then((error) => {
-        reject(error)
-      })
+      reject(err)
     })
   })
 }
@@ -134,138 +147,71 @@ const Geocode = (term, size = 10) => {
  * @param {Number} size
  * @returns {Promise}
  */
+// eslint-disable-next-line no-unused-vars
 const ReverseGeocode = (lat, lng, size = 10) => {
-  const mapSettings = store.getters.mapSettings
-  const [host, service] = getCustomEndpointSettings(mapSettings.apiBaseUrl, mapSettings.endpoints.reverseGeocode)
-
-  const client = new OrsApiClient.Geocode({
-    api_key: mapSettings.apiKey,
-    host: host,
-    service: service
-  })
   const args = OrsParamsParser.buildReverseSearchArgs(lat, lng)
-  args.size = size
+  const [argsLat, argsLng] = args.point.lat_lng
   return new Promise((resolve, reject) => {
-    client.reverseGeocode(args).then((response) => {
+    NominatimGeocoder.reverse({
+      ...getGeocoderSettings('reverseGeocode'),
+      lat: argsLat,
+      lng: argsLng
+    }).then((response) => {
       const places = Place.placesFromFeatures(response.features)
       resolve(places)
     }).catch(err => {
-      err.response.json().then((error) => {
-        reject(error)
-      })
+      reject(err)
     })
   })
 }
 
 /**
- * Run a search for places given a term. If the search is set to
- * be run within a restricted are and no results are found with
- * this restriction than the function runs a second query ignoring
- * the bounding box restriction
+ * Run a search for places given a term, restricted to the
+ * area (bounding box) of the selected city
  * @param {*} term
- * @param {*} quantity - default 100
- * @param {*} restrictArea - default true
+ * @param {*} quantity - default 40 (the maximum returned by Nominatim)
  * @returns {Promise}
  */
-const PlacesSearch = (term, quantity = 100, restrictArea = true) => {
+const PlacesSearch = (term, quantity = 40) => {
   return new Promise((resolve, reject) => {
-    const mapSettings = store.getters.mapSettings
-    const [host, service] = getCustomEndpointSettings(mapSettings.apiBaseUrl, mapSettings.endpoints.geocodeSearch)
+    const args = OrsParamsParser.buildPlaceSearchArgs(term)
+    args.size = quantity
 
-    const client = new OrsApiClient.Geocode({
-      api_key: mapSettings.apiKey,
-      host: host,
-      service: service
-    })
+    let promises = [NominatimGeocoder.search({
+      ...getGeocoderSettings('geocodeSearch'),
+      text: args.text,
+      size: args.size,
+      bbox: args.boundary_bbox
+    })]
 
-    let promises = []
-
-    // Build a search localities only
-    let localityArgs = OrsParamsParser.buildPlaceSearchArgs(term)
-    localityArgs.size = quantity / (quantity / 2)
-    localityArgs.layers = ['locality']
-    promises.push(client.geocode(localityArgs))
-    AppLoader.getInstance().appHooks.run('placeSearchLocalityArgsDefined', localityArgs)
-
-    // Build a search counties only
-    let countyArgs = OrsParamsParser.buildPlaceSearchArgs(term)
-    countyArgs.size = quantity / (quantity / 1)
-    countyArgs.layers = ['county']
-    promises.push(client.geocode(countyArgs))
-    AppLoader.getInstance().appHooks.run('placeSearchCountyArgsDefined', countyArgs)
-
-    // Build a search for addresses
-    let addressesArgs = OrsParamsParser.buildPlaceSearchArgs(term)
-    addressesArgs.size = quantity
-    addressesArgs.layers = ['country', 'region', 'macrocounty', 'macroregion', 'neighbourhood', 'borough', 'street', 'address', 'postalcode'] // `coarse` will bring places by postal code
-    promises.push(client.geocode(addressesArgs))
-    AppLoader.getInstance().appHooks.run('placeSearchAddressArgsDefined', addressesArgs)
-
-    // Build a search for venues
-    const restrictToBbox = restrictArea && mapSettings.prioritizeSearchingForNearbyPlaces
-    let poisArgs = OrsParamsParser.buildPlaceSearchArgs(term, restrictToBbox)
-    poisArgs.size = quantity
-    poisArgs.layers = ['venue'] // venue = POI
-    promises.push(client.geocode(poisArgs))
-    AppLoader.getInstance().appHooks.run('placeSearchPoisArgsDefined', addressesArgs)
-
+    // Plugins can add more promises that resolve GeoJSON feature collections
     promises = AppLoader.getInstance().appHooks.run('placeSearchPromisesDefined', promises)
 
     Promise.all(promises).then((responses) => {
       const places = buildPlacesSearchResult(responses, quantity)
       resolve(places)
     }).catch(err => {
-      err.response.json().then((error) => {
-        reject(error)
-      })
+      reject(err)
     })
   })
 }
 
 /**
  * Build places result from promises response
- * @param {Array} responses
+ * @param {Array} responses - GeoJSON feature collections
  * @param quantity
  * @returns {Array} of Places
  */
 const buildPlacesSearchResult = (responses, quantity) => {
   let features = []
-
-  // Get the locality from the list, if available
-  if (Array.isArray(responses) && responses.length > 0) {
-    let localityFeatures = responses[0].features
-    if(localityFeatures && localityFeatures.length > 0) {
-      quantity = quantity - localityFeatures.length
-      features = features.concat(localityFeatures)
-    }
-
-    let countyFeatures = responses[1].features
-    if(countyFeatures && countyFeatures.length > 0) {
-      quantity = quantity - countyFeatures.length
-      features = features.concat(countyFeatures)
-    }
-
-    // By default, get all the features of the administrative places list
-    let adminFeatures = []
-    if (responses.length > 1) {
-      adminFeatures = responses[2].features
-    }
-
-    // If there are administrative places and also places
-    // from POIs (venues) then merge them into the collection
-    let poisFeatures = responses.length === 4 ? responses[3].features : []
-
-    if (poisFeatures.length > 0) {
-      let half = Math.round((quantity / 2))
-      let amountTobGetFromPOIsList = poisFeatures.length > half ? half : poisFeatures.length
-      let amountTobGetFromAdminList = quantity - amountTobGetFromPOIsList
-      features = features.concat(adminFeatures.slice(0, amountTobGetFromAdminList))
-      features = features.concat(poisFeatures.slice(0, amountTobGetFromPOIsList))
-    } else {
-      features = features.concat(adminFeatures)
+  if (Array.isArray(responses)) {
+    for (const response of responses) {
+      if (response && Array.isArray(response.features)) {
+        features = features.concat(response.features)
+      }
     }
   }
-  features = sortFeatures(features)
+  features = sortFeatures(features).slice(0, quantity)
 
   let places = Place.placesFromFeatures(features)
   places = AppLoader.getInstance().appHooks.run('placeSearchResultPrepared', places)

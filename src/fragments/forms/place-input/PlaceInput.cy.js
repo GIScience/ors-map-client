@@ -4,12 +4,12 @@ import I18nBuilder from '@/i18n/i18n-builder'
 import store from '@/store/store'
 import AppLoader from '@/app-loader'
 import router from '@/router'
-import defaultMapSettings from '@/config/default-map-settings'
+import constants from '@/resources/constants'
 
 const i18n = I18nBuilder.build()
 
 function mock_reverse_geocode() {
-  cy.intercept(`${defaultMapSettings.apiBaseUrl}/pelias/v1/reverse*`, (req) => {
+  cy.intercept(`${constants.endpoints.reverseGeocode}*`, (req) => {
     req.reply({
       fixture: 'geocode_reverse_mock.json'
     })
@@ -17,7 +17,7 @@ function mock_reverse_geocode() {
 }
 
 function mock_geocode() {
-  cy.intercept(`${defaultMapSettings.apiBaseUrl}/pelias/v1/search*`, (req) => {
+  cy.intercept(`${constants.endpoints.geocodeSearch}*`, (req) => {
     req.reply({
       fixture: 'geocode_mock.json'
     })
@@ -98,7 +98,7 @@ describe('<PlaceInput />', () => {
     // TODO: suggestions not cleared with previous coordinate input
     // see https://github.com/GIScience/ors-map-client/issues/322
     mock_geocode()
-    cy.intercept(`${defaultMapSettings.apiBaseUrl}/pelias/v1/reverse*`, (req) => {
+    cy.intercept(`${constants.endpoints.reverseGeocode}*`, (req) => {
       req.reply({
         fixture: 'geocode_reverse_mock.json'
       })

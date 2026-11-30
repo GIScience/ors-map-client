@@ -1,3 +1,7 @@
+// Geocoding (search, autocomplete and reverse) uses the HeiGIT Nominatim API.
+// Full urls are used, so it does not depend on the `apiBaseUrl` map setting
+const nominatimApiUrl = 'https://api.heigit.org/nominatim/v1'
+
 const constants = {
   apiVersion: '5.0',
   orsPublicHost: 'https://maps.openrouteservice.org',
@@ -13,10 +17,10 @@ const constants = {
   endpoints: {
     directions: 'directions',
     isochrones: 'isochrones',
-    geocodeSearch: 'pelias/v1/search',
-    autocomplete: 'pelias/v1/autocomplete',
+    geocodeSearch: `${nominatimApiUrl}/search`,
+    autocomplete: `${nominatimApiUrl}/search`,
     pois: 'pois',
-    reverseGeocode: 'pelias/v1/reverse'
+    reverseGeocode: `${nominatimApiUrl}/reverse`
   },
   roundTripFilterName: 'round_trip',
   avoidPolygonsFilterName: 'avoid_polygons',

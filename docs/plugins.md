@@ -278,7 +278,8 @@ class PluginExample {
   }
 
   placeSearchArgsCreated(args) {
-    // Do something
+    // args = {text: String, size: Number, boundary_bbox: [[minLat, minLng], [maxLat, maxLng]]}
+    // used for the Nominatim search (https://api.heigit.org/nominatim/v1/search)
   }
 
   autocompleteArgsCreated(args) {
@@ -389,14 +390,6 @@ class PluginExample {
     // Do something
   }
 
-  placeSearchAddressArgsDefined(args) {
-    // Do something
-  }
-
-  placeSearchPoisArgsDefined(args) {
-    // Do something
-  }
-
   placeSearchResultPrepared(places) {
     // Do something
     // An array of places is expected to be returned
@@ -404,8 +397,8 @@ class PluginExample {
   }
 
   placeSearchPromisesDefined(promises) {
-    // Two promises, one for address/administrative localities and other for venus are created.
-    // You could potentially replace one of them or both for custom requests.
+    // One promise, for the Nominatim search, is created. It resolves a GeoJSON FeatureCollection.
+    // You could potentially replace it or add more promises that resolve feature collections.
 
     let filters = { category_group_ids: [100] }; // define a category that would be searched
     let promise = Pois(filters, 100); // you would have to import pois, like: import { Pois } from '@/support/ors-api-runner'
