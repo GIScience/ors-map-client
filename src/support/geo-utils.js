@@ -1,7 +1,6 @@
 import layerZoomMapping from '@/config/layer-zoom-mapping'
 import lodash from 'lodash'
 import Leaflet from 'leaflet'
-import moment from 'moment'
 import Vue from 'vue'
 import HtmlMarker from '@/fragments/html-marker/HtmlMarker'
 
@@ -301,12 +300,17 @@ const geoUtils = {
    * @param translations
    */
   getDurationInSegments: (seconds, translations) => {
-    const durationObj = moment.duration(seconds, 'seconds') // the duration value is expected to be always in seconds
+    // the duration value is expected to be always in seconds
+    const totalSeconds = Math.floor(Math.abs(Number(seconds) || 0))
+    const days = Math.floor(totalSeconds / 86400)
+    const hours = Math.floor((totalSeconds % 86400) / 3600)
+    const minutes = Math.floor((totalSeconds % 3600) / 60)
+    const remainingSeconds = totalSeconds % 60
     let durationSegments = {
-      days: durationObj._data.days > 0 ? durationObj._data.days + translations.days : '',
-      hours: durationObj._data.hours > 0 ? durationObj._data.hours + ' ' + translations.hours : '',
-      minutes: durationObj._data.minutes > 0 ? durationObj._data.minutes + ' ' + translations.min : '',
-      seconds: durationObj._data.seconds > 0 ? durationObj._data.seconds + ' ' + translations.s : ''
+      days: days > 0 ? days + translations.days : '',
+      hours: hours > 0 ? hours + ' ' + translations.hours : '',
+      minutes: minutes > 0 ? minutes + ' ' + translations.min : '',
+      seconds: remainingSeconds > 0 ? remainingSeconds + ' ' + translations.s : ''
     }
     return durationSegments
   },
