@@ -1,4 +1,3 @@
-import {HttpClient} from 'vue-rest-client'
 import appConfig from '@/config/app-config'
 import constants from '@/resources/constants'
 
@@ -89,12 +88,13 @@ export default {
     },
 
     /**
-     * Convert the full url to a short url using bit.ly api
+     * Convert the full url to a short url using the bit.ly v4 api
+     * The `bitlyApiKey` app config value must be a bit.ly access token
+     * @returns {Promise} resolves the short url
      */
     short () {
-      const bitlyBaseApiUrl = 'https://api-ssl.bitly.com/v3/shorten'
-      const apiKey = appConfig.bitlyApiKey
-      const login = appConfig.bitlyLogin
+      const bitlyShortenUrl = 'https://api-ssl.bitly.com/v4/shorten'
+      const accessToken = appConfig.bitlyApiKey
 
       let publicUrl = location.href
 
@@ -105,24 +105,23 @@ export default {
         publicUrl = location.href.replace(baseUrl, constants.orsPublicHost)
       }
 
-      const longUrl = encodeURIComponent(publicUrl)
-      const shortenerRequestUrl = `${bitlyBaseApiUrl}?login=${login}&apiKey=${apiKey}&longUrl=${longUrl}`
-
-      // Run the request and get the short url
-      let httpClient = new HttpClient({getVueInstance: () => { return this }})
-
-      return new Promise((resolve, reject) => {
-        httpClient.http.get(shortenerRequestUrl).then((response) => {
-          if (response.data.status_code === 200) {
-            resolve(response.data.data.url)
-          } else {
-            console.log(response)
-            reject(response)
-          }
-        }).catch((error) => {
-          console.log(error)
-          reject(error)
-        })
+      return fetch(bitlyShortenUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ long_url: publicUrl })
+      }).then((response) => {
+        if (!response.ok) {
+          throw new Error(`Url shortening failed with status ${response.status}`)
+        }
+        return response.json()
+      }).then((data) => {
+        return data.link
+      }).catch((error) => {
+        console.log(error)
+        throw error
       })
     }
   }

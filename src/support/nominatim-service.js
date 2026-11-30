@@ -14,6 +14,5 @@ const options = {
     response.data = response.data || []
   }
 }
-const adminPolygonService = new ModelService('search.php', 'menu', options)
 
 export default adminPolygonService

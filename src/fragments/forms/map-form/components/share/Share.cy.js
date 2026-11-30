@@ -34,11 +34,11 @@ describe('<Share />', () => {
   })
   it('toggles short url', () => {
     cy.get('.open-share-btn').click()
-    cy.intercept('GET', '**/v3/shorten*', (req) => {
+    cy.intercept('POST', '**/v4/shorten', (req) => {
       req.reply({
-        'status_code': 200,
-        'data': {
-          'url': 'https://bit.ly/3ZHDUoZ',
+        statusCode: 200,
+        body: {
+          'link': 'https://bit.ly/3ZHDUoZ',
         }
       })
     })

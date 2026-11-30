@@ -87,7 +87,6 @@
     "vue-loader": "^14.2.4",
     "vue-lodash": "^2.1.2",
     "vue-resize": "^1.0.1",
-    "vue-rest-client": "^0.1.15",
     "vue-router": "^3.0.1",
     "vue-style-loader": "^3.0.1",
     "vue2-dropzone": "^3.6.0",
