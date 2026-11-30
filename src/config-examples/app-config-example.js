@@ -38,7 +38,6 @@ const appConfig = {
   bitlyApiKey: 'put-the-bitly-api-key-here', // Bit.ly (v4 api) access token used to generate the short url
   bitlyLogin: 'put-the-bitly-login-here', // Unused: the Bit.ly v4 api only needs the access token
 
-  showAdminAreaPolygon: true, // show admin area polygon
   showInstructionsTooltipsOnFirstLoad: true, // if the instructions tooltips must be shown on the app first load
   showDefaultAboutContent: true, // show default about content
   showAltitudeOnSidebar: false, // show altitude preview on sidebar

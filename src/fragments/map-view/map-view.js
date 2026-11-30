@@ -46,7 +46,6 @@ import MapViewMarkers from './components/map-view-markers/MapViewMarkers'
 import LControlPolylineMeasure from './components/l-control-polyline-measure/LControlPolylineMeasure.vue'
 import MapLeftClick from './components/map-left-click/MapLeftClick'
 import OrsLPolyline from './components/ors-l-polyline/OrsLPolyline'
-import AdminAreaLoader from '@/support/admin-area-loader'
 import MyLocation from './components/my-location/MyLocation'
 // registers the gestureHandling map handler (used via the map options)
 import 'leaflet-gesture-handling'
@@ -1073,11 +1072,7 @@ export default {
         if (this.hasOnlyOneMarker && this.fitBounds) {
           this.setFocusedPlace(this.localMapViewData.places[0])
         }
-        if (this.mode === constants.modes.place && this.hasOnlyOneMarker && appConfig.showAdminAreaPolygon) {
-          this.loadAdminArea()
-        } else {
-          this.fitFeaturesBounds()
-        }
+        this.fitFeaturesBounds()
       }
     },
 
@@ -1091,22 +1086,6 @@ export default {
         this.zoomLevel = GeoUtils.zoomLevelByLayer(layer)
         this.setMapCenter(place.getLatLng())
       }
-    },
-    /**
-     * Load admin area for region, city and county
-     */
-    loadAdminArea() {
-      let place = this.markers[0].place
-      let adminAreaLoader = new AdminAreaLoader()
-      let context = this
-      adminAreaLoader.getAdminAreaPolygon(place).then(polygons => {
-        if (Array.isArray(polygons) && polygons.length > 0) {
-          context.localMapViewData.polygons = context.localMapViewData.polygons.concat(polygons)
-          context.fitFeaturesBounds()
-        }
-      }).catch(err => {
-        console.log(err)
-      })
     },
     /**
      * Build and set bounds based on localMapViewData
