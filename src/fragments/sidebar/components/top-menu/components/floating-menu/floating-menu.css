@@ -4,9 +4,9 @@
 
 .info-menu-activator {
   min-width: 0;
+  margin: 6px 8px;
 }
 
 .floating-item {
   text-transform: none;
-  padding-left: 0
 }

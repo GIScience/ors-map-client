@@ -56,6 +56,7 @@
   position: absolute !important;
   top: 55px;
   right: 2px;
+  margin: 6px 8px;
   z-index: 502;
   color: black;
   transition:all 0.5s ease;
@@ -75,6 +76,7 @@
   position: absolute !important;
   top: 105px;
   right: 1px;
+  margin: 6px 8px;
   z-index: 502;
   color: black;
   border-radius: 5px;

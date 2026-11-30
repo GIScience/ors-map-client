@@ -8,6 +8,7 @@
 
 .top-menu .v-btn {
   min-width: 0;
+  margin: 6px 8px;
 }
 
 .low-res-menu.v-btn__content {
