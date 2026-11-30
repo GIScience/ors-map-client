@@ -28,12 +28,13 @@ const vuetify = createVuetify({
     VSwitch: { color: 'accent' },
     // The page itself never scrolls (html has overflow: hidden), and blocking the
     // scroll would also prevent scrolling long dialog contents
-    VDialog: { scrollStrategy: 'none' }
+    VDialog: { scrollStrategy: 'none' },
+    VExpansionPanels: { variant: 'accordion' }
   },
   // Material Icons ligatures, e.g. <v-icon>search</v-icon>
   icons: {
     defaultSet: 'md',
-    aliases,
+    aliases: { ...aliases, clear: 'clear' },
     sets: { md }
   },
   // The same values are set for the css in src/styles/vuetify-settings.scss

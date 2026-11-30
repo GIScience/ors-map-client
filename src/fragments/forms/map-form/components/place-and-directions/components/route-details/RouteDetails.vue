@@ -16,7 +16,7 @@
     <v-expansion-panels class="no-shadow" v-if="hasRoutes" multiple :model-value="parsedRoutes.map((_, index) => index)">
       <v-expansion-panel style="background: transparent;" class="routes-header" :key="routeIndex" :value="routeIndex" v-for="(route, routeIndex) in parsedRoutes">
         <v-expansion-panel-title>
-          <div style="display:flex; align-items: center; justify-content: space-between;">
+          <div style="display:flex; flex: 1 1 auto; align-items: center; justify-content: space-between;">
             <h4 >{{ routeIndex === 0 ? $t('routeDetails.heatRoute') : $t('routeDetails.fastestRoute') }}
               ({{ route.summary.distance }})</h4>
               <v-btn icon variant="text"  v-if="parsedRoutes.length> 1" :title="routeIndex === $store.getters.activeRouteIndex? $t('routeDetails.selectedRoute') : $t('routeDetails.selectRoute')">

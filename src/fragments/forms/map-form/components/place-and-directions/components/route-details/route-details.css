@@ -4,7 +4,7 @@
 }
 
 
-.no-shadow {
+.no-shadow, .no-shadow :deep(.v-expansion-panel__shadow) {
   box-shadow: none;
 }
 

@@ -1,4 +1,9 @@
 
+/* Positioning context of the absolutely positioned popups and buttons over the map */
+.maps {
+  position: relative;
+}
+
 .maps .places-nav {
   z-index: 5;
   padding-bottom: 5px !important;

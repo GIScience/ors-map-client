@@ -24,8 +24,8 @@
               <v-icon left>search</v-icon>
             </v-btn>
           </template>
-          <template #append>
-            <v-btn v-if="appendBtn === 'map'" icon size="small" variant="text" class="append-input-btn" :title="$t('placeInput.clickOnTheMapBtnToPickAPlace')"
+          <template #append v-if="appendBtn === 'map'">
+            <v-btn icon size="small" variant="text" class="append-input-btn" :title="$t('placeInput.clickOnTheMapBtnToPickAPlace')"
               @click="pickPlaceClick($event)"
               v-smart-tooltip="{show: showInputPickPlaceTooltip, text: $t('placeInput.clickOnTheMapBtnToPickAPlace'), position: 'bottom', dark: true, showOnce: true, name: 'pickAPlaceOnTheMap'}">
               <v-icon>map</v-icon>

@@ -25,9 +25,19 @@ html {
   .v-expansion-panel--active > .v-expansion-panel-title {
     min-height: 48px;
     padding: 12px 24px;
+    font-size: 14px;
   }
   .v-expansion-panel-text__wrapper {
     padding: 0;
+  }
+  .v-btn--size-small:not(.v-btn--icon) {
+    --v-btn-size: 13px;
+  }
+  .v-btn--size-default:not(.v-btn--icon) {
+    --v-btn-size: 14px;
+  }
+  .v-btn--size-large:not(.v-btn--icon) {
+    --v-btn-size: 15px;
   }
   .v-dialog > .v-overlay__content {
     max-height: 90%;
