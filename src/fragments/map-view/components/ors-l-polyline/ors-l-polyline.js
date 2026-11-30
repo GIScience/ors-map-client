@@ -3,7 +3,6 @@ import {LPolyline, LPopup, LTooltip} from 'vue2-leaflet'
 import constants from '@/resources/constants'
 import GeoUtils from '@/support/geo-utils'
 import Utils from '@/support/utils'
-import theme from '@/config/theme'
 import store from '@/store/store'
 import lodash from 'lodash'
 
