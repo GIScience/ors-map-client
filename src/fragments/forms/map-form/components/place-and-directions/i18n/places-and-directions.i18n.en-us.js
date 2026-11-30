@@ -38,6 +38,6 @@ export default {
     timeoutError: 'The request took too long and timed out. Try shorter distances.',
     timeBasedRouteHeader: 'Select time of travel',
     citySelection: 'Select your city',
-    planRoute: 'Plan your Route',
+    planRoute: 'Plan your route',
   }
 }
