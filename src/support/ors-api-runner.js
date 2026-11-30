@@ -84,11 +84,15 @@ const Directions = (places, customArgs = null) => {
         .catch(err => {
           if (err instanceof DOMException && err.name === 'AbortError') {
             reject('TimeoutError')
-          } else {
+          } else if (err && err.response && typeof err.response.json === 'function') {
             err.response.json().then((error) => {
               const result = { response: error, args: args }
               reject(result)
+            }).catch(() => {
+              reject({ response: err, args: args })
             })
+          } else {
+            reject({ response: err, args: args })
           }
         })
     })
