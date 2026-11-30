@@ -4,7 +4,7 @@ FROM node:24-alpine AS build-stage
 WORKDIR /opt/client/
 
 # System deps and app setup:
-RUN apk --no-cache add 'build-base>=0.5' 'git>=2.38' \
+RUN apk --no-cache add 'git>=2.38' \
     && npm install -g 'pnpm@^12'
 
 # Add diretories with necessary config files
@@ -14,10 +14,9 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json /opt/client/
 ENV CYPRESS_INSTALL_BINARY=0
 RUN pnpm install --frozen-lockfile
 
-COPY build /opt/client/build
 COPY src /opt/client/src
-COPY config /opt/client/config
-COPY .eslintignore pnpm-lock.yaml cypress.config.js .babelrc .eslintrc.js dev.html package.json .postcssrc.js /opt/client/
+COPY public /opt/client/public
+COPY index.html vite.config.js /opt/client/
 
 RUN pnpm build
 
@@ -27,8 +26,8 @@ FROM nginx:stable-alpine AS production-stage
 RUN apk add --no-cache 'openssl>=3.0' 'bash>=5.1'  \
     && rm -rf /usr/share/nginx/html/*
 
-COPY --from=build-stage /opt/client/static /usr/share/nginx/html/static
-COPY --from=build-stage /opt/client/index.html /usr/share/nginx/html/
+# dist contains index.html, the /static assets (js, css, fonts, img, config) and /aois
+COPY --from=build-stage /opt/client/dist /usr/share/nginx/html
 COPY templates/nginx.ors-map-client.conf.nginx /etc/nginx/conf.d/default.conf
 
 CMD ["nginx", "-g", "daemon off;"]

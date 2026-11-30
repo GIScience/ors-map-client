@@ -4,7 +4,6 @@
 .editorconfig
 .gitignore
 .versionrc
-static
 cypress
 tests
 docs
@@ -13,6 +12,8 @@ CHANGELOG.md
 README.md
 Dockerfile
 docker-compose.yml
-index.html
 LICENSE
 nginx
+dist
+.env
+upgrade-plan.md

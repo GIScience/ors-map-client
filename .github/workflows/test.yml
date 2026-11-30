@@ -27,6 +27,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+          run_install: false
+      - name: Install dependencies (the eslint pre-commit hook uses the local eslint)
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+        run: pnpm install --frozen-lockfile
       - name: Install Python
         uses: actions/setup-python@v5
         with:
