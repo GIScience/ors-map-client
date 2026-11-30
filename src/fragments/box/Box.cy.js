@@ -21,7 +21,7 @@ describe('Box', () => {
     const closedSpy = cy.spy().as('closedSpy')
     cy.mount(
       Box, {
-        propsData: {
+        props: {
           ...defaultBoxProps,
           onResize: resizeSpy,
           onClosed: closedSpy,
@@ -47,20 +47,20 @@ describe('Box', () => {
 
   it('should render section box', () => {
     let boxProps = {...defaultBoxProps, ...{tag: 'section'}}
-    cy.mount(Box, {propsData: boxProps, i18n: i18n, store: store, slots: { header: 'Test box' } })
+    cy.mount(Box, {props: boxProps, i18n: i18n, store: store, slots: { header: 'Test box' } })
     cy.get('section')
   })
 
   it('should render non-closable box', () => {
     let boxProps = {...defaultBoxProps, ...{closable: false}}
-    cy.mount(Box, {propsData: boxProps, i18n: i18n, store: store, slots: { header: 'Test box' } })
+    cy.mount(Box, {props: boxProps, i18n: i18n, store: store, slots: { header: 'Test box' } })
     cy.get('.close').should('not.exist')
     cy.get('.resize')
   })
 
   it('should render non-resizable box', () => {
     let boxProps = {...defaultBoxProps, ...{resizable: false}}
-    cy.mount(Box, {propsData: boxProps, i18n: i18n, store: store, slots: { header: 'Test box' } })
+    cy.mount(Box, {props: boxProps, i18n: i18n, store: store, slots: { header: 'Test box' } })
     cy.get('.resize').should('not.exist')
     cy.get('.close')
   })

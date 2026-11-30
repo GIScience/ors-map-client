@@ -6,14 +6,14 @@
       :options="chartOptions"
       :data="altitudeData"
     />
-    <v-layout v-if="summary">
-      <v-flex sm6>
+    <v-row no-gutters v-if="summary" class="flex-nowrap">
+      <v-col sm="6">
         <p><v-icon>arrow_upward</v-icon> {{ascent}} {{$t('global.units.m')}}</p>
-      </v-flex>
-      <v-flex sm6>
+      </v-col>
+      <v-col sm="6">
         <p><v-icon>arrow_downward</v-icon> {{descent}} {{$t('global.units.m')}}</p>
-      </v-flex>
-    </v-layout>
+      </v-col>
+    </v-row>
   </div>
 </template>
 <script src="./altitude.js"></script>

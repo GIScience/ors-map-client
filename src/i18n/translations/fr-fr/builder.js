@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import global from './global.js'
 import loader from '@/support/loader'
 
@@ -10,16 +9,16 @@ const build = () => {
 
   let translationsObj = global
 
-  const componentMessages = loader.load(require.context('@/pages/', true, /\.i18n\.fr-fr\.js$/), true)
+  const componentMessages = loader.load(import.meta.glob('@/pages/**/*.i18n.fr-fr.js', { eager: true }), true, '/src/pages/')
   addComponentKeys(componentMessages, translationsObj)
 
-  const sharedPartsMessages = loader.load(require.context('@/fragments/', true, /\.i18n\.fr-fr\.js$/), true)
+  const sharedPartsMessages = loader.load(import.meta.glob('@/fragments/**/*.i18n.fr-fr.js', { eager: true }), true, '/src/fragments/')
   addComponentKeys(sharedPartsMessages, translationsObj)
 
-  const resourcesMessages = loader.load(require.context('@/resources/', true, /\.i18n\.fr-fr\.js$/), true)
+  const resourcesMessages = loader.load(import.meta.glob('@/resources/**/*.i18n.fr-fr.js', { eager: true }), true, '/src/resources/')
   addComponentKeys(resourcesMessages, translationsObj)
 
-  const pluginsMessages = loader.load(require.context('@/plugins/', true, /\.i18n\.fr-fr\.js$/), true)
+  const pluginsMessages = loader.load(import.meta.glob('@/plugins/**/*.i18n.fr-fr.js', { eager: true }), true, '/src/plugins/')
   addComponentKeys(pluginsMessages, translationsObj)
 
   return translationsObj

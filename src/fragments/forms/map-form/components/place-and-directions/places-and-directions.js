@@ -163,7 +163,7 @@ export default {
     setFocusedPlaceInput(index) {
       this.placeFocusIndex = index
       setTimeout(() => {
-        this.$forceUpdate()
+        this.safeForceUpdate()
       }, 200)
     },
 
@@ -315,7 +315,7 @@ export default {
             context.updateAppRoute()
           } else {
             context.setSidebarIsOpen(true)
-            context.$forceUpdate()
+            context.safeForceUpdate()
           }
         }
       })
@@ -679,7 +679,7 @@ export default {
 
           // Calculate the route
           Directions(places).then(data => {
-            data.options.translations = context.$t('global.units')
+            data.options.translations = context.$tm('global.units')
             data = context.$root.appHooks.run('beforeBuildDirectionsMapViewData', data)
             if (data) {
               MapViewDataBuilder.buildMapData(data, context.$store.getters.appRouteData).then((mapViewData) => {

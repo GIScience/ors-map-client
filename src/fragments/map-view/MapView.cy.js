@@ -12,14 +12,14 @@ describe('Map rendering', () => {
   it('should render map-view with single place', () => {
     new AppLoader().fetchApiInitialData()
     let props = {... MapViewProps, ... {mapViewData: mapViewDataTemplates.singlePlace}}
-    cy.mount(MapView, {propsData: props, i18n: I18nBuilder.build(), store: store})
+    cy.mount(MapView, {props: props, i18n: I18nBuilder.build(), store: store})
 
     cy.get('#map-view')
   })
   it('should render map-view with place search results', () => {
     new AppLoader().fetchApiInitialData()
     let props = {... MapViewProps, ... {mapViewData: mapViewDataTemplates.placeSearchResults}}
-    cy.mount(MapView, {propsData: props, i18n: I18nBuilder.build(), store: store})
+    cy.mount(MapView, {props: props, i18n: I18nBuilder.build(), store: store})
     cy.get('#map-view')
   })
 })

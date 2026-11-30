@@ -29,7 +29,7 @@ describe('<PlaceInput />', () => {
 
   it('renders', () => {
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store
     })
@@ -37,18 +37,18 @@ describe('<PlaceInput />', () => {
 
   it('renders with starting place text', () => {
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store
     })
-    cy.get('.v-input').should('contain.text', i18n.messages[i18n.locale].placeInput.startingPlace)
+    cy.get('.v-input').should('contain.text', i18n.global.messages[i18n.global.locale].placeInput.startingPlace)
   })
 
   it('shows suggestions when typing', () => {
     mock_reverse_geocode()
     new AppLoader().fetchApiInitialData()
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store
     })
@@ -65,7 +65,7 @@ describe('<PlaceInput />', () => {
     mock_geocode()
     new AppLoader().fetchApiInitialData()
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store
     })
@@ -81,7 +81,7 @@ describe('<PlaceInput />', () => {
     mock_reverse_geocode()
     new AppLoader().fetchApiInitialData()
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store
     })
@@ -105,7 +105,7 @@ describe('<PlaceInput />', () => {
     })
     new AppLoader().fetchApiInitialData()
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store
     })
@@ -121,7 +121,7 @@ describe('<PlaceInput />', () => {
     mock_reverse_geocode()
     new AppLoader().fetchApiInitialData()
     cy.mount(PlaceInput, {
-      propsData: {
+      props: {
         index: 0, model: testPlace
       }, i18n: i18n, store: store, router: router
     })

@@ -1,21 +1,23 @@
 <template>
-  <v-menu v-if="menuItemsReady" class="info-menu" :open-on-hover="openOnHover" :open-on-click="!openOnHover" nudge-top="10" offset-y attach="body">
-    <v-btn class="no-padding pl2 pr2" flat slot="activator" @click="menuClicked"
-      v-smart-tooltip="{show: showSettingsTooltip, text: $t('floatingTopMenu.settingsTooltip'), position: 'bottom', dark: true, showOnce: true, name: 'settingsTooltip'}">
-      <v-icon>{{showSettings ? 'more_vert' : 'info'}}</v-icon>
-    </v-btn>
+  <v-menu v-if="menuItemsReady" class="info-menu" :open-on-hover="openOnHover" :open-on-click="!openOnHover" location="bottom" :offset="-10" attach="body">
+    <template #activator="{ props }">
+      <v-btn v-bind="props" class="no-padding pl2 pr2" variant="text" @click="menuClicked"
+        v-smart-tooltip="{show: showSettingsTooltip, text: $t('floatingTopMenu.settingsTooltip'), position: 'bottom', dark: true, showOnce: true, name: 'settingsTooltip'}">
+        <v-icon>{{showSettings ? 'more_vert' : 'info'}}</v-icon>
+      </v-btn>
+    </template>
     <v-list>
-      <template v-for="(item, index) in menuItems">
-        <v-layout row :key="index" v-if="item.show">
-          <v-btn class="floating-item" :key="index" flat v-if="item.emitEvent" @click="emitEvent(item.emitEvent)">
-            <v-icon :title="item.title" left color="dark">{{item.icon}}</v-icon>
-            <template>{{item.title}}</template>
+      <template v-for="(item, index) in menuItems" :key="index">
+        <v-row no-gutters v-if="item.show">
+          <v-btn class="floating-item" variant="text" v-if="item.emitEvent" @click="emitEvent(item.emitEvent)">
+            <v-icon :title="item.title" start color="dark">{{item.icon}}</v-icon>
+            {{item.title}}
           </v-btn>
-          <v-btn class="floating-item" :key="index" v-else flat :target="item.target" :href="item.href">
-            <v-icon :title="item.title" left color="dark">{{item.icon}}</v-icon>
-            <template>{{item.title}}</template>
+          <v-btn class="floating-item" v-else variant="text" :target="item.target" :href="item.href">
+            <v-icon :title="item.title" start color="dark">{{item.icon}}</v-icon>
+            {{item.title}}
           </v-btn>
-        </v-layout>
+        </v-row>
       </template>
     </v-list>
   </v-menu>

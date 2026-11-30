@@ -110,7 +110,7 @@ export default {
           context.updateAppRoute()
         } else {
           context.setSidebarIsOpen(true)
-          context.$forceUpdate()
+          context.safeForceUpdate()
         }
       }
     })
@@ -234,7 +234,7 @@ export default {
 
           // Calculate the route
           Isochrones(places).then(data => {
-            data.options.translations = context.$t('global.units')
+            data.options.translations = context.$tm('global.units')
             data.options.translations.polygon = this.$t('global.polygon')
 
             data = context.$root.appHooks.run('beforeBuildIsochronesMapViewData', data)

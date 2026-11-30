@@ -10,7 +10,7 @@ import store from '@/store/store'
  * PlaceMode class
  */
 class PlaceMode {
-  // eslint-disable-next-line no-unused-vars
+   
   buildAppRouteData (places) {
     const appRouteData = store.getters.appRouteData || new AppRouteData()
     appRouteData.places = places

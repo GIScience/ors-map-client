@@ -4,126 +4,70 @@ import smartTooltip from '@/directives/smart-tooltip'
 import globalMixins from '@/common/global-mixins'
 import AppVMenu from '@/fragments/v-menu/VMenu'
 import topBorder from '@/directives/top-border'
-import capitalize from '@/filters/capitalize'
 import HMenu from '@/fragments/h-menu/HMenu'
-import uppercase from '@/filters/uppercase'
 import title from '@/directives/title'
 import focus from '@/directives/focus'
 import box from '@/fragments/box/Box'
-import theme from '@/config/theme'
 import bg from '@/directives/bg'
-import Vue from 'vue'
+import vuetify from '@/common/vuetify'
+import { appHooks } from '@/support/app-hooks'
+import { createApp } from 'vue'
 
-
-import '../../node_modules/vuetify/src/stylus/app.styl'
-
-import {
-  Vuetify,
-  VApp,
-  VNavigationDrawer,
-  VFooter,
-  VList,
-  VBtn,
-  VMenu,
-  VIcon,
-  VGrid,
-  VToolbar,
-  transitions,
-  VDivider,
-  VExpansionPanel,
-  VSubheader,
-  VForm,
-  VTextField,
-  VTextarea,
-  VDialog,
-  VCard,
-  VJumbotron,
-  VSnackbar,
-  VSelect,
-  VCheckbox,
-  VTabs,
-  VDataTable,
-  VProgressLinear,
-  VChip,
-  VSwitch,
-  VAlert,
-  VImg,
-  VBtnToggle,
-  VTooltip,
-  VAutocomplete,
-  VSlider,
-  VBadge,
-  VBottomNav,
-  VCarousel,
-  VItemGroup
-} from 'vuetify'
-
-Vue.use(Vuetify, {
-  theme: theme,
-  components: {
-    VApp,
-    VNavigationDrawer,
-    VFooter,
-    VList,
-    VBtn,
-    VMenu,
-    VIcon,
-    VGrid,
-    VToolbar,
-    transitions,
-    VDivider,
-    VExpansionPanel,
-    VSubheader,
-    VForm,
-    VTextField,
-    VTextarea,
-    VDialog,
-    VCard,
-    VJumbotron,
-    VSnackbar,
-    VSelect,
-    VCheckbox,
-    VTabs,
-    VDataTable,
-    VProgressLinear,
-    VChip,
-    VSwitch,
-    VAlert,
-    VImg,
-    VBtnToggle,
-    VTooltip,
-    VAutocomplete,
-    VSlider,
-    VBadge,
-    VBottomNav,
-    VCarousel,
-    VItemGroup
+/**
+ * Register the app wide plugins, mixins, directives and components on a Vue app.
+ * It is used by the main app and also by apps created at runtime
+ * (e.g. the print templates or the html markers), so that they behave the same
+ * @param {App} app - Vue app created with createApp
+ * @param {Object} options - {i18n, store, router} plugins to be used, if defined
+ * @returns {App}
+ */
+const prepareApp = (app, options = {}) => {
+  app.use(vuetify)
+  if (options.i18n) {
+    app.use(options.i18n)
   }
-})
+  if (options.store) {
+    app.use(options.store)
+  }
+  if (options.router) {
+    app.use(options.router)
+  }
 
-// turn off console message saying we are in dev mode
-Vue.config.productionTip = false
+  // The app hooks are shared by all components and also used by
+  // plugins and the custom hooks defined in src/config/hooks.js
+  app.config.globalProperties.appHooks = appHooks
 
-// Add global mixins to vue instance
-Vue.mixin(globalMixins)
+  // Add global mixins to vue instance
+  app.mixin(globalMixins)
 
-// add global custom directives
-Vue.directive('top-border', topBorder)
-Vue.directive('bg', bg)
-Vue.directive('title', title)
-Vue.directive('click-outside', clickOutside)
-Vue.directive('focus', focus)
-Vue.directive('smart-tooltip', smartTooltip)
+  // add global custom directives
+  app.directive('top-border', topBorder)
+  app.directive('bg', bg)
+  app.directive('title', title)
+  app.directive('click-outside', clickOutside)
+  app.directive('focus', focus)
+  app.directive('smart-tooltip', smartTooltip)
 
+  // add global custom components
+  app.component('box', box)
+  app.component('app-h-menu', HMenu)
+  app.component('app-v-menu', AppVMenu)
+  app.component('wrapper-tag', wrapperTag)
 
-// add global custom components
-Vue.component('box', box)
-Vue.component('app-h-menu', HMenu)
-Vue.component('app-v-menu', AppVMenu)
-Vue.component('wrapper-tag', wrapperTag)
+  return app
+}
 
-// add global custom filters
-Vue.filter('uppercase', uppercase)
-Vue.filter('capitalize', capitalize)
+/**
+ * Create a Vue app with all the app wide plugins, mixins, directives and components
+ * @param {Object} rootComponent
+ * @param {Object} rootProps
+ * @param {Object} options - {i18n, store, router}
+ * @returns {App}
+ */
+const createVueApp = (rootComponent, rootProps = null, options = {}) => {
+  const app = createApp(rootComponent, rootProps)
+  return prepareApp(app, options)
+}
 
-export default Vue
+export { prepareApp, createVueApp }
+export default createVueApp

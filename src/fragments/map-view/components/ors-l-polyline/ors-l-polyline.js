@@ -1,5 +1,5 @@
 import OrsExtendedPolyline from './ors-extended-polyline'
-import {LPolyline, LPopup, LTooltip} from 'vue2-leaflet'
+import {LPolyline, LPopup, LTooltip} from '@vue-leaflet/vue-leaflet'
 import constants from '@/resources/constants'
 import GeoUtils from '@/support/geo-utils'
 import Utils from '@/support/utils'
@@ -7,6 +7,7 @@ import store from '@/store/store'
 import lodash from 'lodash'
 
 export default {
+  emits: ['click', 'rightClicked', 'followPolyline', 'addStopViaPolylineDrag'],
   data () {
     return {
       orsExtendedPolyline: null,
@@ -99,9 +100,22 @@ export default {
     followPolyline (data) {
       this.$emit('followPolyline', data)
     },
+    /**
+     * Get the leaflet polyline object (created asynchronously by vue-leaflet)
+     * @returns {Object|null}
+     */
+    getLeafletPolyline () {
+      const polyline = this.$refs.foregroundPolyline
+      return polyline && polyline.leafletObject ? polyline.leafletObject : null
+    },
+    polylineReady () {
+      if (this.$mdAndUpResolution && !Utils.isMobile()) {
+        this.updatePopup()
+      }
+    },
     rightClicked (event) {
-      if (this.$refs.foregroundPolyline && this.$refs.foregroundPolyline.mapObject) {
-        this.$refs.foregroundPolyline.mapObject.closePopup()
+      if (this.getLeafletPolyline()) {
+        this.getLeafletPolyline().closePopup()
       }
       this.$emit('rightClicked', event)
     },
@@ -111,9 +125,9 @@ export default {
       })
     },
     updatePopup () {
-      if (this.$refs.foregroundPolyline && this.popupContent) {
+      if (this.getLeafletPolyline() && this.popupContent) {
         // Create and show popup
-        this.$refs.foregroundPolyline.mapObject.bindPopup(this.popupContent, {autoClose: true, closeOnClick: true, autoPan: false}).openPopup()
+        this.getLeafletPolyline().bindPopup(this.popupContent, {autoClose: true, closeOnClick: true, autoPan: false}).openPopup()
       }
     },
     /**
@@ -125,7 +139,7 @@ export default {
      * @emits click
      */
     click (event) {
-      if (!this.notActive && this.$refs.foregroundPolyline.mapObject) {
+      if (!this.notActive && this.getLeafletPolyline()) {
         this.openPopup(event)
       } else {
         this.$emit('click', event)
@@ -138,7 +152,10 @@ export default {
      * @fire polylineClicked
      */
     showPolylinePointDetails (event) {
-      const leafletPolylineObject = this.$refs.foregroundPolyline.mapObject
+      const leafletPolylineObject = this.getLeafletPolyline()
+      if (!leafletPolylineObject) {
+        return
+      }
       let originalEvent = event.originalEvent || event
       originalEvent.stopPropagation()
       originalEvent.preventDefault()
@@ -189,7 +206,7 @@ export default {
       }
       if (this.route.summary) {
         const summaryCopy = Object.assign({}, this.route.summary)
-        const humanizedData = GeoUtils.getHumanizedTimeAndDistance(summaryCopy, this.$t('global.units'))
+        const humanizedData = GeoUtils.getHumanizedTimeAndDistance(summaryCopy, this.$tm('global.units'))
         let tooltipInnerContent = ''
         if (humanizedData.duration) {
           tooltipInnerContent += `<b>${humanizedData.duration}</b><br>`
@@ -225,11 +242,6 @@ export default {
       }
       // This will add custom behaviors to the vue2-leaflet polyline
       this.orsExtendedPolyline = new OrsExtendedPolyline(this)
-    }
-  },
-  mounted() {
-    if (this.$mdAndUpResolution && !Utils.isMobile()) {
-      this.updatePopup()
     }
   },
 }

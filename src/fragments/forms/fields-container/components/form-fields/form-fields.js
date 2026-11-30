@@ -1,3 +1,4 @@
+import { defineAsyncComponent } from 'vue'
 import dependencyService from '@/support/dependency-service.js'
 import defaultMapSettings from '@/config/default-map-settings'
 import SliderCombo from '../slider-combo/SliderCombo.vue'
@@ -121,7 +122,7 @@ export default {
       this.$emit('fieldUpdated', passingData)
 
       this.updateFieldsStatus()
-      this.$forceUpdate()
+      this.safeForceUpdate()
     },
 
     /**
@@ -201,11 +202,11 @@ export default {
 
         // Try first the orsMapFilters resource
         let translationKey = parameter.translation_key || parameter.name
-        let translationObject = this.$t(`orsMapFilters.filters.${translationKey}`)
+        let translationObject = this.$tm(`orsMapFilters.filters.${translationKey}`) || {}
         if (translationObject.enum && translationObject.enum[itemValue]) {
           translation = translationObject.enum[itemValue]
         } else { // Fall back to orsDictionary
-          let dicObj = this.$t('orsDictionary')
+          let dicObj = this.$tm('orsDictionary')
           translation = dicObj[itemValue]
         }
       } else { // if it is a number, then do not translate it
@@ -269,6 +270,6 @@ export default {
   components: {
     SliderCombo,
     // Avoid cyclic dependency by loading components asynchronously
-    'form-fields': () => import('./FormFields.vue')
+    'form-fields': defineAsyncComponent(() => import('./FormFields.vue'))
   }
 }

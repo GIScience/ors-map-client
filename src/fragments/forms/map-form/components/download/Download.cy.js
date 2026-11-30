@@ -8,7 +8,7 @@ const downloadsFolder = Cypress.config('downloadsFolder')
 describe('<Download />', () => {
   beforeEach(() => {
     cy.mount(Download, {
-      propsData: {
+      props: {
         mapViewData: mapViewDataTemplates.route
       }, i18n: I18nBuilder.build(), store: store
     })
@@ -73,9 +73,9 @@ describe('<Download />', () => {
   })
 
   function choose_format_change_name_and_download(format, ext) {
-    cy.get('.v-list__tile__content').contains(format).click()
-    cy.get('.v-text-field__slot > input').clear()
-    cy.get('.v-text-field__slot > input').type(format)
+    cy.get('.v-list-item').contains(format).click()
+    cy.get('.export-file-name input').clear()
+    cy.get('.export-file-name input').type(format)
     cy.get('.download-modal .download').click()
     cy.get('.download-modal').should('not.exist')
     cy.readFile(`${downloadsFolder}/${format}.${ext}`).as('output')

@@ -11,10 +11,9 @@ describe('download functionality', function () {
     cy.get('.download-modal')
     cy.get('.export-file-name input[type=text]').clear()
     cy.get('.export-file-name input[type=text]').type(cleanName)
-    cy.get('.download-format .v-select__selections').click()
-    cy.get('.v-menu__content--fixed > .v-select-list > .v-list')
-      .contains('div > .v-list__tile > ' +
-    '.v-list__tile__content > .v-list__tile__title', typeTitle).click({force: true})
+    cy.get('.download-format .v-field').click()
+    cy.get('.v-overlay__content .v-list')
+      .contains('.v-list-item-title', typeTitle).click({force: true})
     cy.get('.download').click()
     let fileName = `${cleanName}.${ext}`
     return path.join(Cypress.config('downloadsFolder'), fileName)

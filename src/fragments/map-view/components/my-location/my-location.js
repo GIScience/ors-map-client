@@ -26,7 +26,7 @@ export default {
      * Handles the menu activation event
      */
     activatorClicked () {
-      this.menuOpen = !this.menuOpen
+      // the menu open state is toggled by the menu activator itself
       if (this.locationActive) {
         this.setLocationFromBrowser(false)
         this.toolTipVisible = false

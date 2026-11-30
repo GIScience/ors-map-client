@@ -1,15 +1,14 @@
-import PreparedVue from '@/common/prepared-vue.js'
+import { nextTick } from 'vue'
 const focus = {
-  inserted: (el, binding) => {
+  mounted: (el, binding) => {
     focus.processFocus(el, binding)
   },
-  update: (el, binding) => {
+  updated: (el, binding) => {
     focus.processFocus(el, binding)
   },
   processFocus: (el, binding) => {
     if (binding.value) {
-      let VueRoot = PreparedVue
-      VueRoot.nextTick(() => {
+      nextTick(() => {
         setTimeout(() => {
           let inputs = el.getElementsByTagName('input')
           if (inputs.length === 1) {

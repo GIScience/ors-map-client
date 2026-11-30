@@ -1,15 +1,21 @@
 import * as showToaster from './show-toaster-mixin'
 import appConstants from '@/resources/constants'
-import AppHooks from '@/support/app-hooks'
 import {EventBus} from '@/common/event-bus'
 
 
 const globalMixins = {
-  data: () => ({
-    appHooks: new AppHooks()
-  }),
   methods: {
     ...showToaster, // mix the show toaster methods here
+
+    /**
+     * Force a re-render, but only when the component is mounted
+     * ($forceUpdate fails if it is called before the component is mounted, e.g. in `created`)
+     */
+    safeForceUpdate () {
+      if (this.$.isMounted && !this.$.isUnmounted) {
+        this.$forceUpdate()
+      }
+    },
 
     confirmDialog (title, text, options) {
       const confirm = options || {}
@@ -19,7 +25,7 @@ const globalMixins = {
       EventBus.$emit('triggerConfirm', confirm)
 
       return new Promise((resolve, reject) => {
-        EventBus.$on('confirmAnswered', (result) => {
+        EventBus.$once('confirmAnswered', (result) => {
           if (result.response === 'yes') {
             resolve(result)
           } else {
@@ -35,7 +41,7 @@ const globalMixins = {
       EventBus.$emit('triggerShowInfo', info)
 
       return new Promise((resolve) => {
-        EventBus.$on('infoOk', () => {
+        EventBus.$once('infoOk', () => {
           resolve()
         })
       })
@@ -43,15 +49,15 @@ const globalMixins = {
   },
   computed: {
     $xlResolution () {
-      const extraLow = this.$vuetify.breakpoint.xs
+      const extraLow = this.$vuetify.display.xs
       return extraLow
     },
     $lowResolution () {
-      const lowResolution = this.$vuetify.breakpoint.smAndDown
+      const lowResolution = this.$vuetify.display.smAndDown
       return lowResolution
     },
     $highResolution () {
-      const highResolution = this.$vuetify.breakpoint.lgAndUp
+      const highResolution = this.$vuetify.display.lgAndUp
       return highResolution
     },
 
@@ -61,11 +67,11 @@ const globalMixins = {
     },
 
     $mdAndUpResolution () {
-      const mdAndUpResolution = this.$vuetify.breakpoint.mdAndUp
+      const mdAndUpResolution = this.$vuetify.display.mdAndUp
       return mdAndUpResolution
     },
     $mdAndDownResolution () {
-      const mdAndDownResolution = this.$vuetify.breakpoint.mdAndDown
+      const mdAndDownResolution = this.$vuetify.display.mdAndDown
       return mdAndDownResolution
     },
     constants () {

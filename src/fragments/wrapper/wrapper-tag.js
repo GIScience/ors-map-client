@@ -1,8 +1,10 @@
+import { h } from 'vue'
+
 const wrapperTag = {
-  render (createElement) {
-    return createElement(
+  render () {
+    return h(
       this.tag, // tag name
-      this.$slots.default // array of children
+      this.$slots.default ? this.$slots.default() : [] // children
     )
   },
   props: {

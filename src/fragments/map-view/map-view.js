@@ -28,34 +28,30 @@
  */
 
 import {
-  LCircle,
   LCircleMarker,
-  LControlAttribution,
   LControlLayers,
   LControlScale,
-  LControlZoom,
-  LGeoJson,
-  LLayerGroup,
   LMap,
   LPolygon,
   LPopup,
   LTileLayer,
-  LTooltip,
-  LWMSTileLayer
-} from 'vue2-leaflet'
+  LWmsTileLayer
+} from '@vue-leaflet/vue-leaflet'
+import { markRaw } from 'vue'
 
 import routeData from '@/support/map-data-services/ors-response-data-extractors/route-data'
 import ExtraInfoHighlight from './components/extra-info-highlight/ExtraInfoHighlight'
 import MapRightClick from './components/map-right-click/MapRightClick'
 import MapViewMarkers from './components/map-view-markers/MapViewMarkers'
-import LControlPolylineMeasure from 'vue2-leaflet-polyline-measure'
+import LControlPolylineMeasure from './components/l-control-polyline-measure/LControlPolylineMeasure.vue'
 import MapLeftClick from './components/map-left-click/MapLeftClick'
 import OrsLPolyline from './components/ors-l-polyline/OrsLPolyline'
 import AdminAreaLoader from '@/support/admin-area-loader'
 import MyLocation from './components/my-location/MyLocation'
-import {GestureHandling} from 'leaflet-gesture-handling'
+// registers the gestureHandling map handler (used via the map options)
+import 'leaflet-gesture-handling'
 import orsDictionary from '@/resources/ors-dictionary'
-import LHeightGraph from 'vue2-leaflet-height-graph'
+import LHeightGraph from './components/l-height-graph/LHeightGraph.vue'
 import PolygonUtils from '@/support/polygon-utils'
 import MapViewData from '@/models/map-view-data'
 import drawLocales from 'leaflet-draw-locales'
@@ -68,7 +64,10 @@ import Utils from '@/support/utils'
 import theme from '@/config/theme'
 import Place from '@/models/place'
 import {EventBus} from '@/common/event-bus'
-import 'vue2-leaflet-draw-toolbar'
+// leaflet-draw provides the avoid polygon drawing control and also
+// Leaflet.GeometryUtil.geodesicArea used by GeoUtils, so it is always imported
+import 'leaflet-draw'
+import 'leaflet-draw/dist/leaflet.draw.css'
 import Leaflet from 'leaflet'
 import lodash from 'lodash'
 // Import leaflet-related styles
@@ -81,17 +80,11 @@ export default {
     LMap,
     LTileLayer,
     OrsLPolyline,
-    LLayerGroup,
-    LTooltip,
     LPopup,
-    LControlZoom,
-    LControlAttribution,
     LControlScale,
     LControlLayers,
-    'l-wms-tile-layer': LWMSTileLayer,
-    LGeoJson,
+    'l-wms-tile-layer': LWmsTileLayer,
     LPolygon,
-    LCircle,
     LCircleMarker,
     LControlPolylineMeasure,
     ExtraInfoHighlight,
@@ -261,7 +254,7 @@ export default {
         attributionControl: true,
         gestureHandling: this.$store.getters.embed,
         gestureHandlingOptions: {
-          text: this.$t('mapView.gestureHandling'),
+          text: this.$tm('mapView.gestureHandling'),
           duration: 1000
         }
       }
@@ -316,7 +309,7 @@ export default {
         let index = 0
 
         for (const summary of route.properties.extras[extraKey].summary) {
-          const polylineData = buildExtraHighlightPolylineData(route.properties.extras[extraKey].values, extraKey, index, summary.value, this.$t)
+          const polylineData = buildExtraHighlightPolylineData(route.properties.extras[extraKey].values, extraKey, index, summary.value, (key) => this.$tm(key))
           highlightData.sections.push(polylineData)
           index++
         }
@@ -468,7 +461,7 @@ export default {
      * @returns {Object} options
      */
     polylineMeasureOptions() {
-      const options = mapDefinitions.polylineMeasureOptions(this.$t('mapView.polylineMeasure'))
+      const options = mapDefinitions.polylineMeasureOptions(this.$tm('mapView.polylineMeasure'))
       this.$root.appHooks.run('polylineMeasureOptionsBuilt', options)
       return options
     },
@@ -537,7 +530,7 @@ export default {
     lHeightGraphOptions() {
       let mappings = undefined
       let activeRoute = this.localMapViewData.routes[this.$store.getters.activeRouteIndex]
-      let heightGraphTranslations = this.$t('mapView.heightGraph')
+      let heightGraphTranslations = this.$tm('mapView.heightGraph')
 
       // Build the mapping for the extra info
       // that will be displayed in the graph
@@ -546,7 +539,7 @@ export default {
       let extras = lodash.get(activeRoute, 'properties.extras')
       if (extras) {
         let dict = orsDictionary
-        let translations = this.$t('orsDictionary')
+        let translations = this.$tm('orsDictionary')
         mappings = {}
         // Set the mapping for each extra info key
         for (let extraKey in extras) {
@@ -1291,11 +1284,15 @@ export default {
             // If not, it wil be available only in the next tick
             context.$nextTick(() => {
               context.buildAndSetBounds()
-              if (context.$refs.map && context.isValidBounds(context.dataBounds)) {
-                context.map = context.$refs.map.mapObject // Work as expected when wrapped in a $nextTick
-                context.fit(maxFitBoundsZoom)
+              if (context.isValidBounds(context.dataBounds)) {
+                // The map object is created asynchronously by vue-leaflet
+                context.getMapObject().then(() => {
+                  context.fit(maxFitBoundsZoom)
+                  resolve()
+                })
+              } else {
+                resolve()
               }
-              resolve()
             })
           }
         })
@@ -1553,17 +1550,20 @@ export default {
      * @returns {Promise}
      */
     getMapObject() {
-      let context = this
-      return new Promise((resolve) => {
-        if (context.map) {
-          resolve(context.map)
-        } else {
-          context.$nextTick(() => {
-            context.map = context.$refs.map.mapObject
-            resolve(context.map)
-          })
-        }
-      })
+      if (this.map) {
+        return Promise.resolve(this.map)
+      }
+      // The leaflet map is created asynchronously by vue-leaflet (see leafletMapReady)
+      return this.leafletMapReadyPromise
+    },
+    /**
+     * Handle the vue-leaflet map ready event
+     * The leaflet map object must not be made reactive (proxied by Vue)
+     * @param {Object} map - leaflet map
+     */
+    leafletMapReady(map) {
+      this.map = markRaw(map)
+      this.resolveLeafletMapReady(this.map)
     },
     /**
      * Set the drawing tool. Avoid multiple calls by debouncing
@@ -1575,7 +1575,7 @@ export default {
         }
 
         // If the map object is already defined, go ahead
-        if (this.$refs.map && this.$refs.map.mapObject) {
+        if (this.map) {
           this.setAvoidPolygonDrawingTool()
         } else { // if not, wait a second and execute it again
           this.setDrawingTimeout = setTimeout(() => {
@@ -1591,7 +1591,7 @@ export default {
      */
     setAvoidPolygonDrawingTool() {
       // Get a reference to the map object
-      const map = this.$refs.map.mapObject
+      const map = this.map
 
       if (!this.showControls && this.drawControlRef) {
         map.removeControl(this.drawControlRef)
@@ -1629,7 +1629,7 @@ export default {
         Leaflet.drawLocal = locale
 
         // Add the draw control with custom locale to the map
-        this.drawControlRef = new Leaflet.Control.Draw(this.drawOptions)
+        this.drawControlRef = markRaw(new Leaflet.Control.Draw(this.drawOptions))
         map.addControl(this.drawControlRef)
 
         const context = this
@@ -1869,7 +1869,7 @@ export default {
      * @emits avoidPolygonsChanged
      */
     notifyAvoidPolygonsChanged() {
-      if (this.$refs.map.mapObject) {
+      if (this.map) {
         this.localAvoidPolygons = this.extractAvoidPolygonsFromMap(true)
         this.$emit('avoidPolygonsChanged', this.localAvoidPolygons)
       }
@@ -1971,9 +1971,9 @@ export default {
           map.setMaxBounds(bounds)
           map.fitBounds(bounds, {padding: [20, 20], maxZoom: 18})
 
-          context.regionLayer = Leaflet.polygon(coords, {
+          context.regionLayer = markRaw(Leaflet.polygon(coords, {
             color: 'red', fillColor: '#000', opacity: 1, weight: 1, fillOpacity: 0.3
-          }).addTo(map)
+          }).addTo(map))
 
         })
       }
@@ -2073,11 +2073,6 @@ export default {
 
     this.setListeners()
 
-    // Add the gesture handling so that when the user is
-    // scrolling a page (embed state) with an ors map it
-    // will actually scroll the page and not the map
-    Leaflet.Map.addInitHook('addHandler', 'gestureHandling', GestureHandling)
-
     // Once the map component is mounted, load the map data
     this.loadMapData()
     this.setDrawingTool()
@@ -2088,6 +2083,10 @@ export default {
    * and set the map center on create
    */
   created() {
+    // Resolved when vue-leaflet has created the leaflet map (see leafletMapReady)
+    this.leafletMapReadyPromise = new Promise((resolve) => {
+      this.resolveLeafletMapReady = resolve
+    })
     // Copy the prop value to a local prop,
     // so it can be modified locally
     this.getImgSrc = Utils.getImgSrc

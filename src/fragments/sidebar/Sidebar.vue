@@ -2,29 +2,28 @@
   <div >
     <v-navigation-drawer
       touchless
-      app
-      clipped
-      stateless
-      hide-overlay
+      persistent
+      :scrim="false"
       class="sidebar"
       v-model="isSideBarOpen"
       disable-resize-watcher
+      disable-route-watcher
       :width="$mdAndUpResolution ? $store.getters.sidebarFullWidth : $store.getters.sidebarShrunkWidth"
       :permanent="$store.getters.leftSideBarPinned"
       :class="{'auto-height': $lowResolution && !$store.getters.leftSideBarPinned, 'full-height': $store.getters.leftSideBarPinned}">
 
       <div class="sidebar-header" :style="{height: $store.getters.sidebarHeaderHeight + 'px'}">
-        <v-layout row class="sidebar-header-top" >
-          <v-flex xs6 md9>
+        <v-row no-gutters class="sidebar-header-top" >
+          <v-col cols="6" md="9">
             <div class="logo-container">
               <a :href="homeUrl"><img height="52.5" class="medium ml-2" :src="getImgSrc('logoImgSrc')" :title="getConfigVal('appName')" :alt="getConfigVal('appName')"></a>
             </div>
-          </v-flex>
+          </v-col>
           <v-spacer></v-spacer>
-          <v-flex xs6 md3 class="sidebar-top-menu" >
+          <v-col cols="6" md="3" class="sidebar-top-menu" >
             <top-menu></top-menu>
-          </v-flex>
-        </v-layout>
+          </v-col>
+        </v-row>
         <!--<profile-selector></profile-selector>-->
       </div>
 
@@ -49,11 +48,11 @@
         <app-footer></app-footer>
       </div>
     </v-navigation-drawer>
-    <v-btn fab small v-if="isSideBarOpen && $highResolution" :title="$t('sidebar.hideSidebar')" class="toggle-sidebar" :class="{'hidden': !isSideBarOpen, 'low-res': $lowResolution}" @click.stop="isSideBarOpen = false" >
-      <v-icon large >keyboard_arrow_left </v-icon>
+    <v-btn icon size="small" v-if="isSideBarOpen && $highResolution" :title="$t('sidebar.hideSidebar')" class="toggle-sidebar" :class="{'hidden': !isSideBarOpen, 'low-res': $lowResolution}" @click.stop="isSideBarOpen = false" >
+      <v-icon size="large" >keyboard_arrow_left </v-icon>
     </v-btn>
-    <v-btn fab small v-else-if="!isSideBarOpen && !$lowResolution && !$store.getters.embed" :title="$t('sidebar.showSidebar')" class="toggle-sidebar" :class="{'hidden': !isSideBarOpen}" @click.stop="isSideBarOpen = true" >
-      <v-icon large >keyboard_arrow_right </v-icon>
+    <v-btn icon size="small" v-else-if="!isSideBarOpen && !$lowResolution && !$store.getters.embed" :title="$t('sidebar.showSidebar')" class="toggle-sidebar" :class="{'hidden': !isSideBarOpen}" @click.stop="isSideBarOpen = true" >
+      <v-icon size="large" >keyboard_arrow_right </v-icon>
     </v-btn>
   </div>
 </template>

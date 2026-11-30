@@ -106,18 +106,18 @@
   background: white !important;
   color: black;
 }
-.move-map-arrow.left{
+.move-map-arrow.arrow-left{
   left: 35px;
   top: calc(50% - 10px);
 }
-.move-map-arrow.right{
+.move-map-arrow.arrow-right{
   top: calc(50% - 10px);
   right: 45px;
 }
-.move-map-arrow.up{
+.move-map-arrow.arrow-up{
   left: calc(50% - 30px);
   top: 70px;
 }
-.move-map-arrow.down{
+.move-map-arrow.arrow-down{
   left: calc(50% - 30px);
 }

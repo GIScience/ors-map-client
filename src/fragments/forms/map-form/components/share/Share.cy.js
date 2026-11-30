@@ -8,7 +8,7 @@ describe('<Share />', () => {
   beforeEach(() => {
     cy.viewport(600, 562)
     cy.mount(Share, {
-      i18n: I18nBuilder.build(), store: store, propsData: {
+      i18n: I18nBuilder.build(), store: store, props: {
         url: mockUrl
       }
     })

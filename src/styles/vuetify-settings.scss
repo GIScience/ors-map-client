@@ -1,0 +1,12 @@
+@use 'vuetify/settings' with (
+  // Same breakpoints as the display thresholds in src/common/vuetify.js
+  $grid-breakpoints: (
+    'xs': 0,
+    'sm': 600px,
+    'md': 960px,
+    'lg': 1264px,
+    'xl': 1904px,
+    'xxl': 2560px,
+  ),
+  $button-text-transform: uppercase,
+);

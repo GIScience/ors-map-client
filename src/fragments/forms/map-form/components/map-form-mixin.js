@@ -174,7 +174,7 @@ export default {
       // Propagate place view notifies Vue, that an object inside an array has changed
       this.propagatePlaceChange(index)
       // Force a digest
-      this.$forceUpdate()
+      this.safeForceUpdate()
     },
 
     /**
@@ -187,9 +187,9 @@ export default {
         // Tell VueJS that the and object property (coordinates)  at the
         // given index has changed (so the view will be updated)
         let freshPlace = new Place(place.lng, place.lat, place.placeName)
-        this.$set(this.places, index, freshPlace)
+        this.places[index] = freshPlace
 
-        // The above VueJS $set will remove all other parameters properties
+        // The above assignment will remove all other parameters properties
         // so after executing it, we restore other properties of the parameter object
         for (let key in place) {
           if (key !== 'coordinates') {
@@ -197,7 +197,7 @@ export default {
           }
         }
       } else {
-        this.$set(this.places, index, new Place())
+        this.places[index] = new Place()
       }
     }
   }

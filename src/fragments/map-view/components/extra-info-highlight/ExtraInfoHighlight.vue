@@ -1,11 +1,11 @@
 <template>
   <div>
     <template v-if="highlightedPolylines" >
-      <template v-for="(polyline, index) in highlightedPolylines">
+      <template v-for="(polyline, index) in highlightedPolylines" :key="index">
         <l-polyline :lat-lngs="polyline.polylines" :weight="10" :color="'white'" :opacity="highlightedPolylines.length === 1 ? 1 : 0"></l-polyline>
-        <l-polyline :key="index" :lat-lngs="polyline.polylines" :weight="8" :color="polyline.color">
-        <l-tooltip v-html="polyline.label"></l-tooltip>
-      </l-polyline>
+        <l-polyline :lat-lngs="polyline.polylines" :weight="8" :color="polyline.color">
+          <l-tooltip><div v-html="polyline.label"></div></l-tooltip>
+        </l-polyline>
         <l-polyline :lat-lngs="polyline.polylines" :weight="2" :color="'white'" :opacity="highlightedPolylines.length === 1 ? 1 : 0" dash-array="1 4"></l-polyline>
       </template>
     </template>

@@ -1,12 +1,12 @@
 import orsDictionary from '@/resources/ors-dictionary'
 import lodash from 'lodash'
 
-function getExtraValueLabel(extraKey, value, $t) {
+function getExtraValueLabel(extraKey, value, $tm) {
   let dict = orsDictionary
   if (dict[extraKey] && dict[extraKey][value]) {
     const key = dict[extraKey][value]
 
-    const labels = $t('orsDictionary')
+    const labels = $tm('orsDictionary')
     if (labels[key]) {
       return labels[key]
     }
@@ -27,9 +27,16 @@ function colorValue(extraKey, index, value = null) {
   return color
 }
 
-export function buildExtraHighlightPolylineData(values, extraKey, index, value, $t) {
+/**
+ * @param {Array} values
+ * @param {String} extraKey
+ * @param {Number} index
+ * @param {*} value
+ * @param {Function} $tm - function that returns translation objects, like the component's $tm
+ */
+export function buildExtraHighlightPolylineData(values, extraKey, index, value, $tm) {
   const color = colorValue(extraKey, index, value)
-  const label = getExtraValueLabel(extraKey, value, $t).toLowerCase()
+  const label = getExtraValueLabel(extraKey, value, $tm).toLowerCase()
   // Values contains an array with the following data:
   // a) position `zero` - the starting index on the route polyline array of
   // where the given extra info starts

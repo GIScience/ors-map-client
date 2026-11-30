@@ -16,6 +16,7 @@
       @baselayerchange="baseLayerChanged"
       @click.exact="mapLeftClick"
       @dragend="mapMoved"
+      @ready="leafletMapReady"
       :max-zoom="maxZoom"
       :min-zoom="2"
       :center="mapCenter"
@@ -23,7 +24,7 @@
       :options="mapOptions"
       :style="{height: mapHeight + 'px'}">
 
-      <l-control-polyline-measure v-if="showControls && distanceMeasureToolAvailable" :options="polylineMeasureOptions"/>
+      <l-control-polyline-measure v-if="map && showControls && distanceMeasureToolAvailable" :map="map" :options="polylineMeasureOptions"/>
       <l-control-scale position="bottomleft" :imperial="true" :metric="true"></l-control-scale>
 
       <!-- draw tool bar is added programmatically via map-view.js setAvoidPolygonDrawingTool method -->
@@ -45,9 +46,8 @@
 
       <!--render polygons -->
       <template v-if="polygons">
-        <template v-for="(polygon, index) in polygons">
+        <template v-for="(polygon, index) in polygons" :key="index+'-polygon'">
           <l-polygon v-if="polygon.properties.visible"
-            :key="index+'-polygon'"
             @click="isochroneClicked(index, polygon, $event)"
             :lat-lngs="polygon.latLngs"
             :opacity="polygon.properties.opacity"
@@ -80,8 +80,8 @@
           </div>
         </l-popup>
       </l-circle-marker>
-      <template  v-for="(alternativeRoute) in alternativeRoutes">
-        <ors-l-polyline :key="alternativeRoute.properties.index" not-active
+      <template v-for="(alternativeRoute) in alternativeRoutes" :key="alternativeRoute.properties.index">
+        <ors-l-polyline not-active
           :color="alternativeRouteColor"
           @click="alternativeRouteIndexSelected(alternativeRoute.properties.index, $event)"
           :route="alternativeRoute" >
@@ -104,7 +104,6 @@
         :visible="tileProvider.visible"
         :url="tileProvider.url"
         :attribution="tileProvider.attribution"
-        :token="tileProvider.token"
         :options="{maxZoom: tileProvider.maxZoom}"
         layer-type="base"/>
       <l-tile-layer
@@ -114,7 +113,6 @@
         :visible="layer.visible"
         :url="layer.url"
         :attribution="layer.attribution"
-        :token="layer.token"
         layer-type="overlay"/>
       <l-wms-tile-layer
         v-for="layer in wmsOverlayerTileProviders"
@@ -130,39 +128,39 @@
         :transparent="true"
         :opacity="layer.opacity"
         layer-type="overlay"/>
-      <v-btn fab small @click.stop="toggleAccessibleMode" v-if="accessibilityToolAvailable"
+      <v-btn icon size="small" @click.stop="toggleAccessibleMode" v-if="accessibilityToolAvailable"
         :title="$t('maps.toggleAccessibleMode')"
         :class="{'extra-low-resolution': $xlResolution}"
-        class="do-not-trigger-close-bottom-nav accessibility-btn" >
-        <v-icon large :color="$store.getters.mapSettings.accessibleModeActive? 'primary': 'default'" >accessibility</v-icon>
+        class="do-not-trigger-close-bottom-nav accessibility-btn">
+        <v-icon size="large" :color="$store.getters.mapSettings.accessibleModeActive? 'primary': 'default'">accessibility</v-icon>
       </v-btn>
-      <v-btn fab small v-if="canFitFeatures && showControls"
+      <v-btn icon size="small" v-if="canFitFeatures && showControls"
         class="fit-all-features"
         :title="$t('mapView.fitAllFeatures')"
         :class="{'extra-low-resolution': $xlResolution}"
-        @click.stop="fitAllFeatures()" >
-        <v-icon large >all_out</v-icon>
+        @click.stop="fitAllFeatures()">
+        <v-icon size="large">all_out</v-icon>
       </v-btn>
 
       <!-- highlight extra info polyline -->
       <extra-info-highlight v-if="displayActiveRouteData && extraInfo" @closed="extraInfo = null" @beforeOpen="isAltitudeModalOpen = false" :extra-info="extraInfo" :polyline-data="activeRouteData.geometry.coordinates"/>
 
-      <l-height-graph v-if="isAltitudeModalOpen" @closed="closeAltitudeInfo" lg8 sm11 :data="localMapViewDataRawData" :options="lHeightGraphOptions"/>
+      <l-height-graph v-if="map && isAltitudeModalOpen" :map="map" @closed="closeAltitudeInfo" :cols="{sm: 11, lg: 8}" :data="localMapViewDataRawData" :options="lHeightGraphOptions"/>
       <my-location v-if="showMyLocationControl" class="my-location-btn" :active="myLocationActive" @updateLocation="updateMyLocation"></my-location>
       <img class="over-brand" v-if="showBrand && showControls" :src="getImgSrc('brandLogoSrc')" :alt="$t('global.brand')" :title="$t('global.brand')">
 
       <!-- the container below might be used to to programmatically add controls/components -->
       <div ref="customMapControlsContainer" style="z-index: 501" class="custom-controls" ></div>
     </l-map>
-    <v-btn v-if="$store.getters.embed" small :title="$t('mapView.viewOnORS')" class="view-on-ors" target="_blank" :href="nonEmbedUrl" > {{$t('mapView.viewOnORS')}} <v-icon right small >open_in_new</v-icon> </v-btn>
+    <v-btn v-if="$store.getters.embed" size="small" :title="$t('mapView.viewOnORS')" class="view-on-ors" target="_blank" :href="nonEmbedUrl"> {{$t('mapView.viewOnORS')}} <v-icon end size="small">open_in_new</v-icon> </v-btn>
     <map-right-click v-if="!$store.getters.embed" :map-view-data="mapViewData" @closed="clickLatLng = null" @rightClickEvent="handleRightClickEvent"></map-right-click>
     <map-left-click :show="showControls && showClickPopups" :current-zoom="zoom" @closed="clickLatLng = null" @directionsToPoint="directionsToPoint"></map-left-click>
 
     <div v-if="$store.getters.mapSettings.accessibleModeActive">
-      <v-btn fab small @click="moveMapCenter('left')" :title="$t('mapView.moveMapPositionToLeft')" class="move-map-arrow left do-not-trigger-close-bottom-nav" > <v-icon large color="primary" >arrow_back</v-icon> </v-btn>
-      <v-btn fab small @click="moveMapCenter('up')" :title="$t('mapView.moveMapPositionToUp')" class="move-map-arrow up do-not-trigger-close-bottom-nav" > <v-icon large color="primary" >arrow_upward</v-icon> </v-btn>
-      <v-btn fab small @click="moveMapCenter('right')" :title="$t('mapView.moveMapPositionToRight')" class="move-map-arrow right do-not-trigger-close-bottom-nav" > <v-icon large color="primary" >arrow_forward</v-icon> </v-btn>
-      <v-btn fab small @click="moveMapCenter('down')" :title="$t('mapView.moveMapPositionToDown')" class="move-map-arrow down do-not-trigger-close-bottom-nav" :style="{top: accessibilityBtnTopPosition}" > <v-icon large color="primary" >arrow_downward</v-icon> </v-btn>
+      <v-btn icon size="small" @click="moveMapCenter('left')" :title="$t('mapView.moveMapPositionToLeft')" class="move-map-arrow arrow-left do-not-trigger-close-bottom-nav"> <v-icon size="large" color="primary">arrow_back</v-icon> </v-btn>
+      <v-btn icon size="small" @click="moveMapCenter('up')" :title="$t('mapView.moveMapPositionToUp')" class="move-map-arrow arrow-up do-not-trigger-close-bottom-nav"> <v-icon size="large" color="primary">arrow_upward</v-icon> </v-btn>
+      <v-btn icon size="small" @click="moveMapCenter('right')" :title="$t('mapView.moveMapPositionToRight')" class="move-map-arrow arrow-right do-not-trigger-close-bottom-nav"> <v-icon size="large" color="primary">arrow_forward</v-icon> </v-btn>
+      <v-btn icon size="small" @click="moveMapCenter('down')" :title="$t('mapView.moveMapPositionToDown')" class="move-map-arrow arrow-down do-not-trigger-close-bottom-nav" :style="{top: accessibilityBtnTopPosition}"> <v-icon size="large" color="primary">arrow_downward</v-icon> </v-btn>
     </div>
   </div>
 </template>

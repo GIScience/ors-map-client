@@ -1,7 +1,7 @@
 import MapViewData from '@/models/map-view-data'
 import constants from '@/resources/constants'
 import DomToImage from 'dom-to-image'
-import Vue from 'vue'
+import { h, render } from 'vue'
 
 // Printing templates
 import PrintDirections from './components/directions-template/PrintDirections'
@@ -102,17 +102,22 @@ export default {
         default:
           break
       }
-      let propsData = {
+      if (!PrintTemplateClass) {
+        return
+      }
+      let props = {
         mapViewData: this.mapViewData,
         mapViewImage: mapImageUrlData
       }
-      let bidingData = {
-        propsData,
-        i18n: this.$i18n,
-        store: this.$store
-      }
-      const printingTemplate = new PrintTemplateClass(bidingData)
-      this.modePrintingHtml = printingTemplate.$mount().$el.innerHTML
+      // Render the template in a detached element, using this app's context
+      // so that it has access to i18n, store and the global mixins
+      const container = document.createElement('div')
+      const vnode = h(PrintTemplateClass, props)
+      vnode.appContext = this.$.appContext
+      render(vnode, container)
+      const templateEl = container.firstElementChild
+      this.modePrintingHtml = templateEl ? templateEl.innerHTML : container.innerHTML
+      render(null, container)
     },
 
     /**

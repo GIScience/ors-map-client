@@ -102,7 +102,7 @@ export default {
     getHumanizedSummary (summary, unit = null) {
       unit = unit || this.$store.getters.mapSettings.unit
       summary.unit = unit
-      const durationAndDistance = geoUtils.getHumanizedTimeAndDistance(summary, this.$t('global.units'))
+      const durationAndDistance = geoUtils.getHumanizedTimeAndDistance(summary, this.$tm('global.units'))
       summary.distance = durationAndDistance.distance
       summary.duration = durationAndDistance.duration
       return summary

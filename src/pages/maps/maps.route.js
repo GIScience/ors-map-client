@@ -23,7 +23,7 @@ const mapRoutes = [
     path: '/',
     name: 'Maps',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: (to, from) => {
       // The root route is being matched only
       //  when a more specific route is being loaded (MapPlace, MapDirections ...)
       // As this was causing a weird redirection we had to tell vue router to
@@ -35,13 +35,14 @@ const mapRoutes = [
         // default mode as place mode
         store.commit('mode', constants.modes.place)
         // Go to the child route
-        next(currentPath)
+        return currentPath
       } else {
         // Otherwise load the map in the default or previous location
         let zoom = store.getters.appRouteData.options.zoom || appConfig.initialZoomLevel
         let newMapLocation = `${placePath}@${store.getters.mapCenter.lng},${store.getters.mapCenter.lat},${zoom}`
+        // Only redirect if we are not already there (it would loop otherwise)
         if (newMapLocation !== from.path) {
-          next(newMapLocation)
+          return newMapLocation
         }
       }
     }
@@ -50,18 +51,16 @@ const mapRoutes = [
     path: `${placePath}:placeName/@:coordinates/data/:data${embedParameters}`,
     name: 'MapPlace',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.place)
-      next()
     }
   },
   {
     path: `${placePath}@:coordinates`,
     name: 'MapLocation',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.place)
-      next()
     }
   },
   {
@@ -71,9 +70,8 @@ const mapRoutes = [
     path: `${directionsPath}:placeName1${optionalPlaceNamesPath}/data/:data${embedParameters}`,
     name: 'MapDirections',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: (to) => {
       RouteUtils.setDirectionsModeBasedOnRoute(to)
-      next()
     }
   },
   {
@@ -82,54 +80,48 @@ const mapRoutes = [
     component: Maps,
     beforeEnter: (to, from, next) => {
       store.commit('mode', constants.modes.search)
-      next()
     }
   },
   {
     path: `${isochronesPath}:placeName1${optionalPlaceNamesPath}/data/:data${embedParameters}`,
     name: 'MapIsochrones',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.isochrones)
-      next()
     }
   },
   {
     path: `${isochronesPath}`,
     name: 'MapIsochronesHome',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.isochrones)
-      next()
     }
   },
   {
     path: '/settings',
     name: 'MapSettings',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.place)
       store.commit('openSettings', true)
-      next()
     }
   },
   {
     path: '/about',
     name: 'MapAbout',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.place)
       store.commit('openAbout', true)
-      next()
     }
   },
   {
-    path: '*',
+    path: '/:pathMatch(.*)*',
     name: '404',
     component: Maps,
-    beforeEnter: (to, from, next) => {
+    beforeEnter: () => {
       store.commit('mode', constants.modes.pageNotFound)
-      next()
     }
   }
 ]

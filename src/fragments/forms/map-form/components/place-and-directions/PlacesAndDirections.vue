@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-form style="background:white" @submit.prevent>
-      <template>
+      <div>
         <span class="seperator"></span>
         <h4>1. {{ $t('placesAndDirections.citySelection') }}</h4>
         <city-selector></city-selector>
@@ -10,16 +10,17 @@
         <time-based-route :places="places" :mapViewData="mapViewData"></time-based-route>
         <span class="seperator"></span>
         <h4>3. {{ $t('placesAndDirections.planRoute') }}</h4>
-        <ul class="place-inputs">
-          <draggable v-model="places" @end="onReordered()" handle=".reorder-handle">
-            <li :key="index" v-for="(place, index) in getPlaces">
-              <v-layout row >
-                <v-flex sm2 md1 v-if="$store.getters.mode === constants.modes.directions">
-                  <v-btn class="reorder-handle" small flat icon :title="$t('placesAndDirections.reorder')">
+        <draggable tag="ul" class="place-inputs" :model-value="getPlaces" @update:model-value="(value) => { places = value }"
+          :item-key="(place) => places.indexOf(place)" @end="onReordered()" handle=".reorder-handle">
+          <template #item="{ index }">
+            <li>
+              <v-row no-gutters class="flex-nowrap">
+                <v-col sm="2" md="1" v-if="$store.getters.mode === constants.modes.directions">
+                  <v-btn class="reorder-handle" size="small" variant="text" icon :title="$t('placesAndDirections.reorder')">
                     <v-icon color="dark">reorder</v-icon>
                   </v-btn>
-                </v-flex>
-                <v-flex v-bind="{[ $store.getters.mode === constants.modes.directions? 'sm10 md11' : 'sm12']: true}">
+                </v-col>
+                <v-col v-bind="$store.getters.mode === constants.modes.directions ? {sm: 10, md: 11} : {sm: 12}">
                   <place-input :ref="'place'+index"
                     id-postfix="places-and-directions"
                     :support-directions="inputSupportsDirections"
@@ -40,13 +41,13 @@
                     @startDirections="startDirections"
                     @cleared="placeCleared">
                   </place-input>
-                </v-flex>
-              </v-layout >
+                </v-col>
+              </v-row>
             </li>
-          </draggable>
-        </ul>
-      </template>
-      <v-layout row class="form-actions-btns">
+          </template>
+        </draggable>
+      </div>
+      <v-row no-gutters class="form-actions-btns flex-nowrap">
          <form-actions :place-inputs="places.length" :disabled-actions="disabledActions"
             @addPlaceInput="addInput"
             @clearPlaces="clearPlaces"
@@ -54,7 +55,7 @@
             @toggleRoundTrip="toggleRoundTrip"
             @contentUploaded="contentUploaded">
           </form-actions>
-      </v-layout>
+      </v-row>
       <br/>
       <template  v-if="showRouteDetails" >
         <route-details :map-view-data="mapViewData"></route-details>

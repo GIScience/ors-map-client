@@ -1,17 +1,17 @@
 <template>
-  <div class="container">
+  <div class="v-container">
     <v-select
       :label="$t('timeBasedRoute.month')"
       :items="monthsLabel"
       v-model="doy"
-      v-on:change="departHourChange()"
-      item-text="label"
+      @update:model-value="departHourChange()"
+      item-title="label"
       item-value="value"
     />
     <v-select :label="$t('timeBasedRoute.timeOfDay')" :items="timesOfTheDayLabel"
-      item-text="label"
+      item-title="label"
       item-value="value"
-      v-model="selectedTOD" v-on:change="departHourChange()"
+      v-model="selectedTOD" @update:model-value="departHourChange()"
     />
   </div>
 </template>

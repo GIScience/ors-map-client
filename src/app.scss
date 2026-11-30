@@ -12,8 +12,8 @@ html {
 }
 
 /* Hide the app default global progress when it is disabled */
-.progress-linear-disabled div.primary {
-  display: none;
+.progress-linear-disabled {
+  visibility: hidden;
 }
 
 .app-content {
@@ -25,11 +25,11 @@ html {
   padding: 10px;
 }
 
-.application--wrap {
+.v-application__wrap {
   overflow: hidden;
 }
 
-.container.page-root {
+.v-container.page-root {
   height: 100%;
 }
 
@@ -41,18 +41,18 @@ html {
 
 /* Set the page root container padding according the media size  */
 @media (max-width: 599px) {
-  .container.page-root {
+  .v-container.page-root {
     padding: 5px;
   }
 }
 @media (min-width: 600px) and (max-width: 999px) {
-  .container.page-root {
+  .v-container.page-root {
     padding: 10px;
   }
 }
 
 @media (min-width: 1000px) {
-  .container.page-root {
+  .v-container.page-root {
     padding: 20px;
   }
 }
@@ -112,7 +112,7 @@ code[class^='language-']:before {
   cursor: pointer;
 }
 
-.no-input-details .v-input-group__details {
+.no-input-details .v-input__details {
   min-height: 0;
 }
 

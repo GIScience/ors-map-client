@@ -8,19 +8,16 @@ import store from '@/store/store'
  * Popper tooltip directive handler
  */
 const smartTooltip = {
-  bind(el, binding, vNode) {
-    render(el, binding, vNode)
+  beforeMount(el, binding) {
+    render(el, binding)
   },
-  unbind(el, binding, vNode) {
-    if (vNode.context.popperTooltipGuid) {
-      closeTooltip(vNode.context.popperTooltipGuid)
+  unmounted(el, binding) {
+    if (binding.instance && binding.instance.popperTooltipGuid) {
+      closeTooltip(binding.instance.popperTooltipGuid)
     }
   },
-  update(el, binding, vNode) {
-    render(el, binding, vNode, true)
-  },
-  componentUpdated(el, binding, vNode) {
-    render(el, binding, vNode, true)
+  updated(el, binding) {
+    render(el, binding, true)
   }
 }
 
@@ -28,21 +25,21 @@ const smartTooltip = {
  * Render the tooltip component
  * @param {*} el - DOM the element which the tooltip will be attached to
  * @param {*} binding - parameters
- * @param {*} vNode - vue element which the tooltip will be attached to
  * @param {*} updated - if the tooltip is being updated
  */
-const render = (el, binding, vNode, updated = false) => {
+const render = (el, binding, updated = false) => {
   let options = binding.value
+  const context = binding.instance
   if (options.show) {
     if (updated) { // it is updated, show it immediately
-      showToolTip(el, options, vNode)
+      showToolTip(el, options, context)
     } else { // otherwise, wait 2 seconds
       setTimeout(() => {
-        showToolTip(el, options, vNode)
+        showToolTip(el, options, context)
       }, 2000)
     }
-  } else if (vNode.context.popperTooltipGuid) {
-    removeTooltipEl(vNode.context.popperTooltipGuid)
+  } else if (context.popperTooltipGuid) {
+    removeTooltipEl(context.popperTooltipGuid)
   }
 }
 
@@ -90,10 +87,10 @@ const storeTooltipAlreadyShown = (tooltipName) => {
  * Show tooltip
  * @param {*} el - DOM the element which the tooltip will be attached to
  * @param {*} options tool tip options object
- * @param {*} vNode - vue element which the tooltip will be attached to
+ * @param {*} context - component instance that uses the directive
  */
-const showToolTip = (el, options, vNode) => {
-  vNode.context.$nextTick(() => {
+const showToolTip = (el, options, context) => {
+  context.$nextTick(() => {
     let mustBeShown = true
     // Check if tool tip was already shown
     if ((options.showOnce || options.saveClose) && options.name) {
@@ -109,7 +106,7 @@ const showToolTip = (el, options, vNode) => {
 
     if (mustBeShown) {
       // Will remove the tooltip from DOM if it already exists
-      removeTooltipEl(vNode.context.popperTooltipGuid)
+      removeTooltipEl(context.popperTooltipGuid)
 
       //Generate an unique id for this tooltip element
       let guid = utils.guid('popper-tooltip')
@@ -135,7 +132,7 @@ const showToolTip = (el, options, vNode) => {
       }
 
       // Store the tooltip unique id in the vue component
-      vNode.context.popperTooltipGuid = guid
+      context.popperTooltipGuid = guid
 
       // Create the popper tooltip
       createPopper(el, toolTipEl, popperOptions)

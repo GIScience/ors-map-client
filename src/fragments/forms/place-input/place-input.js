@@ -168,7 +168,7 @@ export default {
      */
     inputColumns () {
       const columns = 12 - (this.iconsBtnCounter * this.inputColumnFactor)
-      return `xs${columns} sm${columns} md${columns} lg${columns}`
+      return { cols: columns, sm: columns, md: columns, lg: columns }
     },
 
     /**
@@ -177,7 +177,7 @@ export default {
      */
     iconsColumns () {
       const columns = this.iconsBtnCounter * this.inputColumnFactor
-      return `xs${columns} sm${columns} md${columns} lg${columns}`
+      return { cols: columns, sm: columns, md: columns, lg: columns }
     },
 
     /**
@@ -685,7 +685,7 @@ export default {
           delete suggestedPlace.properties.layer
         }
         this.selectPlace(suggestedPlace)
-        this.$forceUpdate()
+        this.safeForceUpdate()
         this.selected()
       }
     },
@@ -709,7 +709,7 @@ export default {
       } else { // if nothing was returned, just proceed
         context.$emit('selected', data)
       }
-      this.$forceUpdate()
+      this.safeForceUpdate()
     },
 
     /**
@@ -811,7 +811,7 @@ export default {
         let place = new Place(location.lng, location.lat, context.$t('placeInput.yourLocation'), {properties: {layer: 'venue'}})
         context.selectPlace(place)
         context.selected()
-        context.$forceUpdate()
+        context.safeForceUpdate()
       }
 
       // Acquire location from browser

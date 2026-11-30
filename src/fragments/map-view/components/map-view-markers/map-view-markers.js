@@ -1,10 +1,10 @@
-import Vue2LeafletMarkerCluster from 'vue2-leaflet-markercluster'
+import { LMarkerClusterGroup } from 'vue-leaflet-markercluster'
+import { LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
 import constants from '@/resources/constants'
-import {LMarker, LPopup} from 'vue2-leaflet'
 import appConfig from '@/config/app-config'
 
-import 'leaflet.markercluster/dist/MarkerCluster.css'
-import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
+// MarkerCluster.css and MarkerCluster.Default.css of leaflet.markercluster
+import 'vue-leaflet-markercluster/dist/style.css'
 
 export default {
   props: {
@@ -24,7 +24,7 @@ export default {
   components: {
     LMarker,
     LPopup,
-    'v-marker-cluster': Vue2LeafletMarkerCluster
+    'v-marker-cluster': LMarkerClusterGroup
   },
   computed: {
     localMarkers () {

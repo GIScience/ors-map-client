@@ -89,7 +89,7 @@ export default {
       let dict = orsDictionary
       if (dict[extraKey] && dict[extraKey][value]) {
         const key = dict[extraKey][value]
-        const labels = this.$t('orsDictionary')
+        const labels = this.$tm('orsDictionary')
         if (labels[key]) {
           return labels[key]
         }

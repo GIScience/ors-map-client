@@ -58,7 +58,7 @@ export default {
     background: {
       type: String
     },
-    value: { // model (v-model parameter) that indicates if the box must be shown or not
+    modelValue: { // model (v-model parameter) that indicates if the box must be shown or not
       default: true
     },
     tag: { // the tag that will wrap the box
@@ -77,7 +77,7 @@ export default {
   },
   created () {
     // At the very beginning, the close value will be defined based on the value (v-model parameter)
-    this.closed = !this.value
+    this.closed = !this.modelValue
     this.guid = utils.guid('box')
     const context = this
 
@@ -139,6 +139,34 @@ export default {
     }
   },
   methods: {
+    /**
+     * Returns a boolean that indicates if it was provided a content for the `default` slot
+     * @returns Boolean
+     */
+    hasDefaultSlot () {
+      return !!this.$slots.default
+    },
+    /**
+     * Returns a boolean that indicates if it was provided a content for the `header` slot
+     * @returns Boolean
+     */
+    hasHeaderSlot () {
+      return !!this.$slots.header
+    },
+    /**
+     * Returns a boolean that indicates if it was provided a content for the `content` slot
+     * @returns Boolean
+     */
+    hasContentSlot () {
+      return !!this.$slots.content
+    },
+    /**
+     * Returns a boolean that indicates if it was provided a content for the `content` slot
+     * @returns Boolean
+     */
+    hasFooterSlot () {
+      return !!this.$slots.footer
+    },
     show () {
       this.closed = false
     },
@@ -202,8 +230,10 @@ export default {
      * @emits closed, [to parent] passing the box guid
      */
     close (event) {
-      event.preventDefault()
-      event.stopPropagation()
+      if (event) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
       this.closed = true
       this.maximized = false
 
@@ -261,34 +291,6 @@ export default {
      */
     headerBackground () {
       return this.headerBg ? this.headerBg : 'transparent'
-    },
-    /**
-     * Returns a boolean that indicates if it was provided a content for the `default` slot
-     * @returns Boolean
-     */
-    hasDefaultSlot () {
-      return !!this.$slots.default
-    },
-    /**
-     * Returns a boolean that indicates if it was provided a content for the `header` slot
-     * @returns Boolean
-     */
-    hasHeaderSlot () {
-      return !!this.$slots.header
-    },
-    /**
-     * Returns a boolean that indicates if it was provided a content for the `content` slot
-     * @returns Boolean
-     */
-    hasContentSlot () {
-      return !!this.$slots.content
-    },
-    /**
-     * Returns a boolean that indicates if it was provided a content for the `content` slot
-     * @returns Boolean
-     */
-    hasFooterSlot () {
-      return !!this.$slots.footer
     },
     /**
      * Returns the color that must be used to be passed to the topBorder directive

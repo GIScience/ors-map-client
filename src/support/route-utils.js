@@ -19,7 +19,8 @@ const RouteUtils = {
 
     // Check if we have the same number of coordinates and places
     const placeNameParameters = lodash.pickBy(route.params, function (value, key) {
-      return key.startsWith('placeName') && value !== undefined
+      // vue-router sets missing optional params as empty string
+      return key.startsWith('placeName') && value !== undefined && value !== ''
     })
     // If the amount of place names and coordinates does not match, it is an invalid path
     if (Object.keys(placeNameParameters).length !== coordinates.length) {

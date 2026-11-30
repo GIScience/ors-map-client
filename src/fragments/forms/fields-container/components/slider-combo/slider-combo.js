@@ -1,9 +1,5 @@
-import customSlider from './custom-slider'
-
 export default {
-  components: {
-    customSlider
-  },
+  emits: ['change'],
   props: {
     filter: {
       type: Object,
@@ -105,7 +101,7 @@ export default {
     buildUnit () {
       let unit = ''
       if (this.filter.unit) {
-        let unitsTrans = this.$t('global.units')
+        let unitsTrans = this.$tm('global.units')
         if (unitsTrans[this.filter.unit]) {
           unit = unitsTrans[this.filter.unit]
         }

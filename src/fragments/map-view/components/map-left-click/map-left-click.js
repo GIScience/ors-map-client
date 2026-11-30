@@ -93,7 +93,7 @@ export default {
           if (context.$refs.placeInfoBox) {
             context.$refs.placeInfoBox.show()
           }
-          context.$forceUpdate()
+          context.safeForceUpdate()
         }
       })
     },

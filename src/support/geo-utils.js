@@ -1,7 +1,7 @@
 import layerZoomMapping from '@/config/layer-zoom-mapping'
 import lodash from 'lodash'
 import Leaflet from 'leaflet'
-import Vue from 'vue'
+import { createApp, markRaw } from 'vue'
 import HtmlMarker from '@/fragments/html-marker/HtmlMarker'
 
 // The import below will add some methods to Leaflet.GeometryUtil
@@ -208,12 +208,12 @@ const geoUtils = {
     if (isRoute && index !== null) {
       propsData.markerNumber = Number(index) + 1
     }
-    const htmlMarkerClass = Vue.extend(HtmlMarker)
-    const htmlIconInstance = new htmlMarkerClass({
-      propsData
-    })
-    htmlIconInstance.$mount()
-    let markerHtml = htmlIconInstance.$el.innerHTML
+    // Render the marker component in a detached element to get its html
+    const container = document.createElement('div')
+    const htmlIconApp = createApp(HtmlMarker, propsData)
+    htmlIconApp.mount(container)
+    let markerHtml = container.firstElementChild ? container.firstElementChild.innerHTML : container.innerHTML
+    htmlIconApp.unmount()
 
     const markerIcon = Leaflet.divIcon({
       className: 'custom-div-icon',
@@ -221,7 +221,8 @@ const geoUtils = {
       iconSize: [30, 42],
       iconAnchor: [15, 42]
     })
-    return markerIcon
+    // Leaflet objects must not be made reactive (proxied) by Vue
+    return markRaw(markerIcon)
   },
 
   /**

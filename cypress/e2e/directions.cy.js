@@ -12,7 +12,7 @@ describe('Directions component', () => {
       // shows the map view correctly
       cy.get('.simple-place-search').should('not.exist')
       cy.get('.view-on-ors').should('not.exist')
-      cy.get('.v-snack__content')
+      cy.get('.v-snackbar__content')
       cy.get('.ors-toolbar').should('not.be.visible')
       cy.get('.leaflet-control-layers').should('be.visible')
       cy.get('.leaflet-control-zoom').should('be.visible')

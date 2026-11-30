@@ -32,9 +32,10 @@ export default {
       // is read by the component before we run the
       // component setTimeout
       if (this.visible) {
-        setTimeout(() => {
-          this.$refs.vSnack.setTimeout()
-        }, 100)
+        this.visible = false
+        this.$nextTick(() => {
+          this.visible = true
+        })
       } else {
         this.visible = true
       }
@@ -50,7 +51,14 @@ export default {
   },
   computed: {
     timeout () {
-      return this.snackbarTimeout
+      // A timeout of 0 means that the toaster stays open until it is closed,
+      // which Vuetify expresses by -1
+      return Number(this.snackbarTimeout) === 0 ? -1 : this.snackbarTimeout
+    },
+    location () {
+      const y = this.top ? 'top' : 'bottom'
+      const x = this.snackbarX === 'left' || this.snackbarX === 'right' ? this.snackbarX : 'center'
+      return `${y} ${x}`
     },
     top () {
       return this.snackbarY === 'top' && this.$highResolution

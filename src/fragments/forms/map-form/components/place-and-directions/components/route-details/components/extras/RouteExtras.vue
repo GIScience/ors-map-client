@@ -1,13 +1,13 @@
 <template>
   <div>
-    <template v-for="(extra, extraKey) in routeExtras">
-      <v-layout row wrap :key="extraKey" v-if="showExtra(extraKey)">
+    <template v-for="(extra, extraKey) in routeExtras" :key="extraKey">
+      <v-row no-gutters v-if="showExtra(extraKey)">
         <v-list style="width:95%;">
           <div style="padding:0 0 0 10px">
             <div class="extra-bar">
-              <template v-for="(summary, index) in routeExtras[extraKey].summary">
-                <v-tooltip :key="index + extraKey" :disabled="$lowResolution" top>
-                  <div slot="activator" class="segment" :style="segmentStyle(extraKey, summary, index)"></div>
+              <template v-for="(summary, index) in routeExtras[extraKey].summary" :key="index + extraKey">
+                <v-tooltip :disabled="$lowResolution" location="top">
+                  <template #activator="{ props }"><div v-bind="props" class="segment" :style="segmentStyle(extraKey, summary, index)"></div></template>
                   {{ getExtraValueLabel(extraKey, summary.value) }}
                 </v-tooltip>
               </template>
@@ -17,9 +17,8 @@
               :class="labelsOverflow? 'has-overflow': ''"
               :id="'extra-bar-labels'+ idx"
             >
-              <template v-for="(summary, index) in routeExtras[extraKey].summary">
+              <template v-for="(summary, index) in routeExtras[extraKey].summary" :key="'label-' + index + extraKey">
                 <div
-                  :key="'label-' + index + extraKey"
                   class="segment-label"
                   :style="{ '--seg-width': summary.amount + '%' }"
                 >
@@ -29,7 +28,7 @@
             </div>
           </div>
         </v-list>
-      </v-layout>
+      </v-row>
     </template>
   </div>
 </template>

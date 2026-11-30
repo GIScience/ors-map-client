@@ -1,27 +1,30 @@
 // ***********************************************************
-// This example support/component.js is processed and
-// loaded automatically before your test files.
-//
-// This is a great place to put global configuration and
-// behavior that modifies Cypress.
-//
-// You can change the location of this file or turn off
-// automatically serving support files with the
-// 'supportFile' configuration option.
-//
-// You can read more here:
+// This support/component.js is processed and loaded
+// automatically before the component test files.
 // https://on.cypress.io/configuration
 // ***********************************************************
 
-// Import commands.js using ES2015 syntax:
+// Leaflet must be loaded first: its plugins expect the global `L`
+import 'leaflet'
 import './commands'
 
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
+import { mount } from 'cypress/vue'
+import { prepareApp } from '@/common/prepared-vue'
 
-import { mount } from 'cypress/vue2'
-
-Cypress.Commands.add('mount', mount)
-
-// Example use:
-// cy.mount(MyComponent)
+/**
+ * Mount a component with the app wide setup (vuetify, global mixins, directives and components).
+ * The i18n, store and router instances can be passed as options:
+ * cy.mount(Component, {props, i18n, store, router, slots})
+ */
+Cypress.Commands.add('mount', (component, options = {}) => {
+  const { i18n, store, router, ...mountOptions } = options
+  mountOptions.global = mountOptions.global || {}
+  mountOptions.global.plugins = mountOptions.global.plugins || []
+  // Wrap the setup in a plugin, so it is applied to the test app
+  mountOptions.global.plugins.push({
+    install (app) {
+      prepareApp(app, { i18n, store, router })
+    }
+  })
+  return mount(component, mountOptions)
+})

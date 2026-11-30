@@ -82,6 +82,13 @@ class OrsExtendedPolyline {
     Leaflet.EditDrag = Leaflet.EditDrag || {}
     Leaflet.EditDrag.Polyline = Leaflet.Handler.extend(options)
 
+    // The init hook always uses the latest Leaflet.EditDrag.Polyline,
+    // so it must be registered only once
+    if (Leaflet.EditDrag.initHookAdded) {
+      return
+    }
+    Leaflet.EditDrag.initHookAdded = true
+
     Leaflet.Polyline.addInitHook(function() {
       if (this.edit_with_drag) {
         return
@@ -184,7 +191,8 @@ class OrsExtendedPolyline {
         this._markerInfo = null
       }
     }
-    this._poly.fireEvent('rightClicked', event)
+    // vue-leaflet binds the component listeners using lower case event names
+    this._poly.fireEvent('rightclicked', event)
   }
   /**
    * Handle the mouse move over the map.
@@ -280,7 +288,7 @@ class OrsExtendedPolyline {
     this._marker.on('dragend', this._markerDragEnd, this)
     this._marker.on('contextmenu', this._mouseContextClick, this)
     this._marker.on('click', () => {
-      this._poly.fireEvent('followMarkerClicked')
+      this._poly.fireEvent('followmarkerclicked')
     })
 
     let closestIndex = this._getClosestIndex()
@@ -488,7 +496,7 @@ class OrsExtendedPolyline {
   markerDragEnd (event) {
     const draggedFromIndex = this._getInjectAfterIndex()
     const data = {event, closest: this.closest, draggedFromIndex}
-    this._poly.fireEvent('addStop', data)
+    this._poly.fireEvent('addstop', data)
     this._dragging = false
     this._map.removeLayer(this.tempPolylineDraggingMarkerRef)
     if (this.tempPolylineDraggingMarkerInfoRef) {

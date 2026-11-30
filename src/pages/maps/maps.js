@@ -201,7 +201,7 @@ export default {
       return modeWithDrawingTools.includes(this.$store.getters.mode)
     }
   },
-  beforeRouteUpdate (to, from, next) {
+  beforeRouteUpdate (to) {
     // Although the mode is defined in the beforeEnter route event
     // when te browser back button is pressed, and we are changing from
     // similar types of route - like directions with two places and
@@ -209,7 +209,6 @@ export default {
     if (to.fullPath.startsWith(resolver.directions())) {
       RouteUtils.setDirectionsModeBasedOnRoute(to)
     }
-    next()
   },
   watch: {
     $route: function () {
@@ -751,7 +750,7 @@ export default {
       this.resizeObserver.observe(this.$el)
     }
   },
-  beforeDestroy () {
+  beforeUnmount () {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect()
       this.resizeObserver = null

@@ -1,3 +1,4 @@
+import appEnv from '@/support/app-env'
 import appConfig from '@/config/app-config'
 import theme from '@/config/theme'
 
@@ -16,9 +17,7 @@ export default {
       return 'color: ' + theme.primary + ';'
     },
     appVersion () {
-      let env = process.env
-      let version = env.PACKAGE_JSON.version
-      return version
+      return appEnv.version
     }
   }
 }

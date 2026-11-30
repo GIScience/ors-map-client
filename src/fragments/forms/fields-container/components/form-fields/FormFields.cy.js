@@ -19,7 +19,7 @@ describe('<FormFields />', () => {
     // see: https://test-utils.vuejs.org/guide/
     new AppLoader().fetchApiInitialData()
     cy.mount(FormFields, {
-      propsData: {
+      props: {
         parameters: OrsMapFilters,
         parentIndex: 0
       },
@@ -29,14 +29,15 @@ describe('<FormFields />', () => {
     cy.spy(FormFields.methods, 'fieldUpdated').as('fieldUpdatedSpy')
     cy.get('.form-fields')
     cy.get('.form-fields-autocomplete input').click()
-    cy.get('.v-menu a').first().click()
+    // the menus are rendered in an overlay attached to the body
+    cy.get('.v-overlay__content .v-list-item').first().click()
     cy.get('@fieldUpdatedSpy').should('have.been.calledOnce')
 
     cy.get('.v-expansion-panel').first().click()
     cy.get('.multi-select input').first().click()
-    cy.get('.multi-select').first().find('.v-menu a').eq(1).click()
+    cy.get('.v-overlay__content .v-list-item').eq(1).click()
     cy.get('@fieldUpdatedSpy').should('have.been.calledOnce')
-    cy.get('.multi-select').first().find('.v-menu a').eq(0).click()
+    cy.get('.v-overlay__content .v-list-item').eq(0).click()
     cy.get('@fieldUpdatedSpy').should('have.been.calledOnce')
   })
 
@@ -47,7 +48,7 @@ describe('<FormFields />', () => {
     const options = {zoom: 10}
     OrsParamsParser.setFilters(options, OrsMapFilters, constants.services.directions)
     const props = {parameters: OrsMapFilters, parentIndex: 0, level: 0}
-    cy.mount(FormFields, {propsData: props, i18n: i18n, store: store})
+    cy.mount(FormFields, {props: props, i18n: i18n, store: store})
     cy.spy(FormFields, 'updated').as('updatedSpy')
     cy.get('.form-fields')
     // Todo: trigger eventBus emit
@@ -62,7 +63,7 @@ describe('<FormFields />', () => {
     let options = {zoom: 10}
     OrsParamsParser.setFilters(options, OrsMapFilters, constants.services.directions)
     const props = { parameters: OrsMapFilters, parentIndex: 0, level: 1 }
-    cy.mount(FormFields, {propsData: props, i18n: i18n, store: store})
+    cy.mount(FormFields, {props: props, i18n: i18n, store: store})
     cy.get('.form-fields')
   })
 
@@ -73,7 +74,7 @@ describe('<FormFields />', () => {
     OrsParamsParser.setFilters(options, OrsMapFilters, constants.services.directions)
     const props = { parameters: OrsMapFilters[8], parentIndex: 8, level: 0 }
 
-    cy.mount(FormFields, {propsData: props, i18n: i18n, store: store})
+    cy.mount(FormFields, {props: props, i18n: i18n, store: store})
     cy.get('.form-fields')
   })
 
@@ -84,7 +85,7 @@ describe('<FormFields />', () => {
     OrsParamsParser.setFilters(options, OrsMapFilters, constants.services.directions)
     const props = { parameters: OrsMapFilters, parentIndex: 0, level: 0 }
 
-    cy.mount(FormFields, {propsData: props, i18n: i18n, store: store})
+    cy.mount(FormFields, {props: props, i18n: i18n, store: store})
     cy.spy(FormFields, 'updated').as('updatedSpy')
     cy.get('.form-fields')
     cy.get('.v-slider input').first().as('slider')

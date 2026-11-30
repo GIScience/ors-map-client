@@ -1,9 +1,9 @@
 const clickOutside = {
-  bind: function (el, binding, vNode) {
+  beforeMount: function (el, binding) {
     // Provided expression must evaluate to a function.
     if (typeof binding.value !== 'function') {
-      const compName = vNode.context.name
-      let warn = `[Vue-click-outside:] provided expression '${binding.expression}' is not a function, but has to be`
+      const compName = binding.instance && binding.instance.$options ? binding.instance.$options.name : null
+      let warn = '[Vue-click-outside:] provided value is not a function, but has to be'
       if (compName) { warn += `Found in component '${compName}'` }
       console.warn(warn)
     }
@@ -24,7 +24,7 @@ const clickOutside = {
     // add Event Listeners
     document.addEventListener('click', handler)
   },
-  unbind: function (el) {
+  unmounted: function (el) {
     // Remove Event Listeners
     document.removeEventListener('click', el.__vueClickOutside__)
     el.__vueClickOutside__ = null

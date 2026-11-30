@@ -1,16 +1,19 @@
 import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import defaultMapSettings from '@/config/default-map-settings'
 import settingsOptions from '@/config/settings-options.js'
-import PreparedVue from '@/common/prepared-vue.js'
+import { createVueApp } from '@/common/prepared-vue.js'
 import I18nBuilder from '@/i18n/i18n-builder'
 import constants from '@/resources/constants'
 import appConfig from '@/config/app-config'
-import AppHooks from '@/support/app-hooks'
+import { appHooks } from '@/support/app-hooks'
+import appEnv from '@/support/app-env'
 import utils from '@/support/utils'
 import store from '@/store/store'
 import router from '@/router'
 import lodash from 'lodash'
-import Vue from 'vue'
+
+// The mounted root component instance (set by loadApp)
+let mainAppInstance = null
 
 class AppLoader {
   constructor() {
@@ -27,8 +30,8 @@ class AppLoader {
       return store.getters.mapSettings.apiKey
     }
 
-    const BITLYLOGIN = process.env.BITLYLOGIN
-    const BITLYAPIKEY = process.env.BITLYAPIKEY
+    const BITLYLOGIN = appEnv.bitlyLogin
+    const BITLYAPIKEY = appEnv.bitlyApiKey
     if (BITLYLOGIN) {
       appConfig.bitlyLogin = BITLYLOGIN
     }
@@ -43,7 +46,7 @@ class AppLoader {
     if (!store.getters.apiDataRequested) {
       store.commit('apiDataRequested', true)
 
-      const ORSKEY = process.env.ORSKEY
+      const ORSKEY = appEnv.orsKey
 
       // By default, the app must use an ors API key stored in config.js
       if (appConfig.useUserKey) {
@@ -178,33 +181,27 @@ class AppLoader {
   }
 
   /**
-   * Load and mount the main VueJS app using the
-   * @param {Object} App
+   * Load and mount the main VueJS app
+   * @param {Object} App root component
    * @param {String} elementSelector
-   * @param {String} templateTag
-   * @returns {Promise} resolves main Vue instance
+   * @returns {Promise} resolves the main (root component) Vue instance
    */
-  async loadApp(App, elementSelector, templateTag) {
+  async loadApp(App, elementSelector) {
     if (this.vueInstance) {
       return this.vueInstance
-    } else if (store.getters.mainAppInstanceRef) {
-      this.vueInstance = store.getters.mainAppInstanceRef
-      return store.getters.mainAppInstanceRef
+    } else if (mainAppInstance) {
+      this.vueInstance = mainAppInstance
+      return mainAppInstance
     }
 
     await this.loadAppData()
-    const i18n = I18nBuilder.build()
+    const i18n = I18nBuilder.getI18n()
 
-    i18n.locale = store.getters.mapSettings.locale === 'en' ? 'en-us' : store.getters.mapSettings.locale
+    i18n.global.locale = store.getters.mapSettings.locale === 'en' ? 'en-us' : store.getters.mapSettings.locale
 
-    this.vueInstance = new PreparedVue({
-      el: elementSelector,
-      i18n,
-      router,
-      components: {App},
-      store,
-      template: templateTag
-    })
+    const app = createVueApp(App, null, { i18n, router, store })
+    this.vueInstance = app.mount(elementSelector)
+    mainAppInstance = this.vueInstance
 
     store.commit('mainAppInstanceRef', this.vueInstance)
     return this.vueInstance
@@ -232,21 +229,23 @@ class AppLoader {
   }
 
   /**
-   * Get a pointer to the main app vue instance
-   * @returns {Vue} instance
+   * Get a pointer to the main app vue instance.
+   * While the app is not mounted yet (or in component tests) a lightweight
+   * object with the same commonly used members is returned
+   * @returns {Object} instance with at least appHooks, $t and $store
    */
   static getInstance() {
-    let ref
-    if (store.getters.mainAppInstanceRef) {
-      ref = store.getters.mainAppInstanceRef
-    } else {
-      ref = new Vue({
-        data: {appHooks: new AppHooks()},
-        i18n: I18nBuilder.build(),
-        store
-      })
+    if (mainAppInstance) {
+      return mainAppInstance
     }
-    return ref
+    const i18n = I18nBuilder.getI18n()
+    return {
+      appHooks,
+      $store: store,
+      $i18n: i18n.global,
+      $t: (...args) => i18n.global.t(...args),
+      $tm: (...args) => i18n.global.tm(...args)
+    }
   }
 }
 

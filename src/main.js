@@ -1,5 +1,7 @@
+// Leaflet must be loaded first: its plugins expect the global `L`
+import 'leaflet'
 import AppLoader from '@/app-loader'
-import AppRootComponent from '@/App'
+import AppRootComponent from '@/App.vue'
 import {EventBus} from '@/common/event-bus'
 
 
@@ -10,9 +12,9 @@ const main = {
 
 let appLoader = new AppLoader()
 
-appLoader.loadApp(AppRootComponent, '#app', '<App/>').then(vueInstance => {
+appLoader.loadApp(AppRootComponent, '#app').then(async vueInstance => {
   main.vueInstance = vueInstance
-  main.vueInstance.appHooks.loadRegisteredHooks()
+  await main.vueInstance.appHooks.loadRegisteredHooks()
   EventBus.$emit('appLoaded')
   main.vueInstance.appHooks.run('appLoaded', main.vueInstance)
 })

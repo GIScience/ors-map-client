@@ -1,31 +1,31 @@
 <template>
-  <v-layout row class="top-menu">
-    <v-flex sm4 v-if="$mdAndUpResolution">
+  <v-row no-gutters class="top-menu">
+    <v-col sm="4" v-if="$mdAndUpResolution">
       <v-btn class="no-padding" v-if="$mdAndUpResolution"
-        flat @click="settingsClicked"
+        variant="text" @click="settingsClicked"
         v-smart-tooltip="{show: showSettingsTooltip, text: $t('topMenu.settingsTooltip'), position: 'left', dark: true, showOnce: true, name: 'settingsTooltip'}">
-        <v-icon :title="$t('topMenu.openSettings')" color="dark" :medium="$lowResolution">settings</v-icon>
+        <v-icon :title="$t('topMenu.openSettings')" color="dark" :size="$lowResolution ? 28 : undefined">settings</v-icon>
       </v-btn>
-    </v-flex>
-    <v-flex sm4 v-if="$mdAndUpResolution">
+    </v-col>
+    <v-col sm="4" v-if="$mdAndUpResolution">
       <floating-menu class="no-padding"></floating-menu>
-    </v-flex>
-    <v-flex v-if="!$mdAndUpResolution">
+    </v-col>
+    <v-col v-if="!$mdAndUpResolution">
       <floating-menu show-settings :open-on-hover="false" class="no-padding"></floating-menu>
-    </v-flex>
-    <v-flex sm4>
-      <v-btn flat class="no-padding" v-if="$mdAndDownResolution" @click="toggleSidebarIsPinned()">
-        <v-icon :title="$t('topMenu.pinSidebar')" :medium="$lowResolution"
+    </v-col>
+    <v-col sm="4">
+      <v-btn variant="text" class="no-padding" v-if="$mdAndDownResolution" @click="toggleSidebarIsPinned()">
+        <v-icon :title="$t('topMenu.pinSidebar')" :size="$lowResolution ? 28 : undefined"
           :color="isPinned ? 'primary': 'dark'">
           lock</v-icon>
       </v-btn>
-    </v-flex>
-    <v-flex sm4>
-      <v-btn class="no-padding pr2" flat @click="toggleSidebar()">
-        <v-icon :title="$t('global.close')" color="dark" :medium="$lowResolution">close </v-icon>
+    </v-col>
+    <v-col sm="4">
+      <v-btn class="no-padding pr2" variant="text" @click="toggleSidebar()">
+        <v-icon :title="$t('global.close')" color="dark" :size="$lowResolution ? 28 : undefined">close </v-icon>
       </v-btn>
-    </v-flex>
-  </v-layout>
+    </v-col>
+  </v-row>
 </template>
 
 <script src="./top-menu.js"></script>

@@ -13,11 +13,14 @@ class AppHooks {
   }
 
   /**
-   * Load registered hooks defined in src/config/hooks.js
+   * Load registered hooks defined in src/config/hooks.js (if the file exists)
+   * @returns {Promise}
    */
-  loadRegisteredHooks () {
-    // eslint-disable-next-line no-undef
-    require('@/config/hooks')
+  async loadRegisteredHooks () {
+    const hooksModules = import.meta.glob('@/config/hooks.js')
+    for (const path in hooksModules) {
+      await hooksModules[path]()
+    }
   }
 
   /**
@@ -124,5 +127,10 @@ class AppHooks {
     return arg
   }
 }
+// The app hooks instance shared by the whole app
+// (available in components as `this.$root.appHooks`/`this.appHooks`
+// and via `AppLoader.getInstance().appHooks`)
+export const appHooks = new AppHooks()
+
 // Export the AppHooks class
 export default AppHooks
