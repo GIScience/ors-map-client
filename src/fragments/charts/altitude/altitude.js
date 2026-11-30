@@ -107,7 +107,7 @@ export default {
     setChartDefaults () {
       ChartJS.defaults.datasets.line.borderColor = theme.info
       ChartJS.defaults.datasets.line.borderWidth = 3
-      ChartJS.defaults.datasets.line.lineTension = 0.5
+      ChartJS.defaults.datasets.line.tension = 0.5
       ChartJS.defaults.datasets.line.backgroundColor = '#A1C8DC'
       ChartJS.defaults.datasets.line.pointHoverBackgroundColor = 'white'
       ChartJS.defaults.datasets.line.fill = true
