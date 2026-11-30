@@ -90,6 +90,8 @@ const webpackConfig = merge(baseWebpackConfig, {
       }
     },
     minimizer: [
+      // Keep webpack's default JS minimizer (terser)
+      '...',
       // Compress extracted CSS. We are using this plugin so that possible
       // duplicated CSS from different components can be deduped.
       new CssMinimizerPlugin({})
