@@ -73,7 +73,6 @@ import Leaflet from 'leaflet'
 import lodash from 'lodash'
 // Import leaflet-related styles
 import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
-import 'vue-resize/dist/vue-resize.css'
 import 'leaflet/dist/leaflet.css'
 import {buildExtraHighlightPolylineData} from '@/support/heal-utils'
 

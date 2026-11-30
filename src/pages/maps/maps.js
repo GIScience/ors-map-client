@@ -12,7 +12,6 @@ import About from '@/fragments/about/About.vue'
 import RouteUtils from '@/support/route-utils'
 import appConfig from '@/config/app-config'
 import constants from '@/resources/constants'
-import {ResizeObserver} from 'vue-resize'
 import Place from '@/models/place'
 import lodash from 'lodash'
 import {EventBus} from '@/common/event-bus'
@@ -47,7 +46,6 @@ export default {
     About,
     Settings,
     PlacesCarousel,
-    ResizeObserver
   },
   computed: {
     showMapViewClickPopups () {
@@ -743,6 +741,20 @@ export default {
     // If in pageNotfound mode, show the error message
     if (this.$store.getters.mode === constants.modes.pageNotFound) {
       this.showError(this.$t('maps.pageNotFound'), {timeout: 0})
+    }
+  },
+  mounted () {
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => {
+        this.setViewHeight()
+      })
+      this.resizeObserver.observe(this.$el)
+    }
+  },
+  beforeDestroy () {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect()
+      this.resizeObserver = null
     }
   }
 }
