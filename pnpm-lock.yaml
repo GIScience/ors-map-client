@@ -170,9 +170,6 @@ importers:
       vue-loader:
         specifier: ^14.2.4
         version: 14.2.4(babel-core@7.0.0-bridge.0(@babel/core@7.29.16(supports-color@8.1.1)))(css-loader@3.6.0(webpack@5.113.0))(lodash@4.18.1)(vue-template-compiler@2.7.16)(webpack@5.113.0)
-      vue-resize:
-        specifier: ^1.0.1
-        version: 1.0.1(vue@2.7.16)
       vue-router:
         specifier: ^3.6.5
         version: 3.6.5(vue@2.7.16)
@@ -784,10 +781,6 @@ packages:
     resolution: {integrity: sha512-HrcgcIESLm9aIR842yhJ5RWan/gebQUJ6E/E5+rf0y9o6oj7w0Br+sWuL6kEQ/o/AdfvR1Je9jG18/gnpwjEyA==}
     peerDependencies:
       '@babel/core': ^7.0.0-0 || ^8.0.0-0 <8.0.0
-
-  '@babel/runtime@7.29.16':
-    resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
-    engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.7':
     resolution: {integrity: sha512-puq+Gf35oI24FeN11LkoUQFqv9uwNeWpxXZi/Ji3rRIoKAzKnxRaZ+Gkj0vKS9ZCiTESfng1N9LyOyXvo+m+Gg==}
@@ -4559,11 +4552,6 @@ packages:
       '@vue/compiler-sfc':
         optional: true
 
-  vue-resize@1.0.1:
-    resolution: {integrity: sha512-z5M7lJs0QluJnaoMFTIeGx6dIkYxOwHThlZDeQnWZBizKblb99GSejPnK37ZbNE/rVwDcYcHY+Io+AxdpY952w==}
-    peerDependencies:
-      vue: ^2.6.0
-
   vue-router@3.6.5:
     resolution: {integrity: sha512-VYXZQLtjuvKxxcshuRAwjHnciqZVoXAjTjcqBTz4rKc8qih9g9pI3hbDjmqXaHdgL3v8pV6P8Z335XvHzESxLQ==}
     peerDependencies:
@@ -5527,8 +5515,6 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/types': 7.29.15
       esutils: 2.0.3
-
-  '@babel/runtime@7.29.16': {}
 
   '@babel/template@7.29.7':
     dependencies:
@@ -9367,11 +9353,6 @@ snapshots:
       - velocityjs
       - walrus
       - whiskers
-
-  vue-resize@1.0.1(vue@2.7.16):
-    dependencies:
-      '@babel/runtime': 7.29.16
-      vue: 2.7.16
 
   vue-router@3.6.5(vue@2.7.16):
     dependencies:

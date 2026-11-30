@@ -84,7 +84,6 @@
     "vue-i18n": "^7.8.1",
     "togpx": "^0.5.4",
     "vue-loader": "^14.2.4",
-    "vue-resize": "^1.0.1",
     "vue-router": "^3.6.5",
     "vue-style-loader": "^3.1.2",
     "vue2-dropzone": "^3.6.0",
