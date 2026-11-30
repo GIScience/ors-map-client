@@ -25,8 +25,7 @@ const settingsOptions = {
   ],
   tileServices: [
     { text: 'OpenStreetMap', value: 'osm' },
-    { text: 'World Imagery', value: 'world-imagery' },
-    { text: 'Light color', value: 'cartodb-positron' }
+    { text: 'World Imagery', value: 'world-imagery' }
   ]
 }
 
