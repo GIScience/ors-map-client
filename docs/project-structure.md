@@ -1,11 +1,11 @@
 # Project structure
 
+Static files (images, fonts, css and the runtime `config` folder) are in `public/static` and are served under `/static`.
+
 App folder structure under `src`:
 
-- `assets` - images and icons storage
-- `common` - available mixins, http client, main menu, Vue with Vuetify and theme
+- `common` - available mixins, main menu, event bus, the Vue app factory (`prepared-vue.js`) and the Vuetify setup
 - `directives` - custom directives
-- `filters` - custom filters
 - `fragments` - all app fragments used by pages
 - `i18n` - internationalization resources
 - `models` - models used to deal transport ors response data and deals with app state and transitions
@@ -13,6 +13,7 @@ App folder structure under `src`:
 - `resources` - support files like the loader lib, definitions and options used to process requests and responses
 - `router` - router component based on vue-router components
 - `store` - app store definitions
+- `styles` - Vuetify SASS settings
 - `support` - support utilities, like geo-utils, ors-api-runner, routes-resolver and app modes
 
 ## App flow overview

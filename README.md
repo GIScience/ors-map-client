@@ -88,16 +88,15 @@ The app should now be running at http://127.0.0.1:8080.
 
 Run the app locally without docker in three steps: set the environment up, and define a configuration file.
 
-1. To manage dependencies and pack the app it is necessary to have Node version 16.
-   If you already have it, skip this step.
-   If you don't, please install it by running:
+1. To manage dependencies and pack the app it is necessary to have Node version 24 (at least 22.12) and pnpm 12.
+   If you already have them, skip this step.
+   If you don't, please install them by running:
 
 ```sh
-curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
+curl -sL https://deb.nodesource.com/setup_24.x | bash - && \
 apt-get update && \
 apt-get install -y nodejs && \
-npm install -g pnpm && \
-npm update -g
+npm install -g pnpm@12
 # The installation of dependencies is required before running the app:
 pnpm install
 ```
@@ -106,7 +105,7 @@ At this point the app is ready to run in `dev` mode. Do it by executing the foll
 
 ```sh
 pnpm dev
-# This will start a standalone http node server and the host and port to access it will be displayed
+# This will start the Vite development server on http://localhost:8080
 ```
 
 ## Build and deploy
@@ -118,12 +117,15 @@ cd <project-root-folder>/
 pnpm build
 ```
 
-The built files are meant to be served by a web server like nginx or apache.
+The built files are written to the `dist` folder and are meant to be served by a web server like nginx or apache.
 You can try if everything works locally e.g. with:
 
 ```sh
-pnpx http-server .
+pnpm preview
 ```
+
+The optional `ORSKEY`, `BITLYLOGIN` and `BITLYAPIKEY` environment variables are read when the dev server
+or the build starts (`.env` files are not loaded).
 
 ## Tests
 
@@ -232,7 +234,7 @@ follow the steps below.
 
 - Edit the `builder.js` file inside the just created folder in order to replace the language pattern to the one you are
   creating.
-  For example, similar to `/\.i18n\.en-us\.js$` add `/\.i18n\.fr-fr\.js$`.
+  For example, replace `*.i18n.en-us.js` in the `import.meta.glob` patterns by `*.i18n.fr-fr.js`.
 
 - Translate the language strings for each key in the `global.js` file
 
@@ -266,15 +268,13 @@ follow the steps below.
 
 ### Debug
 
-If you are using [WebStorm](https://www.jetbrains.com/webstorm/download) you should set the
-_webpack config_ (settings -> Languages & Frameworks -> JavaScript -> Webpack) to
-`{path to ors-map-client}/build/webpack.base.conf.js` to resolve file paths correctly.
+The `@` import alias (pointing to `src`) is defined in `vite.config.js`.
 
 To debug the application you must run it in [`dev` mode](#set-up-and-run).
 For better debugging in your browser install the [Vue.js devtools](https://github.com/vuejs/vue-devtools#installation)
 extension.
 After doing that, open the application in the browser and press F12 and select the tab `Console`, `Vue` or `Sources`
-(and then expand e.g.: `webpack://src`).
+(and then expand e.g.: `src`).
 
 ### USB debugging
 
@@ -330,8 +330,7 @@ There is additional software documentation in the `/docs` folder:
 - [docs/search-results-criteria.md](docs/search-results-criteria.md) - explains the criteria for search results
 - [docs/plugins.md](docs/plugins.md) - explains how to add plugins
 
-For a detailed explanation on how webpack works, check out the [guide](http://vuejs-templates.github.io/webpack/) and
-[docs for vue-loader](http://vuejs.github.io/vue-loader).
+The app is built with [Vite](https://vite.dev), [Vue 3](https://vuejs.org) and [Vuetify 4](https://vuetifyjs.com).
 
 ### Configuration, theming, customization and extension
 

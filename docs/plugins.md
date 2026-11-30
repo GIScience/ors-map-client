@@ -91,6 +91,12 @@ Some events emitted via `EventBus` are:
 
 You can search the entire app for `EventBus.$on(` to find all the events emitted via EventBus.
 
+Since the app runs on Vue 3, the `EventBus` (`@/common/event-bus`) is a small event emitter with the
+same `$on`, `$once`, `$off` and `$emit` methods as before. The `vueInstance` passed to the `appLoaded` hook
+is the root component instance of the Vue 3 app (it still has `appHooks`, `$t`, `$store`, `$router` ...).
+To render Vue components in hooks, use `createApp`/`h` from `vue` instead of the Vue 2 `Vue.extend` API
+(see the `beforeOpenMarkerPopup` example below).
+
 ## List of all hooks available
 
 Check below the list of all hooks available, how they are expected to be declared (as methods), the arguments passed
@@ -320,18 +326,18 @@ class PluginExample {
     if (buttons.length == 0) {
       // Don't forget to the the imports in the header
       // for this example, it would be:
-      // import Vue from 'vue'
-      // import {VBtn} from 'vuetify'
-      var ComponentClass = Vue.extend(VBtn); // don't forget to add
-      var instance = new ComponentClass({ propsData: { color: "primary" } });
-      instance.$slots.default = ["Click me!"];
-      instance.$on(["click"], (e) => {
-        console.log("event", e);
-      });
-      instance.$mount(); // pass nothing
-      // Finally append the instantiated vue
+      // import { createApp, h } from 'vue'
+      // import { VBtn } from 'vuetify/components'
+      // import vuetify from '@/common/vuetify'
+      const buttonContainer = document.createElement('div')
+      const app = createApp({
+        render: () => h(VBtn, { color: 'primary', onClick: (e) => console.log('event', e) }, () => 'Click me!')
+      })
+      app.use(vuetify)
+      app.mount(buttonContainer)
+      // Finally append the rendered vue
       // component to the markerPopupContainer
-      markerPopupContainer.appendChild(instance.$el);
+      markerPopupContainer.appendChild(buttonContainer)
     }
   }
 
