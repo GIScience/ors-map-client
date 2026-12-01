@@ -335,21 +335,14 @@ export default {
      * @returns {string}
      */
     highlightedName (placeName) {
-      let searchMask = this.localModel.placeName
-      const regEx = new RegExp(searchMask, 'ig')
-      let localPlaceName = this.localModel.placeName
-      let replaceMask
-      if ((placeName.toLowerCase()).indexOf(this.localModel.placeName.toLowerCase() + ' ') === 0) {
-        localPlaceName = localPlaceName[0].toUpperCase() + localPlaceName.substring(1) + '&nbsp;'
-      } else if ((placeName.toLowerCase()).indexOf(this.localModel.placeName.toLowerCase()) === 0 ) {
-        localPlaceName = localPlaceName[0].toUpperCase() + localPlaceName.substring(1)
-      } else if ((placeName.toLowerCase()).indexOf(this.localModel.placeName.toLowerCase()) > 0 ) {
-        localPlaceName = '&nbsp;' + localPlaceName[0].toUpperCase() + localPlaceName.substring(1)
+      placeName = (placeName || '').trim()
+      const searchTerm = (this.localModel.placeName || '').trim()
+      if (!searchTerm) {
+        return placeName
       }
-      replaceMask = `<strong>${localPlaceName}</strong>`
-
-      placeName = placeName.replace(regEx, replaceMask)
-      return placeName.trim()
+      // escape regex chars so they do not cause crashs
+      const escaped = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      return placeName.replace(new RegExp(escaped, 'ig'), '<strong>$&</strong>')
     },
     /**
      * Get layer translation based on the layer name
