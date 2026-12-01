@@ -511,6 +511,10 @@ export default {
      */
     changed (event = null) {
       if (event) {
+        const isFocusNavigationKey = ['Tab', 'Shift'].includes(event.key)
+        if (isFocusNavigationKey) {
+          return
+        }
         const isPasteEvent = event instanceof ClipboardEvent
         // In case of a ClipboardEvent (ctr + v)
         // we must just ignore, since the input
@@ -680,17 +684,9 @@ export default {
      * If it is the second case, we consider it as false
      */
     setFocus (data) {
-      // When the user clicks outside an input
-      // this method is called and is intended to
-      // set the focus as false in this case.
-      // To do so, we check if the was previously focused
-      // The parameters passed (automatically) by the click-outside
-      // is expected to be MouseEvent object and no a boolean.
+      // The click-outside directive passes a MouseEvent instead of a boolean
       if (typeof data === 'object' && data.clickedOutside) {
-        if (this.inputWasActiveAndLostFocus(data)) {
-          this.emptyPickPlaceSource()
-          this.focused = false
-        }
+        this.unfocus()
       } else {
         this.focused = data // data is boolean in this case
         // If the input is focused, set the pick place source
@@ -703,16 +699,37 @@ export default {
       }
     },
     /**
-     * Determines if the current place input was clicked outside
-     * @returns {Boolean}
+     * Unfocus the input when the Tab key moves the focus to an element outside of this component.
+     * The check is deferred because the browser moves the focus only after the keydown event.
      */
-    inputWasActiveAndLostFocus (event) {
-      let isThisInputStored = this.$store.getters.pickPlaceIndex === this.index && this.$store.getters.pickPlaceId === this.predictableId
-      let thisElIdWasOutSided = event.outsideEl.id === this.predictableId
-      // Check if it matches the conditions
-      if (thisElIdWasOutSided && isThisInputStored) {
-        return true
+    handleTabKeyDown () {
+      setTimeout(() => {
+        const focusLeftComponent = !this.$el.contains(document.activeElement)
+        if (focusLeftComponent) {
+          this.unfocus()
+        }
+      })
+    },
+    /**
+     * Focus the input when the Tab key moved the focus into it.
+     * The keyup event of a Tab key press is fired on the element that received the focus.
+     * @param {KeyboardEvent} event
+     */
+    handleTabKeyUp (event) {
+      const tabbedIntoInput = event.target.tagName === 'INPUT'
+      if (tabbedIntoInput) {
+        this.setFocus(true)
       }
+    },
+    unfocus () {
+      clearTimeout(this.debounceTimeoutId)
+      if (this.isPickPlaceSource()) {
+        this.emptyPickPlaceSource()
+      }
+      this.focused = false
+    },
+    isPickPlaceSource () {
+      return this.$store.getters.pickPlaceIndex === this.index && this.$store.getters.pickPlaceId === this.predictableId
     },
 
     /**

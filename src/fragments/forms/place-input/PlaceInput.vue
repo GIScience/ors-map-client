@@ -1,5 +1,5 @@
 <template>
-  <div v-click-outside="setFocus" :id="predictableId" class="place-input-component" >
+  <div v-click-outside="setFocus" @keydown.tab="handleTabKeyDown" @keyup.tab="handleTabKeyUp" :id="predictableId" class="place-input-component" >
     <v-row no-gutters>
       <v-col v-bind="inputColumns">
         <v-text-field class="place-input"
