@@ -3,7 +3,6 @@ import {LPolyline, LPopup, LTooltip} from '@vue-leaflet/vue-leaflet'
 import constants from '@/resources/constants'
 import GeoUtils from '@/support/geo-utils'
 import Utils from '@/support/utils'
-import store from '@/store/store'
 import lodash from 'lodash'
 
 export default {
@@ -212,10 +211,7 @@ export default {
           tooltipInnerContent += `<b>${humanizedData.duration}</b><br>`
         }
         tooltipInnerContent += `${humanizedData.distance}`
-        let tooltipIcon = this.tooltipIcon
-        if (store.getters.mapSettings.skipAllSegments) {
-          tooltipIcon = 'arrow_forward'
-        }
+        const tooltipIcon = this.tooltipIcon
         if (tooltipIcon) {
           return `
           <div style="display:flex;align-items:center;">

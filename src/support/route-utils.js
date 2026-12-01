@@ -52,7 +52,6 @@ const RouteUtils = {
     Object.assign(appRouteData.options, options)
     const params = {}
     const coordinates = []
-    const directPlaces = []
     const poiPlaces = []
 
     // For each place, create a param that starts with `placeName` and ends with an index, like `placeName1`, `placeName2`...
@@ -61,22 +60,11 @@ const RouteUtils = {
       // A place name defined as `null` works as a placeholder for directions/routing mode
       let placeName = p.placeName || 'null'
       params[placeKey] = placeName.replace(/, /g, ',')
-
-      // save the index of the places marked as `direct` point
       coordinates.push(`${p.lng},${p.lat}`)
-      let isLast = index === (appRouteData.places.length - 1)
-      if (p.direct === true || (store.getters.mapSettings.skipAllSegments && !isLast)) {
-        directPlaces.push(index)
-      }
       if (p.isPoi === true) {
         poiPlaces.push(index)
       }
     })
-    // If there are direct waypoints
-    // add their indexes to the options
-    if (directPlaces.length > 0) {
-      appRouteData.options.directPlaces = directPlaces
-    }
     // If there are poi places
     // add their indexes to the options
     if (poiPlaces.length > 0) {

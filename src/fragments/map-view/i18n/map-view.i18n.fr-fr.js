@@ -58,7 +58,6 @@ export default {
     'moveMapPositionToRight': 'Déplacer le centre de la carte vers la droite',
     'moveMapPositionToUp': 'Déplacer le centre de la carte vers le haut',
     'moveMapPositionToDown': 'Déplacer le centre de la carte vers le bas',
-    'toggleDirect': 'Basculer directement d\'ici à l\'endroit suivant',
     'heightGraph': {
       'distance': 'Distance',
       'elevation': 'Élévation',

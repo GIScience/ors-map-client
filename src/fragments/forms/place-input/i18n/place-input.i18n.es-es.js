@@ -24,7 +24,6 @@ export default {
     'approximateDistance': 'Distancia aproximada en línea recta desde el centro actual del mapa',
     'couldNotDetermineYourPreciseLocationUsingPreviousLocation': 'No se ha podido determinar su ubicación exacta. Se utilizará su ubicación anterior',
     'pleaseTypeSomething': 'Introduzca algo para buscars',
-    'toggleDirect': 'Cambia al modo directo desde aquí a la siguiente ubicación',
     'clickOnTheMapToSelectAPlace': 'Seleccione una ubicación haciendo clic en un punto del mapa',
     'clickOnTheMapBtnToPickAPlace': 'Haga clic en este botón para seleccionar un lugar en el mapa para este campo',
     'goToDirectionsMode': 'Haga clic en el botón de ruta para activar el modo de rutas',

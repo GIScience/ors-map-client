@@ -24,7 +24,6 @@ export default {
     approximateDistance: 'Přibližná vzdálenost po přímce od aktuálního středu mapy',
     couldNotDetermineYourPreciseLocationUsingPreviousLocation: 'Vaši přesnou polohu nebylo možné určit. Místo toho bude použita vaše předchozí poloha',
     pleaseTypeSomething: 'Zadejte prosím něco k vyhledávání',
-    toggleDirect: 'Přepněte přímo odsud na další místo',
     clickOnTheMapToSelectAPlace: 'Vyberte místo kliknutím na místo na mapě',
     clickOnTheMapBtnToPickAPlace: 'Kliknutím na toto tlačítko vyberete místo na mapě pro tento vstup.',
     goToDirectionsMode: 'Kliknutím na tlačítko navigace se přepnete do režimu navigace.',

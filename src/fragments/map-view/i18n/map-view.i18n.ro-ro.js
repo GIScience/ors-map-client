@@ -35,7 +35,6 @@ export default {
     moveMapPositionToLeft: 'Mutați centrul hărții spre stânga',
     moveMapPositionToUp: 'Mutați centrul hărții în sus',
     moveMapPositionToDown: 'Mutați centrul hărții în jos',
-    toggleDirect: 'Comutați direct de aici până la următorul loc',
     heightGraph: {
       distance: 'Distanță',
       elevation: 'Elevație',

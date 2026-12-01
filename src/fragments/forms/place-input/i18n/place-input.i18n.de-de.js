@@ -25,7 +25,6 @@ export default {
     approximateDistance: 'Ungefähre Entfernung in einer geraden Linie vom aktuellen Kartenmittelpunkt',
     couldNotDetermineYourPreciseLocationUsingPreviousLocation: 'Es war nicht möglich, Ihren genauen Standort zu bestimmen. Stattdessen wird Ihr bisheriger Standort verwendet.',
     pleaseTypeSomething: 'Bitte geben Sie etwas ein, um zu suchen',
-    toggleDirect: 'Luftlinie zu nächstem Punkt an/aus',
     clickOnTheMapToSelectAPlace: 'Klicken Sie auf die Karte, um einen Ort auszuwählen',
     clickOnTheMapBtnToPickAPlace: 'Einen Ort auf der Karte auswählen',
     goToDirectionsMode: 'Klicken Sie auf den Wegbeschreibungs-Knopf, um zum Routing-Modus zu wechseln',

@@ -44,7 +44,6 @@ export default {
     reloadToApplyLanguageChangeText: 'Um die Sprache vollständig umzustellen, muss die Seite neu geladen werden. Jetzt neu laden?',
     resetShownOnceTooltips: 'Hinweise erneut anzeigen',
     convertStopAfterRouteEndingToDestination: 'Am Ende der Route hinzugefügte Wegpunkte automatisch zum Endpunkt der Route machen',
-    skipAllSegments: 'Luftlinien-Route für alle Abschnitte',
     useStopOptimization: 'Route optimieren, wenn ein Wegpunkt via Drag-and-Drop erstellt wird.'
   }
 }

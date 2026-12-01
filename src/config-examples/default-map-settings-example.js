@@ -47,7 +47,6 @@ const defaultMapSettings = {
   ],
   alternativeIsochroneColors: false,
   distanceMarkers: false,
-  skipAllSegments: false,
 
   steepness: false,
   surface: false,

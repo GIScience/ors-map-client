@@ -86,13 +86,8 @@ class DirectionsMode {
 
     appRouteData.places = RouteUtils.getRoutePlaces(currentRoute)
 
-    // If there are direct waypoints (at least 2)
-    // add their indexes to the options
-    if (appRouteData.options.directPlaces) {
-      appRouteData.options.directPlaces.forEach(index => {
-        appRouteData.places[index].direct = true
-      })
-    }
+    // Direct segments are not supported, but old links may still carry them
+    delete appRouteData.options.directPlaces
 
     // If there are poi places, mark them as POIs
     if (appRouteData.options.poiPlaces) {

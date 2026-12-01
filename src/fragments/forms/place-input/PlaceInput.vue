@@ -37,9 +37,6 @@
         <v-btn variant="text" class="input-btn" :class="{small: $mdAndUpResolution}" v-if="deleteAvailable && $mdAndUpResolution"  @click="removePlaceInput()">
           <v-icon :title="$t('placeInput.removeInput')" class="input-icon">delete</v-icon>
         </v-btn>
-        <v-btn flat class="input-btn" :class="{small: $mdAndUpResolution}" v-if="directIsAvailable && $mdAndUpResolution"  @click="toggleDirect()">
-          <v-icon :color="localModel.direct? 'primary': 'dark'" :title="$t('placeInput.toggleDirect')" class="input-icon" >settings_ethernet</v-icon>
-        </v-btn>
 
         <v-btn variant="text" class="input-btn" :id="getNewGuid('directions')" :class="{small: $mdAndUpResolution}"
           v-if="directionsAvailable" @click="startDirections()"
@@ -71,13 +68,6 @@
               <v-list-item-title>
                 <v-btn variant="text" class="no-padding" @click.stop="switchCoords()">
                   <v-icon :title="$t('placeInput.switchCoords')" color="dark" size="large">compare_arrows</v-icon>
-                </v-btn>
-              </v-list-item-title>
-            </v-list-item>
-            <v-list-item v-if="directIsAvailable">
-              <v-list-item-title>
-                <v-btn variant="text" class="input-btn" @click.stop="toggleDirect()">
-                  <v-icon :color="model.direct? 'primary': 'dark'" :title="$t('placeInput.toggleDirect')" class="input-icon">settings_ethernet</v-icon>
                 </v-btn>
               </v-list-item-title>
             </v-list-item>

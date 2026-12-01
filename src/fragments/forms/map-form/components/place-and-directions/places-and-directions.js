@@ -202,15 +202,6 @@ export default {
           })
         }
       })
-      // When a marker is marked as a start place of
-      // a direct segment
-      EventBus.$on('directChanged', (data) => {
-        if (context.active) {
-          context.places[data.index] = data.place
-          context.updateAppRoute()
-        }
-      })
-
       // When the filters object has changed externally, reprocess the app route
       EventBus.$on('filtersChangedExternally', () => {
         // Filters are only used to calculate route (directions or round trip)
@@ -789,11 +780,6 @@ export default {
     removePlaceInput(data) {
       const placeInputsBeforeRemoval = this.places.length
       this.places.splice(data.index, 1)
-
-      // If the last place has the direct flag, set it to false
-      if (this.places[data.index - 1] && this.places[data.index - 1].direct) {
-        this.places[data.index - 1].direct = false
-      }
       this.setViewMode(constants.modes.directions)
       this.ensureDirectionsInputs()
       if (placeInputsBeforeRemoval === 2) {
@@ -849,20 +835,6 @@ export default {
         EventBus.$emit('mapViewDataChanged', this.mapViewData)
       }
       this.searching = false
-    },
-
-    /**
-     * When the direct property of a place changes
-     * updates the app route so that a new route is
-     * calculated
-     * @param {*} data
-     */
-    changedDirectPlace(data) {
-      this.places[data.index].direct = data.place.direct
-      const filledPlaces = this.getFilledPlaces()
-      if (this.places.length === filledPlaces.length && this.places.length > 1) {
-        this.updateAppRoute()
-      }
     },
 
     /**

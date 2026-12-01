@@ -965,19 +965,6 @@ export default {
       }
     },
     /**
-     * Remove a marker/place when in directions or isochrones mode
-     * @param {*} markerIndex
-     * @emits directChanged
-     */
-    markAsDirectFromHere(markerIndex) {
-      if (this.markers[markerIndex]) {
-        this.markers[markerIndex].place.direct = !this.markers[markerIndex].place.direct
-        let place = this.markers[markerIndex].place
-        let data = {place, index: markerIndex}
-        this.$emit('directChanged', data)
-      }
-    },
-    /**
      * Deal with the marker drag end event
      * getting the marker index and emitting and event
      * @param {*} event

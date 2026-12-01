@@ -27,8 +27,7 @@
       <map-view-markers :mode="mode" :markers="markers"
         @markerMoved="markerMoved"
         @markerClicked="markerClicked"
-        @removePlace="removePlace"
-        @markAsDirectFromHere="markAsDirectFromHere">
+        @removePlace="removePlace">
       </map-view-markers>
 
        <map-view-markers

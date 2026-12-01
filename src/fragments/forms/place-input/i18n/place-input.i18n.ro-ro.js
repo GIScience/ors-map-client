@@ -20,7 +20,6 @@ export default {
     unknownSearchPlaceError: 'Eroare de căutare a unui loc necunoscut',
     approximateDistance: 'Distanța aproximativă în linie dreaptă față de centrul actual al hărții',
     pleaseTypeSomething: 'Vă rugăm să introduceți ceva pentru a căuta',
-    toggleDirect: 'Comutați direct de aici până la următorul loc',
     clickOnTheMapToSelectAPlace: 'Alegeți un loc făcând clic pe o locație de pe hartă',
     clickOnTheMapBtnToPickAPlace: 'Faceți clic pe acest buton pentru a alege un loc de pe hartă pentru această intrare',
     clickToSearchAndShowResultsOnTheMap: 'Faceți clic pentru a căuta și a afișa rezultatele pe hartă',

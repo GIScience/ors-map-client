@@ -58,7 +58,6 @@ export default {
     moveMapPositionToRight: 'Move map center to the right',
     moveMapPositionToUp: 'Move map center up',
     moveMapPositionToDown: 'Move map center down',
-    toggleDirect: 'Toggle direct from here until next place',
     heightGraph: {
       distance: 'Distance',
       elevation: 'Elevation',

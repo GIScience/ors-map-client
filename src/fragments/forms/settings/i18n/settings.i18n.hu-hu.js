@@ -43,7 +43,6 @@ export default {
     'reloadToApplyLanguageChangeText': 'A nyelvváltás teljes körű alkalmazásához újra be kell tölteni az alkalmazást. Újratölti most?',
     'resetShownOnceTooltips': 'Elemleírások ismételt megjelenítése az alkalmazás betöltésekor',
     'convertStopAfterRouteEndingToDestination': 'Az útvonal vége (úticél) utánra hozzáadott megálló automatikus átalakítása új úticéllá',
-    'skipAllSegments': 'egyenes útvonal minden szakasznál',
     'useStopOptimization': 'Útvonal optimalizálása, amikor húzással adnak hozzá megállót'
   }
 }

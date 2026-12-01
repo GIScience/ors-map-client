@@ -24,7 +24,6 @@ export default {
     'parameters': 'Paramètres',
     'custom': 'Personnalisé',
     'customOverlayer': 'Superposition personnalisée',
-    'rawRouting': 'Routage brut',
     'months': {
       'january': 'Janvier',
       'february': 'Février',

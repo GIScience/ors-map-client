@@ -24,7 +24,6 @@ export default {
     parameters: 'Parameters',
     custom: 'Custom',
     customOverlayer: 'Custom overlayer',
-    rawRouting: 'Raw routing',
     months: {
       january: 'January',
       february: 'February',

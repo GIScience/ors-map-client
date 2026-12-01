@@ -24,7 +24,6 @@ export default {
     parameters: 'Parametry',
     custom: 'Vlastní',
     customOverlayer: 'Vlastní překryvná vrstva',
-    rawRouting: 'Hrubá navigace',
     months: {
       january: 'Leden',
       february: 'Únor',

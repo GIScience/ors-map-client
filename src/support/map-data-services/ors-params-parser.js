@@ -261,16 +261,6 @@ const orsParamsParser = {
         units: mapSettings.unit
       }
 
-      let skipSegments = []
-      for (let pIndex in places) {
-        if (places[pIndex].direct) {
-          let segment = Number(pIndex) + 1
-          skipSegments.push(segment)
-        }
-      }
-      if (skipSegments.length > 0) {
-        args.skip_segments = skipSegments
-      }
       const alternativeRoutesIndex = lodash.findIndex(OrsMapFilters, (f) => {
         return f.name === 'alternative_routes'
       })

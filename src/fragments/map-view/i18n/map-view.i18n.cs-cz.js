@@ -58,7 +58,6 @@ export default {
     moveMapPositionToRight: 'Posunout střed mapy doprava',
     moveMapPositionToUp: 'Posunout střed mapy nahoru',
     moveMapPositionToDown: 'Posunout střed mapy dolu',
-    toggleDirect: 'Přepnout přímo odtud až na další místo',
     heightGraph: {
       distance: 'Vzdálenost',
       elevation: 'Nadmořská výška',

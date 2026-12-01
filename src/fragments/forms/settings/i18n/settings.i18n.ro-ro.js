@@ -34,7 +34,6 @@ export default {
     autoFitHighlightedBounds: 'Auto se potrivesc limitele evidențiate',
     resetShownOnceTooltips: 'Afișați din nou tooltips la încărcarea aplicației',
     convertStopAfterRouteEndingToDestination: 'Oprire de conversie adăugată la sfârșitul traseului către destinația finală',
-    skipAllSegments: 'traseu drept pentru toate segmentele',
     useStopOptimization: 'Optimizarea traseului atunci când se creează o oprire prin glisare și fixare',
     areaUnit: 'Unitatea de suprafață',
     distanceMarkers: 'Indicatori de distanță',

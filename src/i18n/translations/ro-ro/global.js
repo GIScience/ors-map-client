@@ -24,7 +24,6 @@ export default {
     'parameters': 'Parametrii',
     'custom': 'Personalizat',
     'customOverlayer': 'Strat de acoperire personalizat',
-    'rawRouting': 'Traseu brut',
     'months': {
       'january': 'Ianuarie',
       'february': 'Februarie',

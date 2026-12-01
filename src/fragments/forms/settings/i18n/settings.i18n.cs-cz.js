@@ -43,7 +43,6 @@ export default {
     reloadToApplyLanguageChangeText: 'Pro úplné uplatnění změny jazyka je nutné aplikaci znovu načíst. Znovu načíst nyní?',
     resetShownOnceTooltips: 'Zobrazit popisky nástrojů při novém načtení aplikace',
     convertStopAfterRouteEndingToDestination: 'Převést zastávku přidanou na konci trasy na cíl trasy',
-    skipAllSegments: 'přímá trasa pro všechny úseky',
     useStopOptimization: 'Optimalizace trasy při vytvoření zastávky přetažením.'
   }
 }

@@ -58,7 +58,6 @@ export default {
     moveMapPositionToRight: 'Karte nach rechts bewegen',
     moveMapPositionToUp: 'Karte nach oben bewegen',
     moveMapPositionToDown: 'Karte nach unten bewegen',
-    toggleDirect: 'Luftlinie zum nächsten Punkt an/aus',
     heightGraph: {
       distance: 'Entfernung',
       elevation: 'Höhe',

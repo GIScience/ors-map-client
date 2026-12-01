@@ -58,7 +58,6 @@ export default {
     'moveMapPositionToRight': 'Muovi verso destra',
     'moveMapPositionToUp': 'Muovi verso l\'alto',
     'moveMapPositionToDown': 'Muovi verso il basso',
-    'toggleDirect': 'Attiva/disattiva via diretta in linea d\'aria da qui al prossimo luogo',
     'heightGraph': {
       'distance': 'Distanza',
       'elevation': 'Altitudine',

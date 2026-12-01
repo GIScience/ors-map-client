@@ -25,7 +25,6 @@ export default {
     'approximateDistance': 'Distance approximative en ligne droite du centre actuel de la carte',
     'couldNotDetermineYourPreciseLocationUsingPreviousLocation': 'Il n\'a pas été possible de déterminer votre emplacement précis. Votre emplacement précédent sera utilisé à la place',
     'pleaseTypeSomething': 'Veuillez taper quelque chose à rechercher',
-    'toggleDirect': 'Basculer directement d\'ici à l\'endroit suivant',
     'clickOnTheMapToSelectAPlace': 'Choisissez un lieu en cliquant sur un emplacement sur la carte',
     'clickOnTheMapBtnToPickAPlace': 'Cliquez sur ce bouton pour choisir un endroit sur la carte pour cette entrée',
     'goToDirectionsMode': 'Cliquez sur le bouton de directions pour passer en mode de routage',

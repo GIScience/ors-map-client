@@ -24,7 +24,6 @@ export default {
     'parameters': 'Parametri',
     'custom': 'Personalizzato',
     'customOverlayer': 'Strato personalizzato',
-    'rawRouting': 'Routing grezzo',
     'months': {
       'january': 'Gennaio',
       'february': 'Febbraio',

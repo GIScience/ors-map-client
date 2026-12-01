@@ -12,10 +12,6 @@
                 @click="removePlace(index)">
                 <v-icon>delete</v-icon>
               </v-btn>
-              <v-btn outline small fab v-if="directIsAvailable(index)" :title="$t('mapView.toggleDirect')"
-                @click="markAsDirectFromHere(index)">
-                <v-icon :color="marker.place.direct? 'primary' : 'dark'">settings_ethernet</v-icon>
-              </v-btn>
             </div>
           </l-popup>
         </l-marker>
@@ -31,10 +27,6 @@
             <v-btn variant="outlined" size="small" icon v-if="markerIsRemovable" :title="$t('mapView.removePlace')"
               @click="removePlace(index)">
               <v-icon>delete</v-icon>
-            </v-btn>
-            <v-btn outline small fab v-if="directIsAvailable(index)" :title="$t('mapView.toggleDirect')"
-              @click="markAsDirectFromHere(index)">
-              <v-icon :color="marker.place.direct? 'primary' : 'dark'">settings_ethernet</v-icon>
             </v-btn>
           </div>
         </l-popup>

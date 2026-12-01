@@ -24,7 +24,6 @@ export default {
     parameters: 'Parameter',
     custom: 'Benutzerdefiniert',
     customOverlayer: 'Benutzerdefinierte Überschicht',
-    rawRouting: 'Rohes Routing',
     months: {
       january: 'Januar',
       february: 'Februar',

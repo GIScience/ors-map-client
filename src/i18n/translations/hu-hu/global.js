@@ -24,7 +24,6 @@ export default {
     'parameters': 'paraméterek',
     'custom': 'Egyedi',
     'customOverlayer': 'Egyedi fedőréteg',
-    'rawRouting': 'Nyers útvonaltervezés',
     'months': {
       'january': 'Január',
       'february': 'Február',

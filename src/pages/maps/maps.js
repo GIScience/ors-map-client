@@ -365,13 +365,6 @@ export default {
       EventBus.$emit('removePlace', data)
     },
     /**
-     * Remove place
-     * @param {*} data
-     */
-    directChanged (data) {
-      EventBus.$emit('directChanged', data)
-    },
-    /**
      * Close bottom nav component
      */
     closedBottomNav () {

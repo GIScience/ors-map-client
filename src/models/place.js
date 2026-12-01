@@ -31,9 +31,6 @@ class Place {
     // The id of the place returned by the API
     this.placeId = options.placeId
 
-    // The if a route should be routed directly to this Place
-    this.direct = options.direct || false
-
     // If it is a POI
     this.isPoi = options.isPoi
 
@@ -140,7 +137,6 @@ class Place {
       'coordinates',
       'properties',
       'placeId',
-      'direct',
       'isPoi'
     ]
 

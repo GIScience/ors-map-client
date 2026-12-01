@@ -58,7 +58,6 @@ export default {
     'moveMapPositionToRight': 'Térkép közepének eltolása jobbra',
     'moveMapPositionToUp': 'Térkép közepének eltolása fölfelé',
     'moveMapPositionToDown': 'Térkép közepének eltolása lefelé',
-    'toggleDirect': 'Váltás innen közvetlenül a következő helyre',
     'heightGraph': {
       'distance': 'Távolság',
       'elevation': 'Magasság',

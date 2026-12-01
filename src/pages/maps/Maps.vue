@@ -34,7 +34,6 @@
       @mapCenterMoved="mapCenterMoved"
       @addAsIsochroneCenter="addAsIsochroneCenter"
       @removePlace="removePlace"
-      @directChanged="directChanged"
       @mapCenterChanged="mapCenterChanged"
       @setInputPlace="setInputPlace"
       @markerClicked="markerClicked">

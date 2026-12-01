@@ -26,7 +26,6 @@
                     :support-directions="inputSupportsDirections"
                     :directions-button-tooltip="$store.getters.isSidebarVisible && active"
                     directions-button-tooltip-position="right"
-                    support-direct-routing
                     :pick-place-supported="places.length > 1"
                     :support-search="places.length === 1"
                     :box="places.length === 1"
@@ -36,7 +35,6 @@
                     :single="places.length === 1"
                     :is-last="(places.length -1) === index && index !== 0"
                     @selected="selectPlace"
-                    @changedDirectPlace="changedDirectPlace"
                     @removeInput="removePlaceInput"
                     @startDirections="startDirections"
                     @cleared="placeCleared">

@@ -43,7 +43,6 @@ export default {
     'reloadToApplyLanguageChangeText': 'Para que el cambio de idioma se aplique por completo es necesario recargar la aplicación. ¿Recargar ahora?',
     'resetShownOnceTooltips': 'Mostrar el tutorial cuando se carga la aplicación',
     'convertStopAfterRouteEndingToDestination': 'La parada añadida tras el final de la ruta se convierte en el destino final',
-    'skipAllSegments': 'Ruta recta para todos los segmentos',
     'useStopOptimization': 'Optimizar la ruta cuando se crea una parada mediante la función de arrastrar y soltar'
   }
 }

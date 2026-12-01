@@ -58,7 +58,6 @@ export default {
     moveMapPositionToRight: 'Mover mapa para a direita',
     moveMapPositionToUp: 'Mover mapa para cima',
     moveMapPositionToDown: 'Mover mapara para baixo',
-    toggleDirect: 'Alternar direto daqui até o próximo local',
     heightGraph: {
       distance: 'Distância',
       elevation: 'Elevação',

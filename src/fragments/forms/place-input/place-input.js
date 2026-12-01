@@ -59,10 +59,6 @@ export default {
       type: Boolean,
       default: true
     },
-    supportDirectRouting: {
-      type: Boolean,
-      default: false
-    },
     supportSearch: {
       type: Boolean,
       default: true
@@ -204,9 +200,6 @@ export default {
       if (this.directionsAvailable && !this.placeMenuAvailable) {
         btnColumns++
       }
-      if (this.directIsAvailable && !this.placeMenuAvailable) {
-        btnColumns++
-      }
       if (this.placeMenuAvailable) {
         btnColumns++
       }
@@ -249,12 +242,6 @@ export default {
     deleteAvailable () {
       return this.index !== 0
     },
-    /**
-     * If a place input can have the direct option
-     */
-    directIsAvailable () {
-      return this.supportDirectRouting && !this.$store.getters.mapSettings.skipAllSegments && !this.isLast && (this.index > 0 || (!this.single && !this.model.isEmpty()))
-    },
     // Switch the coordinates position ([lat, long] -> [long, lat] and [long, lat] -> [lat, long])
     switchCoordsAvailable () {
       const canSwitch = this.model.nameIsNumeric()
@@ -268,7 +255,7 @@ export default {
      * Determines if the place input floating menu button is available for the current place input
      */
     placeMenuAvailable () {
-      return this.$lowResolution && !this.single && (this.index > 0 || this.directIsAvailable || this.switchCoordsAvailable)
+      return this.$lowResolution && !this.single && (this.index > 0 || this.switchCoordsAvailable)
     },
     /**
      * Determines if the place input directions menu button is available for the current place input
@@ -367,9 +354,6 @@ export default {
       let context = this
       clearTimeout(this.modelDebounceTimeoutId)
       this.modelDebounceTimeoutId = setTimeout(function () {
-        if (context.directIsAvailable && context.$store.getters.mapSettings.skipAllSegments) {
-          newVal.direct = true
-        }
         let localSuggestions = context.localModel.suggestions
         context.localModel = newVal.clone()
         if (localSuggestions.length > 0 && newVal.suggestions.length === 0) {
@@ -856,15 +840,6 @@ export default {
         distance = 0
       }
       return distance
-    },
-    /**
-     * Toggle the input/place direct mode
-     * by setting the value on the place input model
-     */
-    toggleDirect() {
-      this.model.direct = !this.model.direct
-      let data = { index: this.index, place: this.model }
-      this.$emit('changedDirectPlace', data)
     },
     getNewGuid (prefix) {
       let guid = Utils.guid(prefix)
