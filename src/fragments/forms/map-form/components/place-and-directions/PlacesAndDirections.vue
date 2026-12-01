@@ -33,6 +33,7 @@
                     :model="places[index]"
                     :single="places.length === 1"
                     :is-last="(places.length -1) === index && index !== 0"
+                    :removable="places.length > 2"
                     @selected="selectPlace"
                     @removeInput="removePlaceInput"
                     @startDirections="startDirections"

@@ -28,7 +28,7 @@
         </v-text-field>
       </v-col>
       <v-col v-if="iconsBtnCounter > 0" v-bind="iconsColumns" class="input-btn-group">
-        <v-btn variant="text" class="input-btn" :class="{small: $mdAndUpResolution}" v-if="deleteAvailable && $mdAndUpResolution"  @click="removePlaceInput()">
+        <v-btn variant="text" class="input-btn" :class="{small: $mdAndUpResolution}" v-if="removable && $mdAndUpResolution"  @click="removePlaceInput()">
           <v-icon :title="$t('placeInput.removeInput')" class="input-icon">delete</v-icon>
         </v-btn>
 
@@ -51,7 +51,7 @@
             </v-btn>
           </template>
           <v-list theme="light" style="background:white" class="input-pop-up-list">
-            <v-list-item @click.stop="removePlaceInput()" v-if="deleteAvailable">
+            <v-list-item @click.stop="removePlaceInput()" v-if="removable">
               <v-list-item-title>
                 <v-btn variant="text" class="no-padding">
                   <v-icon :title="$t('placeInput.removeInput')" color="dark" size="large">delete</v-icon>

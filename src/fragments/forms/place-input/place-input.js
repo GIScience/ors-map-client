@@ -25,6 +25,10 @@ export default {
       Type: Boolean,
       default: false
     },
+    removable: {
+      type: Boolean,
+      default: false
+    },
     box: {
       Type: Boolean,
       default: false
@@ -185,7 +189,7 @@ export default {
     iconsBtnCounter () {
       let btnColumns = 0
 
-      if (this.deleteAvailable && !this.placeMenuAvailable) {
+      if (this.removable && !this.placeMenuAvailable) {
         btnColumns++
       }
       if (this.switchCoordsAvailable && !this.placeMenuAvailable) {
@@ -230,13 +234,6 @@ export default {
       return labelData.label
     },
 
-    /**
-     * Determines if the delete button is available for the current place input
-     */
-    deleteAvailable () {
-      const isDestinationOfTwoInputs = this.isLast && this.index === 1
-      return this.index !== 0 && !isDestinationOfTwoInputs
-    },
     // Switch the coordinates position ([lat, long] -> [long, lat] and [long, lat] -> [lat, long])
     switchCoordsAvailable () {
       const canSwitch = this.model.nameIsNumeric()
@@ -246,7 +243,7 @@ export default {
      * Determines if the place input floating menu button is available for the current place input
      */
     placeMenuAvailable () {
-      return this.$lowResolution && !this.single && (this.deleteAvailable || this.switchCoordsAvailable)
+      return this.$lowResolution && !this.single && (this.removable || this.switchCoordsAvailable)
     },
     /**
      * Determines if the place input directions menu button is available for the current place input
