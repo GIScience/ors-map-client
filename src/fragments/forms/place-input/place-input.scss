@@ -98,3 +98,7 @@
   font-weight: 600;
   font-style: italic;
 }
+
+.place-input :deep(.v-field--variant-underlined) {
+  margin-top: 16px;
+}
