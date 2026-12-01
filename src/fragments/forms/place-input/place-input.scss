@@ -105,3 +105,7 @@
 .place-input-component:has(.v-field--variant-underlined) {
   padding-top: 16px;
 }
+
+.place-input :deep(input:not(:focus)) {
+  text-overflow: ellipsis;
+}
