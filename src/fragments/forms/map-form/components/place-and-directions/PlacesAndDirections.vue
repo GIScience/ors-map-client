@@ -72,7 +72,6 @@
         <altitude-preview :map-view-data="mapViewData" ></altitude-preview>
         <br/>
       </template>
-      <place-details v-if="showPlaceDetails" :map-view-data="mapViewData"></place-details>
     </v-form>
   </div>
 </template>

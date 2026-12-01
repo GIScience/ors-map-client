@@ -167,7 +167,7 @@ export default {
         && this.previousMapViewDataTimeStamp !== this.mapViewData.timestamp
         && this.$store.getters.mapSettings.alwaysFitBounds) {
         return true
-      } else if (this.firstLoad && (this.$store.getters.mode !== constants.modes.place || !this.$store.getters.appRouteData.options.zoom)) {
+      } else if (this.firstLoad && (this.$route.name !== 'MapLocation' || !this.$store.getters.appRouteData.options.zoom)) {
         return true
       }
       return false
@@ -239,8 +239,8 @@ export default {
       // Set searchBtnAvailable as true if in search mode
       this.searchBtnAvailable = this.$store.getters.mode === constants.modes.search
 
-      if (this.$store.getters.mode === constants.modes.place) {
-        const appMode = new AppMode(this.$store.getters.mode)
+      if (this.$route.name === 'MapLocation') {
+        const appMode = new AppMode(constants.modes.place)
         let places = this.getCurrentMapPlaces()
         const route = appMode.getRoute(places, {zoom: data.zoom})
         route.query = {

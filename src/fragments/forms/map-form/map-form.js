@@ -1,6 +1,5 @@
 import PlacesAndDirections from './components/place-and-directions/PlacesAndDirections'
 import Isochrones from './components/isochrones/Isochrones'
-import resolver from '@/support/routes-resolver'
 import constants from '@/resources/constants'
 import appConfig from '@/config/app-config'
 
@@ -41,11 +40,7 @@ export default {
     tabChanged () {
       if (this.activeTab === 0) {
         if (this.$store.getters.mode === constants.modes.isochrones) {
-          if (this.$route.fullPath.includes(resolver.directions())) {
-            this.$store.commit('mode', constants.modes.directions)
-          } else {
-            this.$store.commit('mode', constants.modes.place)
-          }
+          this.$store.commit('mode', constants.modes.directions)
         }
       } else if (this.activeTab === 1) {
         this.$store.commit('mode', constants.modes.isochrones)

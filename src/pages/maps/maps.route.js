@@ -31,8 +31,8 @@ const mapRoutes = [
       // Only load the root route if the cleanMap flag is true
       if (currentPath !== '' && currentPath !== '/' && currentPath !== rootPath && !store.getters.cleanMap) {
         // In case of loading root route, set the
-        // default mode as place mode
-        store.commit('mode', constants.modes.place)
+        // default mode as directions mode
+        store.commit('mode', constants.modes.directions)
         // Go to the child route
         return currentPath
       } else {
@@ -51,7 +51,7 @@ const mapRoutes = [
     name: 'MapPlace',
     component: Maps,
     beforeEnter: () => {
-      store.commit('mode', constants.modes.place)
+      store.commit('mode', constants.modes.directions)
     }
   },
   {
@@ -59,7 +59,7 @@ const mapRoutes = [
     name: 'MapLocation',
     component: Maps,
     beforeEnter: () => {
-      store.commit('mode', constants.modes.place)
+      store.commit('mode', constants.modes.directions)
     }
   },
   {
@@ -101,7 +101,7 @@ const mapRoutes = [
     name: 'MapSettings',
     component: Maps,
     beforeEnter: () => {
-      store.commit('mode', constants.modes.place)
+      store.commit('mode', constants.modes.directions)
       store.commit('openSettings', true)
     }
   },
@@ -110,7 +110,7 @@ const mapRoutes = [
     name: 'MapAbout',
     component: Maps,
     beforeEnter: () => {
-      store.commit('mode', constants.modes.place)
+      store.commit('mode', constants.modes.directions)
       store.commit('openAbout', true)
     }
   },

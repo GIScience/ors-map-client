@@ -11,6 +11,9 @@ import directionsMode from './strategies/directions-mode'
 import searchMode from './strategies/search-mode'
 import placeMode from './strategies/place-mode'
 import isochronesMode from './strategies/isochrones-mode'
+import constants from '@/resources/constants'
+
+const PLACE_FORMAT_ROUTES = ['Maps', 'MapPlace', 'MapLocation', 'MapSettings', 'MapAbout']
 
 /**
  * AppState
@@ -66,8 +69,8 @@ class AppMode {
    * @returns {AppRouteData} appRouteData
    */
   static decodePath (currentRoute) {
-    // return appRouteData
-    const appMode = new AppMode(store.getters.mode)
+    const mode = PLACE_FORMAT_ROUTES.includes(currentRoute.name) ? constants.modes.place : store.getters.mode
+    const appMode = new AppMode(mode)
     const appRouteData = appMode.targetMode.decodePath(currentRoute)
     OrsParamsParser.parseOptions(OrsMapFilters, appRouteData.options)
     return appRouteData

@@ -112,14 +112,15 @@ export default {
       this.$store.commit('setLeftSideBarIsOpen', open)
     },
     /**
-     * Reset the places input to its default status (only one empty input)
+     * Reset the places input to its default status (empty start and destination inputs)
      */
     clearPlaces() {
       this.places = []
       this.mapViewData = new MapViewData()
       this.addPlaceInput()
+      this.addPlaceInput()
       this.$store.commit('appRouteData', new AppRouteData())
-      this.$store.commit('mode', constants.modes.place)
+      this.$store.commit('mode', constants.modes.directions)
       EventBus.$emit('mapViewDataChanged', this.mapViewData)
       EventBus.$emit('clearMap')
       this.updateAppRoute()

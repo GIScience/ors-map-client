@@ -136,7 +136,6 @@ export default {
       })
 
       // When the user click on a marker to remove it
-      // and there is only one place
       EventBus.$on('removePlace', () => {
         if (context.$store.getters.mode === constants.modes.place) {
           context.place = new Place()

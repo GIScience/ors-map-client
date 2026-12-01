@@ -4,7 +4,7 @@ import utils from '@/support/utils'
 import AppLoader from '@/app-loader'
 
 const state = {
-  mode: constants.modes.place,
+  mode: constants.modes.directions,
   apiDataRequested: false,
   dataAcquired: false,
   mapSettings: {}, // centered at Heidelberg (DE) by default

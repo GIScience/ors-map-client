@@ -58,7 +58,7 @@ export default {
       if (this.isPoi || this.$store.getters.embed) {
         return false
       }
-      let markerRemovableModes = [constants.modes.directions, constants.modes.isochrones, constants.modes.place]
+      let markerRemovableModes = [constants.modes.directions, constants.modes.isochrones]
       let isRemovable = markerRemovableModes.includes(this.mode)
       return isRemovable
     },

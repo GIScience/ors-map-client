@@ -7,6 +7,7 @@ import MapFormBtn from '@/fragments/forms/map-form-btn/MapFormBtn'
 import {Directions} from '@/support/ors-api-runner'
 import AppMode from '@/support/app-modes/app-mode'
 import MapViewData from '@/models/map-view-data'
+import AppRouteData from '@/models/app-route-data'
 import constants from '@/resources/constants'
 import appConfig from '@/config/app-config'
 import GeoUtils from '@/support/geo-utils'
@@ -17,7 +18,6 @@ import lodash from 'lodash'
 // Local components:
 import AltitudePreview from './components/altitude-preview/AltitudePreview'
 import RouteDetails from './components/route-details/RouteDetails.vue'
-import PlaceDetails from './components/place-details/PlaceDetails.vue'
 import TimeBasedRoute from './components/time-based-route/TimeBasedRoute.vue'
 import FormActions from '../form-actions/FormActions'
 import MapFormMixin from '../map-form-mixin'
@@ -28,13 +28,12 @@ export default {
   mixins: [MapFormMixin],
   data: () => ({
     mapViewData: new MapViewData(),
-    places: [new Place()],
+    places: [new Place(), new Place()],
     placeFocusIndex: null
   }),
   components: {
     CitySelector,
     PlaceInput,
-    PlaceDetails,
     RouteDetails,
     Draggable,
     FieldsContainer,
@@ -49,7 +48,7 @@ export default {
   },
   watch: {
     '$store.getters.isSidebarVisible': function (newVal) {
-      if (newVal === true && this.places.length === 1) {
+      if (newVal === true && this.getFilledPlaces().length === 0) {
         this.setFocusedPlaceInput(0)
       }
     }
@@ -59,17 +58,8 @@ export default {
       return appConfig.disabledActionsForPlacesAndDirections
     },
     getPlaces() {
-      if (this.places.length === 0) {
-        this.addPlaceInput()
-      }
+      this.ensureDirectionsInputs()
       return this.places
-    },
-    /**
-     * Return a boolean determining if the place details must be visible
-     *
-     */
-    showPlaceDetails() {
-      return !!(this.$store.getters.mode === constants.modes.place && this.mapViewData.places.length === 1 && !this.searching && !this.places[0].isEmpty() && this.mapViewData)
     },
     /**
      * Determines if a route is ready to be rendered
@@ -98,8 +88,7 @@ export default {
      * Determines if the inputs support directions mode
      */
     inputSupportsDirections() {
-      let supports = this.$store.getters.mode === constants.modes.place || this.$store.getters.mode === constants.modes.directions
-      return supports
+      return this.$store.getters.mode === constants.modes.directions
     },
 
     /**
@@ -113,6 +102,15 @@ export default {
   },
 
   methods: {
+    /**
+     * The app is always in directions mode, so make sure there are
+     * at least a start and a destination input
+     */
+    ensureDirectionsInputs() {
+      while (this.places.length < 2) {
+        this.addPlaceInput()
+      }
+    },
     /**
      * Add place input as a direct result of user interaction with the add place btn
      */
@@ -130,7 +128,7 @@ export default {
       if (appRouteData && appRouteData.places.length > 0) {
         this.loadData()
       } else {
-        this.places = [new Place()]
+        this.places = [new Place(), new Place()]
       }
     },
 
@@ -200,11 +198,7 @@ export default {
           context.places[marker.inputIndex].placeName = ''
           // Resolve the place to update its name and properties
           context.places[marker.inputIndex].resolve().then(() => {
-            // Only updates the app route if we are already in
-            // directions or round trip mode
-            if (context.$store.getters.mode !== constants.modes.place) {
-              context.updateAppRoute()
-            }
+            context.updateAppRoute()
           })
         }
       })
@@ -252,7 +246,7 @@ export default {
       // When the user click on a marker to remove it
       EventBus.$on('removePlace', (data) => {
         if (context.active) {
-          context.removePlaceInput(data, true)
+          context.removePlaceInput(data)
         }
       })
 
@@ -298,7 +292,7 @@ export default {
       EventBus.$on('mapViewDataChanged', () => {
         if (!context.active) {
           context.mapViewData = new MapViewData()
-          context.places = [new Place()]
+          context.places = [new Place(), new Place()]
         }
       })
 
@@ -511,9 +505,8 @@ export default {
      * and render the map with these data (place or route)
      */
     loadData() {
-      const validModes = [constants.modes.place, constants.modes.directions]
       this.places = this.$store.getters.appRouteData.places.slice(0)
-      if (validModes.includes(this.$store.getters.mode) && this.places.length > 0) {
+      if (this.$store.getters.mode === constants.modes.directions && this.places.length > 0) {
         // Gets the data extracted from the app route (from the url) and parse and populate
         // the values into the OrsMapFilters object that is used by OrsParamsParser
         // to build the request before run a call to the ors API
@@ -546,13 +539,14 @@ export default {
     updateMapViewAndData() {
       // This method does not deal with search mode, because when in search mode
       // th SimplePlaceSearch component will catch this case and list the results
-      if (this.$store.getters.mode !== constants.modes.search) {
-        if (this.places.length > 1) {
-          this.prepareDirectionsViewAndData()
-        } else if (this.places.length === 1) {
-          this.setViewMode(constants.modes.place)
-          this.loadSinglePlace(0)
+      if (this.$store.getters.mode !== constants.modes.search && this.places.length > 0) {
+        // A single place (e.g. from an old `/place/...` link)
+        // becomes the destination of a new route
+        if (this.places.length === 1) {
+          this.addPlaceInput()
+          this.switchPlaceInputsValues()
         }
+        this.prepareDirectionsViewAndData()
       }
     },
 
@@ -734,12 +728,9 @@ export default {
 
     /**
      * Set the view mode
-     * @param {String} mode directions|place|null
+     * @param {String} mode defaults to directions
      */
-    setViewMode(mode = null) {
-      if (mode === null) {
-        mode = this.places.length === 1 ? constants.modes.place : constants.modes.directions
-      }
+    setViewMode(mode = constants.modes.directions) {
       this.$store.commit('mode', mode)
     },
 
@@ -794,33 +785,22 @@ export default {
     /**
      * Remove a place input at a given index
      * @param {Object} data {index: Number, place: Place}
-     * @param {Boolean} keepDirectionsMode
      */
-    removePlaceInput(data, keepDirectionsMode = false) {
-      let placeInputsBeforeRemoval = this.places.length
+    removePlaceInput(data) {
+      const placeInputsBeforeRemoval = this.places.length
       this.places.splice(data.index, 1)
 
       // If the last place has the direct flag, set it to false
       if (this.places[data.index - 1] && this.places[data.index - 1].direct) {
         this.places[data.index - 1].direct = false
       }
-      // Set the view mode constants.modes.directions or constants.modes.place
-      this.setViewMode()
-      this.updateAppRoute()
-
-      // If there were two inputs before one
-      // place input removal, then the
-      // updateAppRoute will switch to place
-      // mode. To keep two place inputs
-      // in order to allow the user to continue to
-      // use the 'directions' mode, add a place input
-      if (keepDirectionsMode && placeInputsBeforeRemoval === 2) {
+      this.setViewMode(constants.modes.directions)
+      this.ensureDirectionsInputs()
+      if (placeInputsBeforeRemoval === 2) {
         EventBus.$emit('newInfoAvailable', false)
-        setTimeout(() => {
-          this.addInput()
-          this.setViewMode(constants.modes.directions)
-        }, 100)
+        this.setFocusedPlaceInput(this.places.length - 1)
       }
+      this.updateAppRoute()
     },
 
     /**
@@ -832,7 +812,15 @@ export default {
       // It the app is tin the search mode but the only place name is
       // empty then switch to the default `place` mode
       if (this.$store.getters.mode === constants.modes.search && this.places[0].placeName === '') {
-        this.setViewMode(constants.modes.place)
+        this.setViewMode(constants.modes.directions)
+      }
+      // Without any filled place there is no route to show,
+      // so go back to the plain map instead of an empty directions url
+      if (this.$store.getters.mode === constants.modes.directions && this.getFilledPlaces().length === 0) {
+        this.$store.commit('appRouteData', new AppRouteData())
+        this.$store.commit('cleanMap', true)
+        this.$router.push({name: 'Maps', query: {...this.$route.query}})
+        return
       }
       const appMode = new AppMode(this.$store.getters.mode)
       const route = appMode.getRoute(this.places)
@@ -848,40 +836,11 @@ export default {
     },
 
     /**
-     * Load a single place into the map
-     * @param {*} index
-     */
-    loadSinglePlace(index) {
-      const filledPlaces = this.getFilledPlaces()
-      this.setViewMode(constants.modes.place)
-
-      // save current options in a temp object
-      const options = this.mapViewData.options || {}
-
-      // Create a MapViewData from scratch and set
-      // places and options
-      this.mapViewData = new MapViewData()
-      this.mapViewData.mode = constants.modes.place
-      this.mapViewData.places = [filledPlaces[index]]
-      this.mapViewData.options = options
-
-      // Notify the listeners that the MapViewData has changed
-      EventBus.$emit('mapViewDataChanged', this.mapViewData)
-
-      // Update the place view for the place input
-      // at index 0 (the only one)
-      this.updatePlaceView(0)
-    },
-
-    /**
      * Set a suggested place as the selected one for a given place input
      * @param {*} data
      */
     selectPlace(data) {
       this.places[data.index] = data.place
-      if (this.places.length === 1) {
-        this.resetStateToSinglePlace()
-      }
       const filledPlaces = this.getFilledPlaces()
       if (this.places.length === filledPlaces.length) {
         this.updateAppRoute()
@@ -907,25 +866,11 @@ export default {
     },
 
     /**
-     * Reset state to single place
-     */
-    resetStateToSinglePlace() {
-      const appRouteData = this.$store.getters.appRouteData
-      appRouteData.options = {}
-      this.$store.commit('appRouteData', appRouteData)
-      this.mapViewData = new MapViewData()
-      EventBus.$emit('mapViewDataChanged', this.mapViewData)
-    },
-    /**
      * Reset a place input at a given index
      * @param {*} index
      */
     placeCleared(index) {
       this.places[index] = new Place()
-
-      if (this.places.length === 1) {
-        this.resetStateToSinglePlace()
-      }
       this.searching = true
     },
 
