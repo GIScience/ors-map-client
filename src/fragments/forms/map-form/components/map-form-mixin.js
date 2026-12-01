@@ -14,11 +14,6 @@ export default {
       type: Boolean
     }
   },
-  watch: {
-    active: function (newVal) {
-      this.activeChanged(newVal)
-    }
-  },
   computed: {
     /**
      * Provides an accessor to the ors map filters object
@@ -59,16 +54,6 @@ export default {
     }
   },
   methods: {
-    /**
-     * If the active state changes
-     * reset the places array
-     * @param {Boolean} isActive
-     */
-    activeChanged(isActive) {
-      if (isActive) {
-        // this.places = [new Place()]
-      }
-    },
     /**
      * Add a place input
      * @param place object

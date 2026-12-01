@@ -90,8 +90,6 @@ describe('<PlaceInput />', () => {
     cy.get('input[type="text"]').type('3,6')
     cy.get('.switch-coords').click()
     cy.get('.place-suggestion').first().should('contain.text', '6,3')
-    // TODO: test emits
-    // expect(wrapper.emitted().autocompleted).toBeTruthy()
   })
 
   it.skip('shows no suggestions when clearing input', () => {

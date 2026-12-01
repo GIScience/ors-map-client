@@ -18,12 +18,7 @@ class OrsExtendedPolyline {
       options: {
         distance: 20,   //distance from pointer to the polyline
         tolerance: 5,  //tolerance for snap effect to vertex
-        vertices: {
-          //first: true,  //first vertex is draggable
-          //middle: true, //middle vertices are draggable
-          //last: true,   //last vertex draggable
-          //insert: true, //define if the number of polyline vertices can change
-        },
+        vertices: {},
         icon: new Leaflet.DivIcon({
           iconSize: new Leaflet.Point(8, 8),
           className: 'leaflet-div-icon leaflet-editing-icon'

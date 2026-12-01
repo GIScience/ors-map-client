@@ -201,8 +201,6 @@ const orsParamsParser = {
       // if we have more than 2 places, we need to remove the alternative_route filter
       if (places.length > 2) {
         if (alternativeRoutesIndex !== -1) {
-          //   delete alternative_routes from OrsMapFilters
-          //     OrsMapFilters.splice(index, 1)
           const targetCountIndex = lodash.findIndex(OrsMapFilters[alternativeRoutesIndex].props, (f) => {
             return f.name === 'target_count'
           })

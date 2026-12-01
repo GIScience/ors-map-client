@@ -1273,9 +1273,6 @@ export default {
      */
     fit(maxFitBoundsZoom) {
       if (this.dataBounds) {
-        // We set the max zoom in level and then fit the bounds
-        // Temporally disabled the zoom Level setting to check impacts (it seems not to be necessary anymore)
-
         // To make it work properly we have to wait a bit
         // before fitting the map bounds
         const context = this

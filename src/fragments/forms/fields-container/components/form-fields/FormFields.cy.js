@@ -51,9 +51,6 @@ describe('<FormFields />', () => {
     cy.mount(FormFields, {props: props, i18n: i18n, store: store})
     cy.spy(FormFields, 'updated').as('updatedSpy')
     cy.get('.form-fields')
-    // Todo: trigger eventBus emit
-    // cy.window().its('Vue').its('eventBus').trigger('$emit','filtersChangedExternally')
-    // cy.trigger('filtersChangedExternally')
     cy.get('@updatedSpy').should('have.been.called')
   })
 

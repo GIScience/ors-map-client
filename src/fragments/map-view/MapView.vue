@@ -22,7 +22,6 @@
       <l-control-scale position="bottomleft" :imperial="true" :metric="true"></l-control-scale>
 
       <!-- draw tool bar is added programmatically via map-view.js setAvoidPolygonDrawingTool method -->
-      <!-- <l-draw-toolbar :options="drawingOptions" position="topright"/> -->
 
       <map-view-markers :mode="mode" :markers="markers"
         @markerMoved="markerMoved"

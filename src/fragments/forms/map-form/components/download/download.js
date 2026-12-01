@@ -80,7 +80,6 @@ export default {
           }
 
           // Fire the download by triggering a click on the hidden anchor
-          //document.body.appendChild(anchor)
           context.$refs.downloadContainer.appendChild(anchor)
           anchor.click()
           anchor.remove()

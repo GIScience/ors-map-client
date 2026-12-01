@@ -115,13 +115,9 @@ const orsDictionary = {
   },
   colors: {
     csv: [
-      // '#2196F3', // Low
-      '#4FC3F7',
-      // '#FFC107', // Moderate
-      '#FFD54F',
-      // '#F44336', // High
-      // '#FF5722',
-      '#FF7043'
+      '#4FC3F7', // Low
+      '#FFD54F', // Moderate
+      '#FF7043' // High
     ],
     waytype: [
       // 11 colors accessed by index
