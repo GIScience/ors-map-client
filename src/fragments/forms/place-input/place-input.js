@@ -11,7 +11,6 @@ import {countIconButtons, hasMapAppendBtn, isPlaceMenuAvailable} from './place-i
 export default {
   data: () => ({
     debounceTimeoutId: null,
-    modelDebounceTimeoutId: null,
     focused: false,
     localModel: null,
     placeInputFloatingMenu: false,
@@ -82,8 +81,6 @@ export default {
   created () {
     this.localModel = this.model.clone()
     this.getImgSrc = Utils.getImgSrc
-
-    this.resolveModel()
     this.focusIsAutomatic = this.autofocus
   },
   computed: {
@@ -281,7 +278,7 @@ export default {
     // Update local model when the model prop change outside
     model: {
       handler: function (newVal) {
-        this.resolveModelWithDebouncing(newVal)
+        this.syncLocalModel(newVal)
       },
       deep: true
     },
@@ -321,20 +318,16 @@ export default {
       }
     },
     /**
-     * Resolve the model using a debounce to avoid unnecessary sequential requests
-     * @param {*} newVal
+     * Copy the model into the local model, keeping the local suggestions
+     * as long as the model does not bring its own
+     * @param {Place} newVal
      */
-    resolveModelWithDebouncing (newVal) {
-      let context = this
-      clearTimeout(this.modelDebounceTimeoutId)
-      this.modelDebounceTimeoutId = setTimeout(function () {
-        let localSuggestions = context.localModel.suggestions
-        context.localModel = newVal.clone()
-        if (localSuggestions.length > 0 && newVal.suggestions.length === 0) {
-          context.localModel.suggestions = localSuggestions
-        }
-        context.resolveModel()
-      }, 1000)
+    syncLocalModel (newVal) {
+      const localSuggestions = this.localModel.suggestions
+      this.localModel = newVal.clone()
+      if (localSuggestions.length > 0 && newVal.suggestions.length === 0) {
+        this.localModel.suggestions = localSuggestions
+      }
     },
     showAreaIcon (place) {
       let show = place.properties.layer === 'country' || place.properties.layer === 'region'
@@ -375,33 +368,6 @@ export default {
       this.$store.commit('pickPlaceIndex', null)
       this.$store.commit('pickPlaceId', null)
     },
-    /**
-     * Resolve place if model is unresolved
-     */
-    resolveModel () {
-      if (this.localModel.unresolved === true) {
-        this.resolvePlace()
-      }
-    },
-    /**
-     * Resolve the coordinates of a place input index to a qualified location
-     * @returns {Promise}
-     */
-    resolvePlace () {
-      const place = this.localModel
-      EventBus.$emit('showLoading', true)
-      return new Promise((resolve, reject) => {
-        place.resolve(this.$store.getters.appRouteData.options.zoom).then(() => {
-          resolve(place)
-        }).catch(err => {
-          console.error(err)
-          reject(err)
-        }).finally(() => {
-          EventBus.$emit('showLoading', false)
-        })
-      })
-    },
-
     /**
      * Search for a place based on the place input value
      */
