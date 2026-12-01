@@ -14,7 +14,6 @@ export default {
     calculatingRoute: 'Výpočet trasy...',
     yourLocation: 'Vaše poloha',
     expandAltitudeChart: 'Rozbalit tabulku',
-    errorRenderingContentUploaded: 'Chyba při vykreslování nahraného obsahu. Zkontrolujte formát a obsah souboru',
     notPossibleToCalculateRoute: 'Trasu nebylo možné vypočítat pomocí jednoho z vybraných míst.',
     apiError: {
       2000: 'Nelze analyzovat požadavek JSON',

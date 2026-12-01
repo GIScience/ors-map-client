@@ -51,8 +51,7 @@
          <form-actions :place-inputs="places.length" :disabled-actions="disabledActions"
             @addPlaceInput="addInput"
             @clearPlaces="clearPlaces"
-            @reverseRoute="reverseRoute"
-            @contentUploaded="contentUploaded">
+            @reverseRoute="reverseRoute">
           </form-actions>
       </v-row>
       <br/>

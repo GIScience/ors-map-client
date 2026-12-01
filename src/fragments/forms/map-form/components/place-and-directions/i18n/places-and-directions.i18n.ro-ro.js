@@ -14,7 +14,6 @@ export default {
     notRouteFoundWithFilters: 'Nu a fost posibil să se găsească o rută care să conecteze locurile cu profilul și filtrele selectate',
     orderByClosestPlaces: 'Comandați prin locuri mai apropiate de locația dumneavoastră',
     expandAltitudeChart: 'Extindeți graficul',
-    errorRenderingContentUploaded: 'Eroare la redarea conținutului încărcat. Verificați formatul și conținutul fișierului',
     notPossibleToCalculateRoute: 'O rută nu a putut fi calculată folosind unul dintre locurile selectate',
     apiError: {
       2000: 'Nu se poate analiza cererea JSON',

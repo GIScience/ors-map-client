@@ -14,7 +14,6 @@ export default {
     calculatingRoute: 'Route wird berechnet…',
     yourLocation: 'Mein Standort',
     expandAltitudeChart: 'Höhenprofil vergrößern',
-    errorRenderingContentUploaded: 'Fehler beim Anzeigen des hochgeladenen Objekts. Überprüfen Sie das Dateiformat und den Inhalt.',
     notPossibleToCalculateRoute: 'Keine Route zwischen den gewählten Orten gefunden.',
     apiError: {
       2000: 'Umwandlung der JSON-Anfrage nicht möglich.',

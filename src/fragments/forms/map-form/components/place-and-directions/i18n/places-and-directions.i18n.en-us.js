@@ -15,7 +15,6 @@ export default {
     calculatingRoute: 'Calculating route...',
     yourLocation: 'Your location',
     expandAltitudeChart: 'Expand chart',
-    errorRenderingContentUploaded: 'Error while rendering the content uploaded. Check the file format and content',
     notPossibleToCalculateRoute: 'A route could not be calculated using one of the selected places',
     apiError: {
       2000: 'Unable to parse JSON request',

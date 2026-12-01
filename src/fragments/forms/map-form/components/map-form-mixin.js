@@ -1,4 +1,3 @@
-import MapViewDataBuilder from '@/support/map-data-services/map-view-data-builder'
 import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import OrsMapFilters from '@/config/ors-map-filters'
 import AppRouteData from '@/models/app-route-data'
@@ -134,35 +133,6 @@ export default {
       this.places = this.places.reverse()
       this.updateAppRoute()
     },
-    /**
-     * Deal with the content uploaded
-     * @param {*} data {content:..., options: ...}
-     */
-    contentUploaded(data) {
-      const context = this
-      data.options.translations = context.$t('global.units')
-      MapViewDataBuilder.buildMapData(data, context.$store.getters.appRouteData).then((mapViewData) => {
-        context.$store.commit('mode', mapViewData.mode)
-
-        if (context.$lowResolution) {
-          context.setSidebarIsOpen(true)
-          // Emits the event that will be caught by the sidebar
-          // and that will trigger the display of an info icon
-          // on the right side of the main menu letting the user
-          // know that there are new information
-          EventBus.$emit('newInfoAvailable')
-        }
-        EventBus.$emit('mapViewDataChanged', mapViewData)
-        setTimeout(() => {
-          EventBus.$emit('mapViewDataUploaded', mapViewData)
-          context.showSuccess(context.$t('mapForm.uploadedContentRendered'))
-        }, 200)
-      }).catch((error) => {
-        console.error(error)
-        context.showError(context.$t('mapForm.errorRenderingContentUploaded'))
-      })
-    },
-
     /**
      * Update the place input view
      * @param {*} index

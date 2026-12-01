@@ -11,7 +11,7 @@ class MapViewData {
    */
   constructor ({places = []} = {}) {
     this.polygons = []
-    this.options = {} // {origin: String, apiVersion: String, contentType: String, timestamp: timestamp, options: {avoid_polygons: Object, avoid_features: Array}},
+    this.options = {} // {origin: String, apiVersion: String, timestamp: timestamp, options: {avoid_polygons: Object, avoid_features: Array}},
     this.places = places ? Place.placesFromFeatures(places) : [] // array of Place objects @see /src/models/place
     this.pois = [] // array of Place objects @see /src/models/place
     this.routes = [] // array of route objects containing route data and summary
@@ -76,41 +76,6 @@ class MapViewData {
     }
 
     return mapViewDataClone
-  }
-
-  /**
-   * Build a mapViewData object from a GeoJSON object
-   * @param {*} geoJson
-   * @returns {MapViewData} mapViewAta
-   */
-  static buildFromGeoJson (geoJson) {
-    const mapViewAta = new MapViewData()
-
-    for (const fKey in geoJson.features) {
-      const feature = {
-        properties: geoJson.features[fKey].properties,
-        geometry: {
-          coordinates: geoJson.features[fKey].geometry.coordinates
-        }
-      }
-      switch (geoJson.features[fKey].geometry.type) {
-        case 'LineString':
-          mapViewAta.routes.push(feature)
-          break
-        case 'Point': {
-          const lat = feature.geometry.coordinates[0]
-          const lon = feature.geometry.coordinates[1]
-          const place = new Place(lat, lon, feature.properties.label, { properties: feature.properties })
-          feature.latlngs = feature.geometry.coordinates
-          mapViewAta.places.push(place)
-          break
-        }
-        case 'Polygon':
-          mapViewAta.polygons.push(feature)
-          break
-      }
-    }
-    return mapViewAta
   }
 
   /**

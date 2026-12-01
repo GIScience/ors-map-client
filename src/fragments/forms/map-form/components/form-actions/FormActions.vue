@@ -11,9 +11,6 @@
       <v-col :class="{'high-resolution': $highResolution}" v-if="$store.getters.mode === constants.modes.directions && isEnabled('reverseRoute')">
         <map-form-btn @clicked="reverseRoute" :icon="'repeat'" class="reverse-route-btn" :title="$t('formActions.reverseRoute')"></map-form-btn>
       </v-col>
-      <v-col :class="{'high-resolution': $highResolution}" v-if="isEnabled('routeImporter')">
-        <route-importer class="route-importer" @contentUploaded="contentUploaded"></route-importer>
-      </v-col>
       <v-spacer></v-spacer>
     </v-row>
   </div>

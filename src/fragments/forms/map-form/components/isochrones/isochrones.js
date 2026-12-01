@@ -47,16 +47,6 @@ export default {
     })
 
     /**
-     * Update local object when a mapViewData is uploaded
-     */
-    EventBus.$on('mapViewDataUploaded', (mapViewData) => {
-      if (context.active) {
-        context.mapViewData = mapViewData
-        context.places = mapViewData.places
-      }
-    })
-
-    /**
      * If the map data view has changed and this component
      * is not active, then reset its data to the initial state
      */

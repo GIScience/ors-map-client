@@ -1,4 +1,3 @@
-import RouteImporter from '@/fragments/forms/route-importer/RouteImporter.vue'
 import MapFormBtn from '@/fragments/forms/map-form-btn/MapFormBtn.vue'
 import appConfig from '@/config/app-config'
 
@@ -18,7 +17,6 @@ export default {
     }
   },
   components: {
-    RouteImporter,
     MapFormBtn
   },
   computed: {
@@ -52,9 +50,6 @@ export default {
      */
     reverseRoute () {
       this.$emit('reverseRoute')
-    },
-    contentUploaded (data) {
-      this.$emit('contentUploaded', data)
     }
   }
 }

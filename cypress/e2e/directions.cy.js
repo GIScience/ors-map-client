@@ -27,7 +27,6 @@ describe('Directions component', () => {
       cy.get('.add-place-btn')
       cy.get('.clear-route-btn')
       cy.get('.reverse-route-btn')
-      cy.get('.route-importer-btn')
 
       cy.get('.routes-header')
       //  TODO: extend

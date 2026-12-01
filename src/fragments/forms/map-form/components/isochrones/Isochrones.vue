@@ -37,8 +37,7 @@
         <form-actions :place-inputs="places.length" :disabled-actions="disabledActions"
           @addPlaceInput="addPlaceInput"
           @clearPlaces="clearPlaces"
-          @reverseRoute="reverseRoute"
-          @contentUploaded="contentUploaded">
+          @reverseRoute="reverseRoute">
         </form-actions>
       </v-row>
       <template v-if="mapViewData">

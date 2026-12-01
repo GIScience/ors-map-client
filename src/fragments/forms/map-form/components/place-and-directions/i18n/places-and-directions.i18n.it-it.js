@@ -14,7 +14,6 @@ export default {
     'calculatingRoute': 'Calcolando itinerario...',
     'yourLocation': 'La mia posizione',
     'expandAltitudeChart': 'Ingrandisci mappa in altezza',
-    'errorRenderingContentUploaded': 'Errore nel mostrare il contenuto scaricato. Verifica formato e contenuto',
     'notPossibleToCalculateRoute': 'Nessun itinerario trovato per i luoghi selezionati',
     'apiError': {
       '2000': 'Parse della richiesta JSON non possibile',

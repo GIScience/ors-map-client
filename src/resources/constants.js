@@ -19,18 +19,13 @@ const constants = {
   responseErrorCodePath: 'response.error.code',
   dataOrigins: {
     directions: '/directions',
-    isochrones: '/isochrones',
-    fileImporter: 'fileImporter'
+    isochrones: '/isochrones'
   },
   modes: {
     directions: 'directions',
     place: 'place',
     isochrones: 'isochrones',
     pageNotFound: 'pageNotFound'
-  },
-  importableModes: {
-    directions: 'directions',
-    isochrones: 'isochrones'
   },
   services: {
     directions: 'directions',

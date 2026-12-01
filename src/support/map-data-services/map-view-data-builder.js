@@ -1,13 +1,10 @@
 import RouteData from '@/support/map-data-services/ors-response-data-extractors/route-data'
 import OrsResponseExtractorBuilder from '@/support/map-data-services/ors-response-data-extractors/ors-response-extractor-builder'
-import FileExtractorBuilder from '@/support/map-data-services/file-data-extractors/file-extractor-builder'
-import constants from '@/resources/constants'
 
 class MapViewDataBuilder {
   constructor (rawData, options = {}) {
     this.mapRawData = rawData
     this.dataOrigin = options.origin
-    this.contentType = options.contentType
     this.apiVersion = options.apiVersion
     this.translations = options.translations
     this.options = options
@@ -38,13 +35,7 @@ class MapViewDataBuilder {
    * to extract the data from the response and render it
    */
   getSourceType = () => {
-    let sourceType
-    if (this.dataOrigin && this.dataOrigin === constants.dataOrigins.fileImporter) {
-      return this.dataOrigin
-    } else {
-      sourceType = RouteData.getSourceType(this.dataOrigin)
-    }
-    return sourceType
+    return RouteData.getSourceType(this.dataOrigin)
   }
 
   /**
@@ -61,11 +52,7 @@ class MapViewDataBuilder {
         translations: this.translations,
         options: this.options
       }
-      if (sourceType === constants.dataOrigins.fileImporter) {
-        this.mapDataBuilder = new FileExtractorBuilder(this.contentType, data)
-      } else {
-        this.mapDataBuilder = new OrsResponseExtractorBuilder(sourceType, data, this.apiVersion)
-      }
+      this.mapDataBuilder = new OrsResponseExtractorBuilder(sourceType, data, this.apiVersion)
     } else {
       console.error('Invalid source type for map extractor builder')
     }
@@ -86,8 +73,6 @@ class MapViewDataBuilder {
       mapViewDataBuilder.buildMapViewData().then((mapViewData) => {
         // The places in appRouteData already contains the placeName, so we use it
         // to avoid having to resolve each place coordinates to a placeName again
-        // If there is no places in appRouteData (dealing with a route import, for example)
-        // nothing happens because appRouteData.places will be an empty array
         for (const key in appRouteData.places) {
           if (mapViewData.places[key]) {
             mapViewData.places[key].placeName = appRouteData.places[key].placeName

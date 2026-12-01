@@ -15,7 +15,6 @@ export default {
     'calculatingRoute': 'Útvonal tervezése…',
     'yourLocation': 'Az Ön tartózkodási helye',
     'expandAltitudeChart': 'Diagram kibontása',
-    'errorRenderingContentUploaded': 'Hiba történt a feltöltött tartalom megjelenítésekor. Ellenőrizze a fájlformátumot és a tartalmat',
     'notPossibleToCalculateRoute': 'Az egyik kiválasztott helyre nem lehetett útvonalat tervezni',
     'apiError': {
       '2000': 'Nem sikerült elemezni a JSON-kérést',

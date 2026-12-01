@@ -15,7 +15,6 @@ export default {
     calculatingRoute: 'Calculando rota...',
     yourLocation: 'Sua localização',
     expandAltitudeChart: 'Ampliar gráfico',
-    errorRenderingContentUploaded: 'Erro ao exibir o conteúdo carregado. Verificar o formato e o conteúdo do arquivo',
     notPossibleToCalculateRoute: 'Uma rota não pôde ser calculada usando um dos locais selecionados',
     apiError: {
       2000: 'Não foi possível processar a requisição JSON',
