@@ -214,12 +214,10 @@ export default {
       EventBus.$on('setInputPlace', (data) => {
         if (context.active) {
           context.places[data.pickPlaceIndex] = data.place
-          let filledPlaces = context.getFilledPlaces()
-          if (context.places.length == filledPlaces.length && filledPlaces.length > 1) {
-            context.updateAppRoute()
-          } else {
+          context.setViewMode(constants.modes.directions)
+          context.updateAppRoute()
+          if (context.getFilledPlaces().length < context.places.length) {
             context.setSidebarIsOpen(true)
-            context.safeForceUpdate()
           }
         }
       })
