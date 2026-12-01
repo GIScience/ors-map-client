@@ -270,8 +270,13 @@ export default {
      * @returns {Object} LatLng
      */
     mapCenter() {
-      let latLng = GeoUtils.buildLatLong(this.$store.getters.mapCenter)
-      return latLng
+      return GeoUtils.buildLatLong(this.storedMapCenterLat, this.storedMapCenterLng)
+    },
+    storedMapCenterLat() {
+      return this.$store.getters.mapCenter.lat
+    },
+    storedMapCenterLng() {
+      return this.$store.getters.mapCenter.lng
     },
     /**
      * Determines if only one marker if on the map view
