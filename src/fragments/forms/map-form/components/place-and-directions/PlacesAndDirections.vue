@@ -15,12 +15,12 @@
           <template #item="{ index }">
             <li>
               <v-row no-gutters class="flex-nowrap">
-                <v-col sm="2" md="1" v-if="$store.getters.mode === constants.modes.directions">
+                <v-col cols="auto" v-if="$store.getters.mode === constants.modes.directions">
                   <v-btn class="reorder-handle" size="small" variant="text" icon :title="$t('placesAndDirections.reorder')">
                     <v-icon color="dark">reorder</v-icon>
                   </v-btn>
                 </v-col>
-                <v-col v-bind="$store.getters.mode === constants.modes.directions ? {sm: 10, md: 11} : {sm: 12}">
+                <v-col>
                   <place-input :ref="'place'+index"
                     id-postfix="places-and-directions"
                     :support-directions="inputSupportsDirections"
