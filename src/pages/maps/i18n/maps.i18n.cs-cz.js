@@ -3,7 +3,6 @@ export default {
     pageTitle: 'ORS Mapy',
     Places: 'Místa',
     isochrones: 'Isochrony',
-    placeNameRequired: 'Název místa vyžadován',
     altitude: 'Změny nadmořské výšky',
     settings: 'Nastavení',
     toggleAccessibleMode: 'Přepínání režimu přístupnosti',

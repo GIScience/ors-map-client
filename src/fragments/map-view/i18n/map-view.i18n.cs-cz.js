@@ -1,13 +1,7 @@
 export default {
   mapView: {
-    routeTo: 'Trasa na toto místo',
-    polygonDetails: 'Podrobnosti o polygonu',
     polygon: 'Polygon',
-    whatIsHere: 'Co je tady?',
-    directionsFromHere: 'Instrukce odtud',
     fitAllFeatures: 'Zobrazit všechny funkce',
-    addRouteStop: 'Zde přidejte zastávku na trase',
-    addDestinationToRoute: 'Přidat cíl do trasy',
     acquirePositionErrors: {
       generic: 'Vaši polohu nebylo možné získat, protože nebyla autorizována nebo ji zařízení nepodporuje.',
       unavailable: 'Podle vašeho zařízení není vaše poloha momentálně dostupná. Zkontrolujte, zda je správně nakonfigurována možnost/služba určování polohy.',
@@ -15,7 +9,6 @@ export default {
       timeout: 'Vaše zařízení při pokusu o získání polohy vrátilo "timeout". Můžete to zkusit znovu kliknutím na tlačítko "moje pozice".'
     },
     yourCurrentLocation: 'Vaše aktuální poloha',
-    options: 'Možnosti',
     polylineMeasure: {
       bearingTextIn: 'Do',
       bearingTextOut: 'Z',
@@ -46,12 +39,7 @@ export default {
     defineAvoidPolygon: 'Definice polygonů, kterým se lze vyhnout při výpočtu trasy',
     defineAvoidRectangle: 'Definice obdélníků, kterým se lze vyhnout při výpočtu trasy',
     youCantIntersectPolygons: 'Nelze protínat polygony',
-    polygonArea: 'plocha Polygonu',
-    highlighting: 'Zvýraznění',
     accuracy: 'Přesnost',
-    youCanCenterAtYourLocationLater: 'Kliknutím na tlačítko "moje poloha" můžete kdykoli vycentrovat mapu na svou aktuální polohu.',
-    yourLocation: 'Použijte svou polohu',
-    setMyLocationAsMapCenter: 'Chcete mapu vycentrovat na aktuální polohu? Zlepšíte tím přesnost vyhledávání místa. Pokud budete vyzváni, budete to muset autorizovat.',
     removePlace: 'Odebrat místo',
     viewOnORS: 'Zobrazit na ORS',
     moveMapPositionToLeft: 'Posunout střed mapy doleva',
@@ -69,8 +57,6 @@ export default {
     remove: 'Odstranit',
     avoidPolygonSaved: 'Vyhnout se uloženému polygonu',
     avoidPolygonRemoved: 'Vyhnout se odstraněnému polygonu',
-    avoidPolygonNotRemoved: 'Nebylo možné odstranit polygon, kterému se lze vyhnout.',
-    avoidPolygonNotSaved: 'Nebylo možné uložit polygon, kterému se lze vyhnout.',
     polygonEditModeEnabled: 'Po dokončení úprav klikněte kamkoli, abyste změny uložili.',
     customTileProvider: 'Vlastní poskytovatel dlaždic definovaný uživatelem',
     gestureHandling: {

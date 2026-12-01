@@ -1,23 +1,19 @@
 import OrsExtendedPolyline from './ors-extended-polyline'
-import {LPolyline, LPopup, LTooltip} from '@vue-leaflet/vue-leaflet'
-import constants from '@/resources/constants'
+import {LPolyline} from '@vue-leaflet/vue-leaflet'
 import GeoUtils from '@/support/geo-utils'
 import Utils from '@/support/utils'
 import lodash from 'lodash'
 
 export default {
-  emits: ['click', 'rightClicked', 'followPolyline', 'addStopViaPolylineDrag'],
+  emits: ['click', 'rightClicked', 'addStopViaPolylineDrag'],
   data () {
     return {
       orsExtendedPolyline: null,
-      backgroundWeight: 11, // will automatically be changed based on the weight value on `created`,
       active: true
     }
   },
   components: {
-    LPolyline,
-    LTooltip,
-    LPopup
+    LPolyline
   },
   props: {
     options: {
@@ -32,12 +28,6 @@ export default {
         return {}
       }
     },
-    latLngs: {
-      type: Array,
-      default: function () {
-        return []
-      }
-    },
     weight: {
       type: Number,
       default: 10
@@ -49,10 +39,6 @@ export default {
     color: {
       type: String,
       default: 'white'
-    },
-    backgroundColor: {
-      type: String,
-      default: constants.routeBackgroundColor,
     },
     draggable: {
       type: Boolean,
@@ -95,9 +81,6 @@ export default {
     },
     addStopViaPolylineDrag (data) {
       this.$emit('addStopViaPolylineDrag', data)
-    },
-    followPolyline (data) {
-      this.$emit('followPolyline', data)
     },
     /**
      * Get the leaflet polyline object (created asynchronously by vue-leaflet)
@@ -183,20 +166,15 @@ export default {
     },
     /**
      * Get the lat-lng coordinate array
-     * from the latLngs prop or from the route
-     * coordinates or return an empty array
+     * from the route coordinates or return an empty array
      * @returns {Array}
      */
     coordinates () {
-      if (this.latLngs.length > 0) {
-        return this.latLngs
+      let coords = lodash.get(this.route, 'geometry.coordinates')
+      if (coords && Array.isArray(coords) && coords.length > 0) {
+        return coords
       } else {
-        let coords = lodash.get(this.route, 'geometry.coordinates')
-        if (coords && Array.isArray(coords) && coords.length > 0) {
-          return coords
-        } else {
-          return []
-        }
+        return []
       }
     },
     popupContent () {
@@ -226,11 +204,9 @@ export default {
   },
   created () {
     this.active = !this.notActive
-    if (this.latLngs.length === 0 && !lodash.get(this.route, 'geometry.coordinates')) {
-      console.error('Coordinates or route object must be passed with valid values')
+    if (!lodash.get(this.route, 'geometry.coordinates')) {
+      console.error('A route object with valid coordinates must be passed')
     } else {
-      this.backgroundWeight = this.weight + 4
-
       // If draggable is defined via prop as true,
       // add the necessary attribute on the options object
       if (this.draggable === true) {

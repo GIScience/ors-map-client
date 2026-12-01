@@ -1,7 +1,6 @@
 <template>
   <div class="ors-l-polyline">
     <l-polyline ref="foregroundPolyline"
-      @follow="followPolyline"
       @rightclicked="rightClicked"
       @click.exact="click($event)"
       @followmarkerclicked="click($event)"
@@ -17,4 +16,3 @@
   </div>
 </template>
 <script src="./ors-l-polyline.js"></script>
-<style src="./ors-l-polyline.css"></style>

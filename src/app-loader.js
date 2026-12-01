@@ -30,11 +30,7 @@ class AppLoader {
       return store.getters.mapSettings.apiKey
     }
 
-    const BITLYLOGIN = appEnv.bitlyLogin
     const BITLYAPIKEY = appEnv.bitlyApiKey
-    if (BITLYLOGIN) {
-      appConfig.bitlyLogin = BITLYLOGIN
-    }
     if (BITLYAPIKEY) {
       appConfig.bitlyApiKey = BITLYAPIKEY
     }
@@ -202,8 +198,6 @@ class AppLoader {
     const app = createVueApp(App, null, { i18n, router, store })
     this.vueInstance = app.mount(elementSelector)
     mainAppInstance = this.vueInstance
-
-    store.commit('mainAppInstanceRef', this.vueInstance)
     return this.vueInstance
   }
 

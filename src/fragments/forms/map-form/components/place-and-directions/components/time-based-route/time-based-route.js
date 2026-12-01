@@ -1,15 +1,7 @@
-import MapViewData from '@/models/map-view-data'
 import {EventBus} from '@/common/event-bus'
 import {getTimeOfDay, monthToDOY, timesOfTheDay} from '@/support/heal-utils'
 
 export default {
-  props: {
-    mapViewData: {
-      Type: MapViewData,
-      Required: false
-    },
-    places: []
-  },
   components: {},
   data: () => {
     return {

@@ -6,7 +6,6 @@ export default {
     addRouteStop: 'Adicionar uma parada',
     routePlace: 'Parada',
     routeDestination: 'Destino',
-    placeNameRequired: 'Nome do local requerido',
     yourLocation: 'Sua localização',
     couldNotDetermineYourLocation: 'Não foi possível determinar sua localização. Assegure-se de conceder as permissões necessárias',
     useYourLocation: 'Use sua localização atual',

@@ -5,7 +5,6 @@ export default {
     'addRouteStop': 'Aggiungi un punto',
     'routePlace': 'Punto',
     'routeDestination': 'Destinazione',
-    'placeNameRequired': 'Nome di un luogo richiesto',
     'yourLocation': 'La mia posizione',
     'couldNotDetermineYourLocation': 'Non è stato possibile determinare la tua posizione. Assicurati di aver dato permesso d\'accesso alla tua posizione',
     'useYourLocation': 'Usa la mia posizione attuale',

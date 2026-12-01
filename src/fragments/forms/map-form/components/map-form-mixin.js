@@ -37,13 +37,6 @@ export default {
       return filterRef
     },
     /**
-     * Determines if the sidebar is open
-     * @returns {Boolean}
-     */
-    isSidebarOpen() {
-      return this.$store.getters.isSidebarVisible
-    },
-    /**
      * Return the highest quantity of icon buttons among the place inputs
      * so that every place input reserves the same space and has the same width
      * @returns {Integer}
@@ -84,20 +77,6 @@ export default {
     addPlaceInput(place = null) {
       place = place || new Place()
       this.places.push(place)
-    },
-    /**
-     * Remove a place input at a given index as a result of user remove input action
-     * @param {*} index
-     */
-    removePlaceInput(index) {
-      this.places.splice(index, 1)
-      this.mapViewData.places = this.places
-      // If there are no more places, then
-      // there may not be routes
-      if (!this.mapViewData.hasPlaces()) {
-        this.mapViewData.routes = []
-      }
-      this.updateAppRoute()
     },
 
     /**

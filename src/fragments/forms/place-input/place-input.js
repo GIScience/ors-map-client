@@ -12,7 +12,6 @@ export default {
   data: () => ({
     debounceTimeoutId: null,
     modelDebounceTimeoutId: null,
-    searching: false,
     focused: false,
     localModel: null,
     placeInputFloatingMenu: false,
@@ -46,17 +45,9 @@ export default {
       Type: Boolean,
       default: false
     },
-    height: {
-      type: Number,
-      default: 30
-    },
     mb: {
       type: Number,
       default: 0
-    },
-    disabled: {
-      type: Boolean,
-      default: false
     },
     supportDirections: {
       type: Boolean,
@@ -92,11 +83,6 @@ export default {
     this.localModel = this.model.clone()
     this.getImgSrc = Utils.getImgSrc
 
-    const context = this
-
-    EventBus.$on('suggestionsUpdated', (data) => {
-      context.suggestionUpdated(data)
-    })
     this.resolveModel()
     this.focusIsAutomatic = this.autofocus
   },
@@ -157,15 +143,6 @@ export default {
       return hide
     },
     /**
-     * Returns the place input rule required message if it is empty
-     * @returns {Boolean|String}
-     */
-    placeNameRules () {
-      return [
-        v => !!v || this.$t('placeInput.placeNameRequired')
-      ]
-    },
-    /**
      * Return the column breakpoint that must be applied to the input flex
      * @returns {String}
      */
@@ -218,9 +195,6 @@ export default {
      */
     placeInputLabel () {
       let label = null
-      if (this.disabled) {
-        return label
-      }
       if (this.supportDirections) {
         if (this.isLast) {
           label = `(${this.index + 1}) ${this.$t('placeInput.routeDestination')}`
@@ -369,7 +343,6 @@ export default {
     inputFocused (event) {
       event.stopPropagation()
       event.preventDefault()
-      this.$emit('focused', true)
     },
     /**
      * Handle the click on the pick a place btn
@@ -417,29 +390,16 @@ export default {
     resolvePlace () {
       const place = this.localModel
       EventBus.$emit('showLoading', true)
-      const context = this
       return new Promise((resolve, reject) => {
-        context.searching = false
         place.resolve(this.$store.getters.appRouteData.options.zoom).then(() => {
           resolve(place)
         }).catch(err => {
           console.error(err)
           reject(err)
         }).finally(() => {
-          context.searching = false
           EventBus.$emit('showLoading', false)
         })
       })
-    },
-
-    /**
-     * Updates local suggestion list
-     * @param {*} data
-     */
-    suggestionUpdated (data) {
-      if (data.index === this.index) {
-        this.localModel.suggestions = data.suggestions
-      }
     },
 
     /**
@@ -459,15 +419,12 @@ export default {
 
     /**
      * Search a place by name
-     * @emits autocompleted
      * @emits showLoading [via EventBus]
      *
      */
     autocompleteByName () {
-      this.searching = true
       if (!this.localModel.placeName || this.model.placeName.length === 0) {
         this.localModel = new Place()
-        this.searching = false
       } else {
         const context = this
 
@@ -482,12 +439,10 @@ export default {
           } else if (places.length > 1) {
             Utils.hideMobileKeyboard()
           }
-          context.$emit('autocompleted')
         }).catch(response => {
           console.log(response)
           context.showError(context.$t('placeInput.unknownSearchPlaceError'))
         }).finally(() => {
-          context.searching = false
           EventBus.$emit('showLoading', false)
         })
       }
@@ -510,11 +465,9 @@ export default {
         if (places.length > 1) {
           Utils.hideMobileKeyboard()
         }
-        context.$emit('autocompleted')
       }).catch(response => {
         console.log(response)
       }).finally(() => {
-        context.searching = false
         EventBus.$emit('showLoading', false)
       })
     },
@@ -608,7 +561,6 @@ export default {
       this.model.setLngLat(place.lng, place.lat)
       this.model.properties = place.properties
       this.model.suggestions = []
-      this.searching = false
       // If a place is selected from a suggestion
       // then no current location must be active.
       this.$store.commit('currentLocation', null)
@@ -653,15 +605,6 @@ export default {
         context.$emit('selected', data)
       }
       this.safeForceUpdate()
-    },
-
-    /**
-     * Check if a value is empty
-     * @param {*} val
-     * @returns boolean
-     */
-    isEmpty (val) {
-      return (val === undefined || val == null || val.length <= 0)
     },
 
     /**

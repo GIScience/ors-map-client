@@ -5,7 +5,6 @@ export default {
     addRouteStop: 'Adăugați o oprire pe traseu',
     routePlace: 'Oprire traseu',
     routeDestination: 'Destinație',
-    placeNameRequired: 'Numele locului este necesar',
     yourLocation: 'Locația dumneavoastră',
     couldNotDetermineYourLocation: 'Locația dumneavoastră nu a putut fi determinată. Asigurați-vă că ați primit permisiunile necesare',
     useYourLocation: 'Utilizați locația dumneavoastră curentă',

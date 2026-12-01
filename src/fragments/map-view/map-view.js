@@ -4,7 +4,6 @@
  * @uses storage defined in @see /src/store/modules/map-state
  *
  * Events that this component listens to:
- * @listens redrawAndFitMap [via EventBus] - event that will trigger a map redraw and refit bounds - expects {isMaximized: Boolean, guid: String}
  * @listens clearMap [via EventBus] - event that will trigger a map clear
  * @listens changeActiveRouteIndex [via EventBus] - event that will trigger active route index change
  * Events emitted via EventBus:
@@ -16,7 +15,6 @@
  * Local events emitted:
  * @emits zoomChanged
  * @emits markerDragged
- * @emits onCreate
  * @emits mapCenterChanged
  * @emits directionsFromPoint
  * @emits directionsToPoint
@@ -58,7 +56,6 @@ import I18nBuilder from '@/i18n/i18n-builder'
 import appConfig from '@/config/app-config'
 import GeoUtils from '@/support/geo-utils'
 import Utils from '@/support/utils'
-import theme from '@/config/theme'
 import Place from '@/models/place'
 import {EventBus} from '@/common/event-bus'
 // leaflet-draw provides the avoid polygon drawing control and also
@@ -119,10 +116,6 @@ export default {
       type: Object,
       required: false
     },
-    customTileProviderUrl: {
-      type: String,
-      required: false
-    },
     shrunk: {
       type: Boolean,
       default: false
@@ -154,25 +147,17 @@ export default {
       layersPosition: 'topright',
       map: null, // map object reference
       zoomLevel: null,
-      mapDataBuilder: null,
       initialMaxZoom: appConfig.initialMapMaxZoom,
       localMapViewData: new MapViewData(), // we use a local copy of the mapViewData to be able to modify it
-      mainRouteColor: theme.primary,
       alternativeRouteColor: constants.alternativeRouteColor,
-      routeBackgroundColor: constants.routeBackgroundColor,
-      guid: null,
       clickLatLng: null,
       myLocationActive: false,
       setDrawingTimeout: null,
       markerMoveTimeoutId: null,
       drawControlRef: null, // a reference to the drawing polygon component
-      clickInsidePolygon: null,
-      currentInnerHeight: null,
       showClickPopups: true,
       showActiveRouteData: true,
-      showAlternativeRouteTooltip: true,
       dataBounds: null, // the current bounds of features displayed on the map
-      myLocationMenuOpen: false,
       highlightedRoutePointIndex: null, // a point on the route that must be highlighted (a Leaflet latLng)
       isAltitudeModalOpen: false,
       extraInfo: null, // Extra route info (waytype, surface, steepness etc)
@@ -1179,11 +1164,7 @@ export default {
      * @emits addDestinationToRoute
      */
     handleRightClickEvent(data) {
-      if (data.eventName === 'centerHere') {
-        this.setMapCenter(data.clickLatlng)
-      } else {
-        this.prepareDataAndEmitRightClickEvent(data)
-      }
+      this.prepareDataAndEmitRightClickEvent(data)
     },
 
     /**
@@ -1867,16 +1848,6 @@ export default {
       }
     },
     /**
-     * Highlight a route point on the active route index
-     * @param {*} routePointIndex
-     */
-    highlightRoutePoint(routePointIndex) {
-      const activeRouteCoordinates = this.localMapViewData.routes[this.$store.getters.activeRouteIndex].geometry.coordinates
-      if (activeRouteCoordinates[routePointIndex]) {
-        this.highlightedRoutePointIndex = routePointIndex
-      }
-    },
-    /**
      * When altitude info over map close is hit
      */
     closeAltitudeInfo() {
@@ -1900,24 +1871,12 @@ export default {
       }
     },
     clearMap() {
-      this.mapDataBuilder = null
       // When the clearMap event is triggered, we reset places and routes
       this.localMapViewData.places = []
       this.localMapViewData.routes = []
       this.localMapViewData.polygons = []
       this.clickLatLng = null
       this.$store.commit('currentLocation', null)
-    },
-    /**
-     * Highlight polyline sections on the map view by fitting the zoom to focus only the passed extra info
-     * @param {*} extraInfo
-     */
-    highlightPolylineSections(extraInfo) {
-      this.extraInfo = extraInfo
-      if (this.$store.getters.mapSettings.autoFitHighlightedBounds) {
-        this.buildAndSetBounds()
-        this.fit()
-      }
     },
     /**
      * Display an inverted polygon of region of interest
@@ -1968,14 +1927,11 @@ export default {
     },
     /**
      * Add map view initial EventBus listeners
-     * @listens redrawAndFitMap (via EventBus)
      * @listens clearMap (via EventBus)
      * @listens clearMap (via EventBus)
      * @listens changeActiveRouteIndex (via EventBus)
-     * @listens altitudeChartHoverIndexChanged (via EventBus)
      * @listens mouseLeftChartAltitudeChart (via EventBus)
      * @listens showAltitudeModal (via EventBus)
-     * @listens highlightPolylineSections (via EventBus)
      */
     setListeners() {
       const context = this
@@ -1984,8 +1940,6 @@ export default {
 
       EventBus.$on('changeActiveRouteIndex', context.setActiveRouteIndex)
 
-      EventBus.$on('altitudeChartHoverIndexChanged', context.highlightRoutePoint)
-
       EventBus.$on('mouseLeftChartAltitudeChart', context.removeRoutePoint)
 
       EventBus.$on('showAltitudeModal', () => {
@@ -1993,14 +1947,6 @@ export default {
       })
 
       EventBus.$on('mapSettingsChanged', context.setProviders)
-
-      EventBus.$on('highlightPolylineSections', context.highlightPolylineSections)
-
-      EventBus.$on('redrawAndFitMap', (data) => {
-        if (data.guid && data.guid === context.guid) {
-          context.adjustMap()
-        }
-      })
 
       EventBus.$on('city-change', (countryStateCityPath) => {
         const [country, state, city] = countryStateCityPath.split('/')
@@ -2031,18 +1977,10 @@ export default {
   /**
    * Set the initial state of the map when the component is mounted
    * and call calling loadMapData, setProviders, setDrawingTool, storeMapBoundsAndSetMapAsReady.
-   * @emits onCreate
    * @listens map.addInitHook and add a handler
    */
   mounted() {
     this.zoomLevel = this.initialZoom
-
-    // Define a unique identifier to the map component instance
-    this.guid = Utils.guid()
-
-    // When the box is created, it emits
-    // an event to its parent telling the parent its guid
-    this.$emit('onCreate', this.guid)
 
     this.setListeners()
 

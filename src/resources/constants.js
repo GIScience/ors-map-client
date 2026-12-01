@@ -6,26 +6,16 @@ const constants = {
   apiVersion: '5.0',
   orsPublicHost: 'https://maps.openrouteservice.org',
   orsApiRequestTimeout: 60000,
-  publicEndpoints: {
-    directions: 'pdirections',
-    isochrones: 'pisochrones',
-    geocodeSearch: 'pelias/v1/search',
-    autocomplete: 'pelias/v1/autocomplete',
-    pois: 'ppois',
-    reverseGeocode: 'pelias/v1/reverse'
-  },
   endpoints: {
     directions: 'directions',
     isochrones: 'isochrones',
     geocodeSearch: `${nominatimApiUrl}/search`,
     autocomplete: `${nominatimApiUrl}/search`,
-    pois: 'pois',
     reverseGeocode: `${nominatimApiUrl}/reverse`
   },
   avoidPolygonsFilterName: 'avoid_polygons',
   avoidPolygonsOptionsPath: 'options.options.avoid_polygons',
   profileFilterName: 'profile',
-  vehicleTypeFilterName: 'vehicle_type',
   responseErrorCodePath: 'response.error.code',
   dataOrigins: {
     directions: '/directions',
@@ -36,8 +26,7 @@ const constants = {
     directions: 'directions',
     place: 'place',
     isochrones: 'isochrones',
-    pageNotFound: 'pageNotFound',
-    timeBasedDirections: 'timeBasedDirections'
+    pageNotFound: 'pageNotFound'
   },
   importableModes: {
     directions: 'directions',
@@ -45,7 +34,6 @@ const constants = {
   },
   services: {
     directions: 'directions',
-    geocodeSearch: 'geocodeSearch',
     autocomplete: 'autocomplete',
     reverseGeocode: 'reverseGeocode',
     isochrones: 'isochrones'
@@ -55,10 +43,7 @@ const constants = {
     array: 'array',
     string: 'string',
     steps: 'steps',
-    random: 'random',
-    text: 'text',
-    boolean: 'boolean',
-    switch: 'switch'
+    boolean: 'boolean'
   },
   extraInfos: {
     surface: 'surface',
@@ -76,11 +61,8 @@ const constants = {
     csv: 'csv'
   },
   orsKmlDocumentDescription: 'ORS route file',
-  segmentHighlightColor: '#9ACD32',
   alternativeRouteColor: '#6E6E6E',
-  routeBackgroundColor: '#fff',
   mapViewElementId: 'map-view',
-  worldImageryTileProviderBaseUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile',
   links: {
     source: 'https://github.com/GIScience/ors-map-client',
     forum: 'https://ask.openrouteservice.org/c/maps/20',

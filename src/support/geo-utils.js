@@ -311,23 +311,6 @@ const geoUtils = {
     return durationSegments
   },
 
-  /**
-   * Get the tile row and column for input location at zoom level
-   * @param lat -
-   * @param lon
-   * @param zoom
-   * @returns {{z: number, x: number, y: number}}
-   */
-  getTileData: (lat, lon, zoom) => {
-    const row = (Math.floor((lon + 180) / 360 * Math.pow(2, zoom)))
-    const column = (Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, zoom)))
-    return {
-      z: zoom,
-      x: row,
-      y: column
-    }
-  },
-
   getBrowserLocation: () => {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) {
@@ -503,34 +486,6 @@ const geoUtils = {
       return distance * 1000
     }
     return distance
-  },
-
-  /**
-   * Select a feature from a feature list by a give zoom
-   * the feature with the zoom level (according the layer type)
-   * being closest to the given zoom level will be selected
-   * @param {*} zoom
-   * @param {*} places
-   * @returns {Place} place
-   */
-  selectPlaceByZoomLevel(zoom, places) {
-    let selectedPlace = null
-    if (Array.isArray(places) && places.length > 0) {
-      selectedPlace = places[0]
-      for (const key in places) {
-        const featureZoom = geoUtils.zoomLevelByLayer(places[key].properties.layer)
-        const selectedFeatureZoom = geoUtils.zoomLevelByLayer(selectedPlace.properties.layer)
-
-        // If the difference between the reference zoom and
-        // the current feature zoom is smaller than the
-        // difference between the previously selected feature
-        // then replace the current selected feature bt the current feature
-        if (featureZoom % zoom < selectedFeatureZoom % zoom) {
-          selectedPlace = places[key]
-        }
-      }
-    }
-    return selectedPlace
   },
 
   /**

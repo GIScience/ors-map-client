@@ -126,38 +126,8 @@ const setFilterValue = (filterName, filterValue, OrsMapFiltersAccessor = null) =
   }
 }
 
-/**
- * Get filter object reference by filter name
- * @param {*} OrsMapFiltersAccessor
- * @param {*} index
- * @returns {*} filter object
- */
-const getFilterRefByRootIndex = (index, OrsMapFiltersAccessor = null) => {
-  OrsMapFiltersAccessor = OrsMapFiltersAccessor || OrsMapFilters
-  const filter = OrsMapFiltersAccessor[index]
-  return filter
-}
-
-/**
- * Get filter index by filter name
- * @param {*} OrsMapFiltersAccessor
- * @param {*} name
- * @returns {*} filter object
- */
-const getFilterIndexByName = (name, OrsMapFiltersAccessor = null) => {
-  OrsMapFiltersAccessor = OrsMapFiltersAccessor || OrsMapFilters
-  const filterIndex = lodash.findIndex(OrsMapFiltersAccessor, (f) => {
-    return f.name === name
-  })
-  return filterIndex
-}
-
-
-
 const filterUtil = {
   getFilterRefByName,
-  getFilterIndexByName,
-  getFilterRefByRootIndex,
   setFilterValue,
   getFilterByAncestryAndItemIndex
 }

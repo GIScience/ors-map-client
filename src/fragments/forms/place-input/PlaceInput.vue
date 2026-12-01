@@ -13,7 +13,6 @@
           :hint="hint"
           :persistent-hint="!hideDetails"
           :style="{'margin-bottom': mb +'px'}"
-          :disabled="disabled"
           :label="placeInputLabel"
           @click="setFocus(true)"
           @focus="inputFocused($event)"

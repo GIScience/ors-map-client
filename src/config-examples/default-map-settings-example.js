@@ -24,10 +24,8 @@ const defaultMapSettings = {
   defaultTilesProvider: 'osm',
   customTileProviderUrl: '',
   customOverlayerTileProviderUrl: '',
-  prioritizeSearchingForNearbyPlaces: true,
   defaultProfile: 'foot-walking',
   compressDataUrlSegment: true,
-  autoFitHighlightedBounds: false,
   convertStopAfterRouteEndingToDestination: false,
   useStopOptimization: false,
   accessibleModeActive: false,
@@ -46,7 +44,6 @@ const defaultMapSettings = {
     '#d7191c'
   ],
   alternativeIsochroneColors: false,
-  distanceMarkers: false,
 
   steepness: false,
   surface: false,

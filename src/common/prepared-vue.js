@@ -4,7 +4,6 @@ import smartTooltip from '@/directives/smart-tooltip'
 import globalMixins from '@/common/global-mixins'
 import AppVMenu from '@/fragments/v-menu/VMenu'
 import topBorder from '@/directives/top-border'
-import HMenu from '@/fragments/h-menu/HMenu'
 import title from '@/directives/title'
 import focus from '@/directives/focus'
 import box from '@/fragments/box/Box'
@@ -50,7 +49,6 @@ const prepareApp = (app, options = {}) => {
 
   // add global custom components
   app.component('box', box)
-  app.component('app-h-menu', HMenu)
   app.component('app-v-menu', AppVMenu)
   app.component('wrapper-tag', wrapperTag)
 
@@ -70,4 +68,3 @@ const createVueApp = (rootComponent, rootProps = null, options = {}) => {
 }
 
 export { prepareApp, createVueApp }
-export default createVueApp

@@ -3,7 +3,6 @@ import MainMenu from '@/common/main-menu'
 const state = {
   leftSideBarOpen: false,
   leftSideBarPinned: false,
-  topBarOpen: true,
   pickPlaceIndex: null,
   pickPlaceId: null,
   mainMenu: [],
@@ -20,9 +19,6 @@ const getters = {
   },
   leftSideBarPinned: state => {
     return state.leftSideBarPinned
-  },
-  topBarOpen: state => {
-    return state.topBarOpen
   },
   mainMenu: state => {
     return state.mainMenu
@@ -64,9 +60,6 @@ const mutations = {
     if (isPined) {
       state.leftSideBarOpen = true
     }
-  },
-  setTopBarIsOpen: (state, isOpen) => {
-    state.topBarOpen = isOpen
   },
   pickPlaceIndex: (state, index) => {
     state.pickPlaceIndex = index

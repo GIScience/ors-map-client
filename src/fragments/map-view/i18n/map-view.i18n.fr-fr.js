@@ -1,13 +1,7 @@
 export default {
   'mapView': {
-    'routeTo': 'Route vers cet endroit',
-    'polygonDetails': 'Détails du polygone',
     'polygon': 'Polygon',
-    'whatIsHere': 'Qu\'est-ce ici ?',
-    'directionsFromHere': 'Itinéraire d\'ici',
     'fitAllFeatures': 'Afficher tous les éléments',
-    'addRouteStop': 'Ajouter un arrêt d\'itinéraire ici',
-    'addDestinationToRoute': 'Ajouter une destination à l\'itinéraire',
     'acquirePositionErrors': {
       'generic': 'Il n\'a pas été possible d\'acquérir votre position car elle n\'était pas autorisée ou le navigateur/appareil ne la prend pas en charge.',
       'unavailable': 'Selon votre navigateur/appareil, votre emplacement n\'est actuellement pas disponible. Assurez-vous que l\'option/le service de positionnement est correctement configuré.',
@@ -15,7 +9,6 @@ export default {
       'timeout': 'Votre navigateur/appareil a returné \'timeout\' en essayant d\'acquérir une position. Vous pouvez réessayer en cliquant sur le bouton \'ma position\''
     },
     'yourCurrentLocation': 'Votre emplacement actuel',
-    'options': 'Options',
     'polylineMeasure': {
       'bearingTextIn': 'Entrée',
       'bearingTextOut': 'Sortie',
@@ -46,12 +39,7 @@ export default {
     'defineAvoidPolygon': 'Définir les polygones à éviter pour le calcul d\'itinéraire',
     'defineAvoidRectangle': 'Définir des rectangles à éviter pour le calcul d\'itinéraire',
     'youCantIntersectPolygons': 'Vous ne pouvez pas croiser des polygones',
-    'polygonArea': 'Zone de polygone',
-    'highlighting': 'Mise en évidence',
     'accuracy': 'Précision',
-    'youCanCenterAtYourLocationLater': 'Vous pouvez à tout moment centrer la carte sur votre position actuelle en cliquant sur le bouton \'ma position\'',
-    'yourLocation': 'Utilisez votre emplacement',
-    'setMyLocationAsMapCenter': 'Voulez-vous centrer la carte à votre emplacement actuel ? Cela améliorera la précision de la recherche de lieux. Vous devrez l\'autoriser si vous y êtes demandé.',
     'removePlace': 'Supprimer le champ de lieu',
     'viewOnORS': 'Voir sur ORS',
     'moveMapPositionToLeft': 'Déplacer le centre de la carte vers la gauche',
@@ -69,8 +57,6 @@ export default {
     'remove': 'Supprimer',
     'avoidPolygonSaved': 'Éviter le polygone enregistré',
     'avoidPolygonRemoved': 'Éviter le polygone supprimé',
-    'avoidPolygonNotRemoved': 'Il n\'a pas été possible de supprimer le polygone à éviter',
-    'avoidPolygonNotSaved': 'Il n\'a pas été possible d\'enregistrer le polygone à éviter',
     'polygonEditModeEnabled': 'Lorsque vous avez terminé les modifications, cliquez n\'importe où pour enregistrer les modifications',
     'customTileProvider': 'Fournisseur de tuiles personnalisées défini par l\'utilisateur',
     'gestureHandling': {

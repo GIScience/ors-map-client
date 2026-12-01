@@ -103,73 +103,6 @@ const Utils = {
 
     return result
   },
-  /**
-   * Get the GET/query url params present in the url as a key value object
-   * @param {*} query
-   */
-  getUrlParams: (query) => {
-    if (!query) {
-      query = location.search
-    }
-    if (!query) {
-      return {}
-    }
-
-    return (/^[?#]/.test(query) ? query.slice(1) : query)
-      .split('&')
-      .reduce((params, param) => {
-        const [key, value] = param.split('=')
-        params[key] = value ? decodeURIComponent(value.replace(/\+/g, ' ')) : ''
-        return params
-      }, {})
-  },
-  /**
-   * Get child elements of a given element
-   * @param {*} el
-   * @param {*} childElType
-   * @returns
-   */
-  getChildElements (el, childElType) {
-    const results = []
-    const search = function search(children) {
-      const depth = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0
-
-      for (let index = 0; index < children.length; index++) {
-        const child = children[index]
-        if (child.localName === childElType) {
-          results.push(child)
-        } else {
-          search(child.children, depth + 1)
-        }
-      }
-      if (depth === 0) return results
-    }
-
-    return search(el.children)
-  },
-
-  /**
-   * Get the camel case version of the string provided
-   * @param {String} input
-   * @returns {String}
-   */
-  camelCase: (input) => {
-    return input.toLowerCase().replace(/_(.)/g, (match, group1) => {
-      return group1.toUpperCase()
-    })
-  },
-
-  /**
-   * Get the slugged version of a string
-   * @param {String} input
-   * @returns {String}
-   */
-  slug: (input) => {
-    input = input.toLowerCase().replace(/\//g, '_')
-    input = input.toLowerCase().replace(/\./g, '_')
-    input = input.toLowerCase().replace(/ /g, '_')
-    return input
-  },
 
   /**
    * Generates pseudo unique id based in random values and current date time;
@@ -185,22 +118,6 @@ const Utils = {
     const random = s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4()
     const dateTime = new Date().getTime()
     return `${prefix}${random}-${dateTime}`
-  },
-
-  /**
-   * Remove invalid characters from and string that represents and id for html markup
-   */
-  getValidId: (str) => {
-    return str.replace(/\./g, '').replace(/}/g, '').replace(/{/g, '').replace(/\//g, '_')
-  },
-
-  /**
-   * Check if a value is empty
-   * @param {*} val
-   * @returns boolean
-   */
-  isEmpty: (val) => {
-    return (val === undefined || val == null || val.length <= 0)
   },
 
   /**

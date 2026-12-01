@@ -14,7 +14,6 @@ const packageJson = JSON.parse(readFileSync(new URL('./package.json', import.met
 const appEnv = {
   PACKAGE_JSON: { version: packageJson.version },
   ORSKEY: process.env.ORSKEY,
-  BITLYLOGIN: process.env.BITLYLOGIN,
   BITLYAPIKEY: process.env.BITLYAPIKEY
 }
 

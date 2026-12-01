@@ -1,7 +1,5 @@
-import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import settingsOptions from '@/config/settings-options.js'
 import defaultMapSettings from '@/config/default-map-settings'
-import constants from '@/resources/constants'
 import utils from '@/support/utils'
 import lodash from 'lodash'
 import {EventBus} from '@/common/event-bus'
@@ -14,7 +12,6 @@ export default {
     appLocales: [],
     availableUnits: [],
     availableAreaUnits: [],
-    customApiKey: false,
     resetShownOnceTooltips: false
   }),
   computed: {
@@ -29,18 +26,6 @@ export default {
         })
       }
       return services
-    },
-    availableProfiles () {
-      let filterRef = OrsFilterUtil.getFilterRefByName(constants.profileFilterName)
-      let options = []
-      for (let key in filterRef.enum) {
-        let itemVal = filterRef.enum[key]
-        options.push({value: itemVal, text: this.$t('orsMapFilters.profiles.' + itemVal)})
-      }
-      return options
-    },
-    apiKeyLabel () {
-      return this.customApiKey == true ? this.$t('settings.customApiKey') : this.$t('settings.apiKey')
     }
   },
   methods: {
@@ -84,7 +69,6 @@ export default {
       this.mapSettingsTransient = this.mapSettingsTransient = utils.clone(defaultMapSettings)
       this.resetShownOnceTooltips = true
       this.save()
-      this.customApiKey = false
       this.showSuccess(this.$t('settings.defaultMapSettingsRestored'))
     },
     validateSettings () {
@@ -98,15 +82,6 @@ export default {
         }
       }
       return valid
-    },
-    setIsCustomApiKey () {
-      const savingSettings = utils.clone(this.mapSettingsTransient)
-      const defaultSettings = defaultMapSettings
-
-      // The apiKey must not be saved if it is the default one (if is not a custom one)
-      if (savingSettings.apiKey !== defaultSettings.apiKey) {
-        this.customApiKey = true
-      }
     }
   },
 
@@ -125,6 +100,5 @@ export default {
     this.availableAreaUnits = areUnits
     this.mapSettingsTransient = utils.clone(this.$store.getters.mapSettings)
     this.mapSettingsTransient.apiKey = this.mapSettingsTransient.apiKey || defaultMapSettings.apiKey
-    this.setIsCustomApiKey()
   }
 }

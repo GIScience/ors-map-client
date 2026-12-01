@@ -5,7 +5,6 @@ export default {
     addRouteStop: 'Přidat zastávku na trase',
     routePlace: 'Zastávka na trase',
     routeDestination: 'Cíl',
-    placeNameRequired: 'Název místa je vyžadován',
     yourLocation: 'Vaše poloha',
     couldNotDetermineYourLocation: 'Vaši polohu se nepodařilo zjistit. Ujistěte se, že jste získali požadovaná oprávnění',
     useYourLocation: 'Použijte svou aktuální polohu',

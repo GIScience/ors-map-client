@@ -1,7 +1,5 @@
 import Leaflet from 'leaflet'
 import GeoUtils from '@/support/geo-utils'
-import orsDictionary from '@/resources/ors-dictionary'
-import lodash from 'lodash'
 
 // The import below will add some methods to Leaflet.GeometryUtil
 // Even if it has not been accessed within this class, it is being used!
@@ -15,8 +13,7 @@ import 'leaflet-geometryutil'
  * @emits addStop - when the user drag the new polyline vertex into a location
  */
 class OrsExtendedPolyline {
-  constructor (context, showPointInfo = false) {
-    this.showPointInfo = showPointInfo
+  constructor (context) {
     const options = {
       options: {
         distance: 20,   //distance from pointer to the polyline
@@ -33,13 +30,11 @@ class OrsExtendedPolyline {
         })
       },
       tempPolylineDraggingMarkerRef: null,
-      tempPolylineDraggingMarkerInfoRef: null,
 
       initialize: this.initialize,
       addHooks: this.addHooks,
       removeHooks: this.removeHooks,
 
-      _showPointInfo: this.showPointInfo,
       _processDrag: this.processDrag,
       _getClosestPointAndSegment: this.getClosestPointAndSegment,
       _mouseContextClick: this.mouseContextClick,
@@ -50,7 +45,6 @@ class OrsExtendedPolyline {
       _markerDragStart: this.markerDragStart,
       _markerDrag: this.markerDrag,
       _markerDragEnd: this.markerDragEnd,
-      _buildInfoIcon: this.buildInfoIcon,
       _createOrUpdateCustomMarkers: this.createOrUpdateCustomMarkers,
       _polylineClicked: this.showCustomMarkers,
       _updateCustomMarkers: this.updateCustomMarkers,
@@ -90,10 +84,6 @@ class OrsExtendedPolyline {
     Leaflet.EditDrag.initHookAdded = true
 
     Leaflet.Polyline.addInitHook(function() {
-      if (this.edit_with_drag) {
-        return
-      }
-
       if (Leaflet.EditDrag.Polyline) {
         this.editingDrag = new Leaflet.EditDrag.Polyline(this)
 
@@ -128,7 +118,6 @@ class OrsExtendedPolyline {
   initialize (poly) {
     this._poly = poly
     this._marker = null
-    this._markerInfo = null
     this._dragging = false
     Leaflet.Util.setOptions(this, poly.options)
   }
@@ -186,9 +175,7 @@ class OrsExtendedPolyline {
       if (index > -1) {
         this._poly.spliceLatLngs(index, 1)
         this._map.removeLayer(this._marker)
-        this._map.removeLayer(this._markerInfo)
         this._marker = null
-        this._markerInfo = null
       }
     }
     // vue-leaflet binds the component listeners using lower case event names
@@ -245,14 +232,8 @@ class OrsExtendedPolyline {
       this._poly.fireEvent('follow', latLng)
 
     } else if (this._marker) {
-      if (this._marker) {
-        this._map.removeLayer(this._marker)
-      }
-      if (this._markerInfo) {
-        this._map.removeLayer(this._markerInfo)
-      }
+      this._map.removeLayer(this._marker)
       this._marker = null
-      this._markerInfo = null
     }
   }
 
@@ -265,15 +246,6 @@ class OrsExtendedPolyline {
     Leaflet.extend(this._marker._latlng, closest.latlng)
     this._marker.options.draggable = true
     this._marker.update()
-
-    if (this._markerInfo) {
-      this.tempPolylineDraggingMarkerInfoRef = this._markerInfo.addTo(this._map)
-      Leaflet.extend(this._markerInfo._latlng, closest.latlng)
-      this._markerInfo.options.draggable = false
-      const closestIndex = this._getClosestIndex()
-      this._markerInfo.setIcon(this._buildInfoIcon(closestIndex))
-      this._markerInfo.update()
-    }
   }
   /**
    * Create custom markers when the mouse is over the polyline
@@ -290,72 +262,6 @@ class OrsExtendedPolyline {
     this._marker.on('click', () => {
       this._poly.fireEvent('followmarkerclicked')
     })
-
-    let closestIndex = this._getClosestIndex()
-
-    // The hover polyline route info pop up is disabled for now
-    if (this._showPointInfo) {
-      const infoIcon = this._buildInfoIcon(closestIndex)
-      if (infoIcon) {
-        this._markerInfo = Leaflet.marker(closest.latlng, { clickable: false, draggable: false, icon: infoIcon }).addTo(this._map)
-      }
-    }
-  }
-
-  /**
-   * Build route info icon content
-   * @returns {Object} Leaflet.divIcon
-   */
-  buildInfoIcon (coordinatePolylineIndex) {
-    const context = this._getOuterContext()
-    const coordinates = lodash.get(context.route, 'geometry.coordinates')
-    if (coordinates && coordinatePolylineIndex !== null) {
-      const route = context.route
-      const altitude = coordinates[coordinatePolylineIndex][2].toFixed(2)
-
-      // calculate the distance of the point
-      const totalDistance = route.summary.distance.toFixed(1)
-      const currentStep = (route.geometry.coordinates.length / (coordinatePolylineIndex + 1))
-      const currentDistance = (totalDistance / currentStep).toFixed(1)
-      const globalTranslations = context.$t('global')
-      const orsPolylineTranslations = context.$t('orsLPolyline')
-      const orsDictionaryTranslations = context.$t('orsDictionary')
-      let surfaceType = null
-
-      // Get the surface type for the given point
-      if (route.properties.extras.surface) {
-        for (let key in route.properties.extras.surface.values) {
-          let value = route.properties.extras.surface.values[key]
-          if (coordinatePolylineIndex >= value[0] && coordinatePolylineIndex <= value[1]) {
-            let surfaceTypeKey = orsDictionary.surface[value[2]]
-            surfaceType = orsDictionaryTranslations[surfaceTypeKey]
-            break
-          }
-        }
-        if (!surfaceType) {
-          surfaceType = context.$t('orsLPolyline.unknownSurfaceType')
-        }
-      }
-
-      const infoIcon = Leaflet.divIcon({
-        className: 'ors-l-polyline-custom-div-icon',
-        html:
-        `<div class='ors-l-polyline-info-wrapper'>
-          <div class='ors-l-polyline-vertical-bar'></div>
-          <div class='ors-l-polyline-content-block'>
-            <div class='ors-l-polyline-top-block-info'>
-              <b>${globalTranslations.distance}</b>: ${currentDistance} / ${totalDistance} ${route.summary.unit}<br/>
-              <b>${globalTranslations.elevation}</b>: ${altitude} ${globalTranslations.units.meters}<br/>
-              <b>${orsPolylineTranslations.surface}</b>: ${surfaceType}
-            </div>
-            <div class='ors-l-polyline-bottom-block-info'></div>
-          </div>
-        </div>`,
-        iconSize: [30, 42],
-        iconAnchor: [15, 42]
-      })
-      return infoIcon
-    }
   }
 
   /**
@@ -499,9 +405,6 @@ class OrsExtendedPolyline {
     this._poly.fireEvent('addstop', data)
     this._dragging = false
     this._map.removeLayer(this.tempPolylineDraggingMarkerRef)
-    if (this.tempPolylineDraggingMarkerInfoRef) {
-      this._map.removeLayer(this.tempPolylineDraggingMarkerInfoRef)
-    }
     this.startingDragPoint = null
   }
 }

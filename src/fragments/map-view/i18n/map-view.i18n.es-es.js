@@ -1,13 +1,7 @@
 export default {
   mapView: {
-    'routeTo': 'Calcular la ruta a este lugar',
-    'polygonDetails': 'Detalles del polígono',
     'polygon': 'Polígono',
-    'whatIsHere': '¿Qué hay aquí?',
-    'directionsFromHere': 'Ruta desde aquí',
     'fitAllFeatures': 'Mostrar todos los elementos',
-    'addRouteStop': 'Añadir parada aquí',
-    'addDestinationToRoute': 'Añadir a la ruta',
     'acquirePositionErrors': {
       'generic': 'Su ubicación no pudo ser adquirida porque no fue autorizada o porque el navegador/dispositivo no lo soporta.',
       'unavailable': 'Según su dispositivo, su ubicación no está disponible actualmente. Asegúrese de que la opción/servicio de posicionamiento está correctamente configurado.',
@@ -15,7 +9,6 @@ export default {
       'timeout': 'Su dispositivo ha devuelto el \'tiempo de espera\' al intentar comprar una posición. Puede volver a intentarlo haciendo clic en el botón \'mi posición\'.'
     },
     'yourCurrentLocation': 'Su ubicación actual',
-    'options': 'Opciones',
     'polylineMeasure': {
       'bearingTextIn': 'Dentro',
       'bearingTextOut': 'Fuera',// HERE
@@ -46,12 +39,7 @@ export default {
     'defineAvoidPolygon': 'Definir los polígonos a evitar en la ruta',
     'defineAvoidRectangle': 'Establecer los rectángulos a evitar en la ruta',
     'youCantIntersectPolygons': 'No se pueden intersecar polígonos',
-    'polygonArea': 'Área del polígono',
-    'highlighting': 'Resalte',
     'accuracy': 'Precisión',
-    'youCanCenterAtYourLocationLater': 'Puedes centrar el mapa en su ubicación actual en cualquier momento haciendo clic en el botón \'mi ubicación\'.',
-    'yourLocation': 'Utiliza su ubicación',
-    'setMyLocationAsMapCenter': '¿Quieres centrar el mapa en su ubicación actual? Esto mejorará la precisión de la búsqueda de lugares. Tendrá que autorizarlo, si se le solicita.',
     'removePlace': 'Eliminar lugar',
     'viewOnORS': 'Ver en ORS',
     'moveMapPositionToLeft': 'Mover el mapa a la izquierda',
@@ -69,8 +57,6 @@ export default {
     'remove': 'Eliminar',
     'avoidPolygonSaved': 'Polígono que debe evitarse guardado',
     'avoidPolygonRemoved': 'Polígono a evitar excluido',
-    'avoidPolygonNotRemoved': 'No se puede excluir el polígono a evitar',
-    'avoidPolygonNotSaved': 'No se puede guardar el polígono para evitar',
     'polygonEditModeEnabled': 'Cuando haya terminado de hacer los cambios, haga clic en cualquier lugar para guardar',
     'customTileProvider': 'Proveedor de mapas definido por el usuario',
     'gestureHandling': {

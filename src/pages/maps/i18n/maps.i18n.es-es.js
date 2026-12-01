@@ -4,7 +4,6 @@ export default {
     'pageTitle': 'ORS Maps',
     'Places': 'Lugares',
     'isochrones': 'Isócronas',
-    'placeNameRequired': 'Nombre del lugar solicitado',
     'altitude': 'Variación de la altitud',
     'settings': 'Opciones',
     'toggleAccessibleMode': 'Activar/desactivar el modo de accesibilidad',

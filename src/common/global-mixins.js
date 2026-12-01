@@ -61,11 +61,6 @@ const globalMixins = {
       return highResolution
     },
 
-    $mdResolution () {
-      const highResolution = this.$vuetify.breakpoint.md
-      return highResolution
-    },
-
     $mdAndUpResolution () {
       const mdAndUpResolution = this.$vuetify.display.mdAndUp
       return mdAndUpResolution

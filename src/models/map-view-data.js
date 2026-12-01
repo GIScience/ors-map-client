@@ -23,14 +23,6 @@ class MapViewData {
   }
 
   /**
-   * Build a place using only lng a lat
-   * @param geoJson
-   */
-  static build (geoJson) {
-    return new MapViewData(geoJson)
-  }
-
-  /**
    * Check if the object has places
    */
   hasPlaces () {

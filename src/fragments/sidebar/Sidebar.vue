@@ -24,7 +24,6 @@
             <top-menu></top-menu>
           </v-col>
         </v-row>
-        <!--<profile-selector></profile-selector>-->
       </div>
 
       <!-- sidebar-content padding-bottom must be the same that is calculated in footer component height -->

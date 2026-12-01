@@ -53,8 +53,6 @@
                     <h4>{{$t('settings.mapViewOptions')}}</h4>
                     <v-checkbox class="pt-0 top-0" v-model="mapSettingsTransient.alwaysFitBounds"
                       :label="$t('settings.alwaysFitBounds')"></v-checkbox>
-                    <v-checkbox class="pt-0 top-0" v-model="mapSettingsTransient.prioritizeSearchingForNearbyPlaces"
-                      :label="$t('settings.prioritizeSearchingForNearbyPlaces')"></v-checkbox>
                     <v-select :label="$t('settings.defaultTilesProvider')" :items="availableTileServices" item-title="text"
                       v-model="mapSettingsTransient.defaultTilesProvider"></v-select>
                   </v-container>

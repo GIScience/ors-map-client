@@ -34,17 +34,6 @@ class AppHooks {
   }
 
   /**
-   * Remove a hook
-   * @param {String} hookName
-   * @param {Integer} priority
-   */
-  remove (hookName, priority = 1) {
-    this.hooks = lodash.remove(this.hooks, function(h) {
-      return h.name === hookName && h.priority === priority
-    })
-  }
-
-  /**
    * Add a hook
    * @param {string} hookName
    * @param {*} arg

@@ -1,13 +1,7 @@
 export default {
   mapView: {
-    routeTo: 'Route to this place',
-    polygonDetails: 'Polygon details',
     polygon: 'Polygon',
-    whatIsHere: 'What is here ?',
-    directionsFromHere: 'Directions from here',
     fitAllFeatures: 'Show all features',
-    addRouteStop: 'Add a route stop here',
-    addDestinationToRoute: 'Add destination to route',
     acquirePositionErrors: {
       generic: 'It was not possible to acquire your location because it was not authorized or the device does not support it.',
       unavailable: 'According to your device your location is currently not available. Make sure the positioning option/service is properly configured.',
@@ -15,7 +9,6 @@ export default {
       timeout: 'Your device returned "timeout" while trying to acquire a position. You can retry it by clicking on the "my position button"'
     },
     yourCurrentLocation: 'Your current location',
-    options: 'Options',
     polylineMeasure: {
       bearingTextIn: 'In',
       bearingTextOut: 'Out',
@@ -46,12 +39,7 @@ export default {
     defineAvoidPolygon: 'Define avoid polygons to route calculation',
     defineAvoidRectangle: 'Define avoid rectangles to route calculation',
     youCantIntersectPolygons: 'You can`t intersect polygons',
-    polygonArea: 'Polygon area',
-    highlighting: 'Highlighting',
     accuracy: 'Accuracy',
-    youCanCenterAtYourLocationLater: 'You can center the map at your current location at any time by clicking on "my location" button',
-    yourLocation: 'Use your location',
-    setMyLocationAsMapCenter: 'Do you want to center the map at your current location? This will improve place search precision. You will have to authorize it if prompted.',
     removePlace: 'Remove place',
     viewOnORS: 'View on ORS',
     moveMapPositionToLeft: 'Move map center to the left',
@@ -69,8 +57,6 @@ export default {
     remove: 'Remove',
     avoidPolygonSaved: 'Avoid polygon saved',
     avoidPolygonRemoved: 'Avoid polygon removed',
-    avoidPolygonNotRemoved: 'It was not possible to remove the avoid polygon',
-    avoidPolygonNotSaved: 'It was not possible to save the avoid polygon',
     polygonEditModeEnabled: 'When you finish editing, click anywhere to save the changes',
     customTileProvider: 'Custom tile provider defined by the user',
     gestureHandling: {

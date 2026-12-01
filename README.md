@@ -124,7 +124,7 @@ You can try if everything works locally e.g. with:
 pnpm preview
 ```
 
-The optional `ORSKEY`, `BITLYLOGIN` and `BITLYAPIKEY` environment variables are read when the dev server
+The optional `ORSKEY` and `BITLYAPIKEY` environment variables are read when the dev server
 or the build starts (`.env` files are not loaded).
 
 ## Tests

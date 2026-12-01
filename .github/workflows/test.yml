@@ -87,6 +87,5 @@ jobs:
       - name: Run tests
         env:
           ORSKEY: ${{ secrets.ORSKEY }}
-          BITLYLOGIN: ${{ secrets.BITLYLOGIN }}
           BITLYAPIKEY: ${{ secrets.BITLYAPIKEY }}
         run: pnpm test:ci

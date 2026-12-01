@@ -1,9 +1,6 @@
 import MapViewDataBuilder from '@/support/map-data-services/map-view-data-builder'
-import FieldsContainer from '@/fragments/forms/fields-container/FieldsContainer'
 import OrsParamsParser from '@/support/map-data-services/ors-params-parser'
-import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import PlaceInput from '@/fragments/forms/place-input/PlaceInput.vue'
-import MapFormBtn from '@/fragments/forms/map-form-btn/MapFormBtn'
 import {Directions} from '@/support/ors-api-runner'
 import AppMode from '@/support/app-modes/app-mode'
 import MapViewData from '@/models/map-view-data'
@@ -36,10 +33,8 @@ export default {
     PlaceInput,
     RouteDetails,
     Draggable,
-    FieldsContainer,
     AltitudePreview,
     FormActions,
-    MapFormBtn,
     TimeBasedRoute
   },
   created() {
@@ -60,17 +55,6 @@ export default {
     getPlaces() {
       this.ensureDirectionsInputs()
       return this.places
-    },
-    /**
-     * Determines if a route is ready to be rendered
-     * @returns boolean
-     */
-    routeReady() {
-      let ready = false
-      if (this.$store.getters.mode === constants.modes.directions) {
-        ready = this.mapViewData && this.mapViewData.places.length > 1
-      }
-      return ready
     },
     /**
      * Determines if route details must be shown
@@ -140,25 +124,6 @@ export default {
     },
 
     /**
-     * Update the value in the filter when a parameter is updated in form-fields
-     * and then change the app route
-     *
-     * @param {*} data
-     */
-    filterUpdated(data) {
-      // Make sure that the OrsMapFilter object has the ost updated value
-      if (data.value !== undefined) {
-        if (data.parentIndex !== undefined) {
-          let parent = OrsFilterUtil.getFilterByAncestryAndItemIndex(data.parentIndex, data.index)
-          parent.value = data.value
-        } else {
-          this.OrsMapFiltersAccessor[data.index].value = data.value
-        }
-      }
-      this.updateAppRoute()
-    },
-
-    /**
      * Set the place focus index
      * @param {*} index
      */
@@ -175,27 +140,6 @@ export default {
     setListeners() {
       const context = this
 
-      // When the simple map search send a place
-      // set the passed place as the destination of a route
-      EventBus.$on('openDirectionsMode', (place) => {
-        context.setTargetPlaceForDirections(place)
-        context.setViewMode(constants.modes.directions)
-        context.updateAppRoute()
-      })
-
-      // When the simple map search sends a place
-      // set the passed place as the destination of a route
-      EventBus.$on('switchToDirections', () => {
-        if (context.places.length === 1) {
-          context.addPlaceInput()
-        }
-        if (context.places[0].isEmpty()) {
-          context.setFocusedPlaceInput(0)
-        } else {
-          context.setFocusedPlaceInput(context.places.length - 1)
-        }
-      })
-
       // When a marker drag finishes, update
       // the place coordinates and re-render the map
       EventBus.$on('markerDragged', (marker) => {
@@ -207,19 +151,6 @@ export default {
           context.places[marker.inputIndex].resolve().then(() => {
             context.updateAppRoute()
           })
-        }
-      })
-      // When the filters object has changed externally, reprocess the app route
-      EventBus.$on('filtersChangedExternally', () => {
-        // Filters are only used to calculate route (directions or round trip)
-        // so we must update the app route if we are already
-        // in directions/round trip mode if all the place inputs are filled
-        // and. If the app is, for example in place mode
-        // there is nothing to be done
-        let readyToDirections = (context.$store.getters.mode === constants.modes.directions)
-
-        if (context.active && readyToDirections) {
-          context.updateAppRoute()
         }
       })
 
@@ -262,13 +193,6 @@ export default {
             context.updateAppRoute()
           }
         }
-      })
-
-      // If the app is in a low resolution mode
-      // hide the sidebar when route sections are highlighted
-      EventBus.$on('highlightPolylineSections', () => {
-        const sidebarVisible = !context.$lowResolution
-        context.setSidebarIsOpen(sidebarVisible)
       })
 
       // reload the map data after the app route has changed
@@ -511,18 +435,6 @@ export default {
     },
 
     /**
-     * Update map places to be displayed
-     * @param {*} places
-     */
-    showSearchResults(places) {
-      this.mapViewData = this.mapViewData || new MapViewData()
-      this.mapViewData.places = places
-      this.mapViewData.routes = []
-      this.mapViewData.timestamp = Date.now()
-      EventBus.$emit('mapViewDataChanged', this.mapViewData)
-    },
-
-    /**
      * Update map data by setting the view mode,
      * and calculating the directions or seeing a single place state
      */
@@ -557,27 +469,6 @@ export default {
       } else { // The app might be in directions mode, but containing for example, only the destination
         this.mapViewData.places = this.places
         EventBus.$emit('mapViewDataChanged', this.mapViewData)
-      }
-    },
-    /**
-     * Get the browser location and store it in our store
-     * If failed, shows a toaster to the user
-     * @param {*} location
-     */
-    setLocationFromBrowser(location) {
-      this.$store.commit('browserLocation', location)
-      this.myLocation = true
-
-      // Build a place object to be used
-      const placeName = this.$t('placesAndDirections.yourLocation')
-      const place = new Place(location.lon, location.lat, placeName, {})
-
-      // Adjust the data according the view mode
-      if (this.$store.getters.mode === constants.modes.place && this.places[0].isEmpty()) {
-        this.places[0] = place
-        this.updateAppRoute()
-      } else {
-        this.addPlaceInput(place)
       }
     },
 
@@ -748,26 +639,6 @@ export default {
       this.setViewMode(constants.modes.directions)
       EventBus.$emit('clearMap')
       this.updateAppRoute()
-    },
-
-    /**
-     * Updates the current component places based in a place sent by other component
-     * @param {Place} place
-     */
-    setTargetPlaceForDirections(place) {
-      this.places = []
-      this.addPlaceInput()
-
-      if (!place.isEmpty()) {
-        this.places[0] = place
-        this.setFocusedPlaceInput(0)
-        this.propagatePlaceChange(0)
-        if (this.places.length === 1) {
-          this.addPlaceInput()
-          this.propagatePlaceChange(1)
-        }
-      }
-      this.switchPlaceInputsValues()
     },
 
     /**

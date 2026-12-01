@@ -7,7 +7,7 @@
         <city-selector></city-selector>
         <span class="seperator"></span>
         <h4>2. {{ $t('placesAndDirections.timeBasedRouteHeader') }}</h4>
-        <time-based-route :places="places" :mapViewData="mapViewData"></time-based-route>
+        <time-based-route></time-based-route>
         <span class="seperator"></span>
         <h4>3. {{ $t('placesAndDirections.planRoute') }}</h4>
         <draggable tag="ul" class="place-inputs" :model-value="getPlaces" @update:model-value="(value) => { places = value }"
@@ -60,13 +60,6 @@
         <route-details :map-view-data="mapViewData"></route-details>
         <br/>
       </template>
-      <!--<box v-if="$store.getters.mode === constants.modes.directions" background="white" no-shadow>
-        <div slot="header">
-          <h3>{{$t('global.parameters')}}</h3>
-        </div>
-        <fields-container @fieldUpdated="filterUpdated" :parameters="OrsMapFiltersAccessor"></fields-container>
-        <br/>
-      </box>-->
       <template v-if="showAltitudePreview">
         <br>
         <altitude-preview :map-view-data="mapViewData" ></altitude-preview>

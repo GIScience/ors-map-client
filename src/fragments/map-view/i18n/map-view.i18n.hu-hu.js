@@ -1,13 +1,7 @@
 export default {
   mapView: {
-    'routeTo': 'Útvonaltervezés ide',
-    'polygonDetails': 'Sokszög adatai',
     'polygon': 'Sokszög',
-    'whatIsHere': 'Mi van itt?',
-    'directionsFromHere': 'Útvonaltervezés innen',
     'fitAllFeatures': 'Minden objektum megjelenítése',
-    'addRouteStop': 'Megálló hozzáadása itt',
-    'addDestinationToRoute': 'Úticél hozzáadása az útvonalhoz',
     'acquirePositionErrors': {
       'generic': 'Az Ön tartózkodási helyét nem sikerült beszerezni, mert nincs engedélyezve, vagy a böngészője/eszköze nem támogatja.',
       'unavailable': 'Böngészője/eszköze szerint tartózkodási helye jelenleg nem érhető el. Ellenőrizze, hogy a helymeghatározási opció/szolgáltatás megfelelően van-e beállítva.',
@@ -15,7 +9,6 @@ export default {
       'timeout': 'Böngészője/eszköze túllépte az \'időkorlátot\', miközben megpróbálta tartózkodási helyét beszerezni. A \'Tartózkodási helyem\' gombra kattintva újra megpróbálhatja'
     },
     'yourCurrentLocation': 'Jelenlegi tartózkodási helye',
-    'options': 'Beállítások',
     'polylineMeasure': {
       'bearingTextIn': 'Be',
       'bearingTextOut': 'Ki',
@@ -46,12 +39,7 @@ export default {
     'defineAvoidPolygon': 'Elkerülendő sokszög rajzolása',
     'defineAvoidRectangle': 'Elkerülendő téglalap rajzolása',
     'youCantIntersectPolygons': 'Az útvonal nem metszhet sokszöget',
-    'polygonArea': 'Sokszög területe',
-    'highlighting': 'Megjelenítve a(z):',
     'accuracy': 'Pontosság',
-    'youCanCenterAtYourLocationLater': 'Bármikor térkép középpontjába állíthatja a saját jelenlegi tartózkodási helyét, ha ráklikkel a \'Tartózkodási helyem\' gombra',
-    'yourLocation': 'Tartózkodási helyének felhasználása',
-    'setMyLocationAsMapCenter': 'Szeretné jelenlegi tartózkodási helyét a térkép közepére helyezni? Ez javítja a helykeresés pontosságát. Engedélyeznie kell, ha a böngészője/eszköze kéri.',
     'removePlace': 'Hely eltávolítása',
     'viewOnORS': 'Megtekintés az OperRouteService-en',
     'moveMapPositionToLeft': 'Térkép közepének eltolása balra',
@@ -69,8 +57,6 @@ export default {
     'remove': 'Eltávolítás',
     'avoidPolygonSaved': 'Elkerülendő sokszög mentve',
     'avoidPolygonRemoved': 'Elkerülendő sokszög eltávolítva',
-    'avoidPolygonNotRemoved': 'Nem lehetett eltávolítani az elkerülendő sokszöget',
-    'avoidPolygonNotSaved': 'Nem lehetett menteni az elkerülendő sokszöget',
     'polygonEditModeEnabled': 'Ha végzett a szerkesztéssel, kattintson bárhová a módosítások mentéséhez',
     'customTileProvider': 'Felhasználó által meghatározott egyedi térképmozaik-szolgáltató',
     'gestureHandling': {

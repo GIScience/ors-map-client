@@ -1,16 +1,12 @@
 import AppLoader from '@/app-loader'
 
 const state = {
-  browserLocation: null,
   activeRouteIndex: 0,
   mapBounds: null,
   currentLocation: null
 }
 
 const getters = {
-  browserLocation: state => {
-    return state.browserLocation
-  },
   activeRouteIndex: state => {
     return state.activeRouteIndex
   },
@@ -23,9 +19,6 @@ const getters = {
 }
 
 const mutations = {
-  browserLocation: (state, browserLocation) => {
-    state.browserLocation = browserLocation
-  },
   activeRouteIndex: (state, activeRouteIndex) => {
     state.activeRouteIndex = activeRouteIndex
   },

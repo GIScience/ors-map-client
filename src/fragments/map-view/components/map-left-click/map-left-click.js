@@ -18,8 +18,7 @@ export default {
       showLeftClickPopup: false,
       clickPoint: null,
       clickLatLng: null,
-      clickInsidePolygon: false,
-      data: null
+      clickInsidePolygon: false
     }
   },
   props: {
@@ -124,41 +123,6 @@ export default {
           EventBus.$emit('showLoading', false)
         })
       })
-    },
-    /**
-     * Copy latitude/longitude to clipboard
-     *
-     */
-    copyLatLng () {
-      const latLng = `${this.clickLatLng.lat}, ${this.clickLatLng.lng}`
-      if (this.copyToClipboard(latLng)) {
-        this.showSuccess(this.$t('mapLeftClick.latlngCopied'), { timeout: 2000 })
-      }
-    },
-    /**
-     * Copy longitude, latitude to clipboard
-     *
-     */
-    copyLngLat () {
-      const lngLat = `${this.clickLatLng.lng}, ${this.clickLatLng.lat}`
-      if (this.copyToClipboard(lngLat)) {
-        this.showSuccess(this.$t('mapLeftClick.lnglatCopied'), { timeout: 2000 })
-      }
-    },
-    /**
-     * Copy the string to chipboard by creating a temporary textarea element
-     *
-     * @param {*} str
-     * @returns {Boolean}
-     */
-    copyToClipboard (str) {
-      const el = document.createElement('textarea')
-      el.value = str
-      document.body.appendChild(el)
-      el.select()
-      const result = document.execCommand('copy')
-      document.body.removeChild(el)
-      return result
     },
     /**
      * Use the clicked place as the route start

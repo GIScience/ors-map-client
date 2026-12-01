@@ -282,10 +282,6 @@ class PluginExample {
     // Do something
   }
 
-  poisSearchArgsCreated(args) {
-    // Do something
-  }
-
   reverseSearchArgsCreated(args) {
     // Do something
   }
@@ -295,10 +291,6 @@ class PluginExample {
   }
 
   routingArgsCreated(args) {
-    // Do something
-  }
-
-  routingElevationArgsCreated(args) {
     // Do something
   }
 
@@ -395,10 +387,7 @@ class PluginExample {
   placeSearchPromisesDefined(promises) {
     // One promise, for the Nominatim search, is created. It resolves a GeoJSON FeatureCollection.
     // You could potentially replace it or add more promises that resolve feature collections.
-
-    let filters = { category_group_ids: [100] }; // define a category that would be searched
-    let promise = Pois(filters, 100); // you would have to import pois, like: import { Pois } from '@/support/ors-api-runner'
-    return [promise];
+    return promises;
   }
 
   beforeUseMarkerClusterOptions(options) {

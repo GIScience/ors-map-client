@@ -1,6 +1,5 @@
 import routeData from '@/support/map-data-services/ors-response-data-extractors/route-data'
 import { LPolyline, LTooltip } from '@vue-leaflet/vue-leaflet'
-import Utils from '@/support/utils'
 
 export default {
   props: {
@@ -15,8 +14,7 @@ export default {
   },
   data () {
     return {
-      highlightedPolyline: null,
-      highlightedPolylineSnack: false
+      highlightedPolyline: null
     }
   },
   components: {
@@ -38,13 +36,7 @@ export default {
     },
     removeHighlightedSegments () {
       this.highlightedPolyline = null
-      this.highlightedPolylineSnack = false
-      this.$store.commit('extraHighlight', {})
       this.$emit('closed')
-    },
-    highlightedSectionStyle (backgroundColor) {
-      const foreGroundColor = Utils.contrastingTextColor(backgroundColor)
-      return { backgroundColor, color: foreGroundColor }
     }
   },
   watch: {
@@ -62,6 +54,5 @@ export default {
   created () {
     this.buildHighlightedPolyline()
     this.$emit('beforeOpen')
-    this.highlightedPolylineSnack = true
   }
 }

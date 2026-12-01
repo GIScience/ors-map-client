@@ -1,8 +1,5 @@
 import DirectionsJSONDataBuilderV2 from './response-extractors/v2/directions-json'
-import GeocodeSearchBuilderV2 from './response-extractors/v2/geocode-search'
-import GeocodeReverseBuilderV2 from './response-extractors/v2/geocode-reverse'
 import IsochronesBuilderV2 from './response-extractors/v2/isochrones'
-import PoisBuilderV2 from './response-extractors/v2/pois'
 
 /**
  * Map data Builder class
@@ -37,14 +34,8 @@ class OrsResponseExtractorBuilder {
     switch (dataFromType) {
       case 'directionsJSON':
         return OrsResponseExtractorBuilder.getMapDataExtractor('DirectionsJSONDataBuilder', data, apiVersion)
-      case 'geocodeSearch':
-        return OrsResponseExtractorBuilder.getMapDataExtractor('GeocodeSearchBuilder', data, apiVersion)
-      case 'geocodeReverse':
-        return OrsResponseExtractorBuilder.getMapDataExtractor('GeocodeReverseBuilder', data, apiVersion)
       case 'isochrones':
         return OrsResponseExtractorBuilder.getMapDataExtractor('IsochronesBuilder', data, apiVersion)
-      case 'pois':
-        return OrsResponseExtractorBuilder.getMapDataExtractor('PoisBuilder', data, apiVersion)
     }
   }
 
@@ -67,10 +58,7 @@ class OrsResponseExtractorBuilder {
     // for all the cases in all versions
     const extractors = {
       DirectionsJSONDataBuilderV2,
-      GeocodeSearchBuilderV2,
-      GeocodeReverseBuilderV2,
-      IsochronesBuilderV2,
-      PoisBuilderV2
+      IsochronesBuilderV2
       // we can add more versions here in the future
     }
 
@@ -83,21 +71,6 @@ class OrsResponseExtractorBuilder {
       translations: data.translations
     }
     return new extractors[extractorNameWithVersion](builderInputData)
-  }
-
-  /**
-   * Determines if the ors map component has support
-   * for given endpoint
-   *
-   * @static
-   * @param dataFromType
-   * @param {*} data {responseData: {}, requestData: {}, apiVersion: String}
-   * @param apiVersion
-   * @memberof TableDataBuilder
-   */
-  static hasMapBuilderFor = (dataFromType, data, apiVersion) => {
-    const builder = OrsResponseExtractorBuilder.getMapDataBuilder(dataFromType, data, apiVersion)
-    return builder !== null && builder !== undefined
   }
 }
 

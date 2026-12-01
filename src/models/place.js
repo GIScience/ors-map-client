@@ -85,27 +85,11 @@ class Place {
   }
 
   /**
-   * Returns an array containing lat and lng
-   * @returns {Array} containing [lat, lng]
-   */
-  getLatLngArr() {
-    return this.getLngLatArr().reverse()
-  }
-
-  /**
    * Set the suggestions
    * @param {Array} places
    */
   setSuggestions(places) {
     this.suggestions = places
-  }
-
-  /**
-   * Set the place id
-   * @param {*} id
-   */
-  setId(id) {
-    this.placeId = id
   }
 
   isEmpty() {
@@ -145,19 +129,6 @@ class Place {
       clone[prop] = this[prop]
     }
     return clone
-  }
-
-  /**
-   * Find the index of the current place instance in an array of Places
-   * @param {Array} places
-   * @returns {Number} index
-   */
-  findIndex(places) {
-    const context = this
-    const index = lodash.findIndex(places, (p) => {
-      return p.lat === context.lat && p.lng === context.lng && p.placeName === context.placeName
-    })
-    return index
   }
 
   /**
@@ -285,17 +256,6 @@ class Place {
       places.push(place)
     }
     return places
-  }
-
-  /**
-   * Build a place using only lng and lat
-   * @param {*} lng
-   * @param {*} lat
-   * @param {string} placeName
-   * @param options
-   */
-  static build(lng, lat, placeName = '', options = {}) {
-    return new Place(lng, lat, placeName, options)
   }
 }
 // export the place class

@@ -6,7 +6,6 @@ export default {
     addRouteStop: 'Wegpunkt hinzufügen',
     routePlace: 'Wegpunkt',
     routeDestination: 'Ziel',
-    placeNameRequired: 'Ortsname erforderlich',
     yourLocation: 'Mein Standort',
     couldNotDetermineYourLocation: 'Ihr Standort konnte nicht ermittelt werden. Stellen Sie sicher, dass der Browser die erforderlichen Berechtigungen hat.',
     useYourLocation: 'Meinen Standort nutzen',

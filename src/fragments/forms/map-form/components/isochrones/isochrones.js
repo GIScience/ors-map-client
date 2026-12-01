@@ -39,12 +39,6 @@ export default {
   created () {
     this.loadData()
     const context = this
-    // When the filters object has changed externally, reprocess the app route
-    EventBus.$on('filtersChangedExternally', () => {
-      if (context.active) {
-        context.updateAppRoute()
-      }
-    })
     // When the user click on a marker to remove it
     EventBus.$on('removePlace', (data) => {
       if (context.active) {

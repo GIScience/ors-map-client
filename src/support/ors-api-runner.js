@@ -9,14 +9,6 @@ import lodash from 'lodash'
 import OrsApiClient from 'openrouteservice-js'
 import NominatimGeocoder from '@/support/nominatim-geocoder'
 
-// By default, we use the openrouteservice-js npm package to query the API.
-// But, if it is needed to test and change the openrouteservice-js itself the lib source code
-// can be put in the /src/ors-js folder, and then we can use it to apply changes and see
-// these changes on the fly. This is only to developers who will work on
-// the openrouteservice-js project. If you want to do this, comment the OrsApiClient import above
-// and uncomment the import line below to use a local and unpacked openrouteservice-js lib
-// import OrsApiClient from '@/ors-js/src'
-
 function getCustomEndpointSettings(apiBaseUrl, endpoint) {
   let host
   let service
@@ -271,42 +263,6 @@ const sortFeatures  = (features) => {
 }
 
 /**
- * Get the POIs
- * @param {Object} filters {
- *  category_group_ids: Array,
- *  category_ids: Array,
- *  name: Array [String],
- *  wheelchair: Array ["yes","no","limited","designated"],
- *  smoking: Array ['dedicated','yes','no','separated','isolated','outside'],
- *  fee: Array ['yes', 'no']
- * } @see https://openrouteservice.org/dev/#/api-docs/pois/post
- * @param {Number} limit
- * @param {Number} distanceBuffer
- * @returns {Promise}
- */
-const Pois = (filters, limit = 100, distanceBuffer = 500) => {
-  const mapSettings = store.getters.mapSettings
-  const [host, service] = getCustomEndpointSettings(mapSettings.apiBaseUrl, mapSettings.endpoints.pois)
-
-  const pois = new OrsApiClient.Pois({
-    api_key: mapSettings.apiKey,
-    host: host,
-    service: service
-  })
-
-  return new Promise((resolve, reject) => {
-    let args = OrsParamsParser.buildPoisSearchArgs(filters, limit, distanceBuffer)
-    pois.pois(args).then((response) => {
-      resolve(response)
-    }).catch((err) => {
-      err.response.json().then((error) => {
-        reject(error)
-      })
-    })
-  })
-}
-
-/**
  * Get isochrones for a list of places
  * @param {*} places
  * @returns {Promise}
@@ -342,7 +298,6 @@ const Isochrones = (places) => {
 
 export { Directions }
 export { Geocode }
-export { Pois }
 export { PlacesSearch }
 export { ReverseGeocode }
 export { Isochrones }

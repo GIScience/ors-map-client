@@ -3,7 +3,6 @@ export default {
     pageTitle: 'Hărți ORS',
     Places: 'Locuri',
     isochrones: 'Izocronii',
-    placeNameRequired: 'Numele locului este necesar',
     altitude: 'Variația altitudinii',
     settings: 'Setări',
     toggleAccessibleMode: 'Comutați modul accesibil',

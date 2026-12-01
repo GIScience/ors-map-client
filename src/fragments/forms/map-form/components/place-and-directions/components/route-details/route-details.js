@@ -1,9 +1,5 @@
-import Download   from '@/fragments/forms/map-form/components/download/Download'
-import Share      from '@/fragments/forms/map-form/components/share/Share'
-import Print      from '@/fragments/forms/map-form/components/print/Print'
 import RouteExtras from './components/extras/RouteExtras'
 import MapViewData from '@/models/map-view-data'
-import Steps      from './components/steps/Steps'
 import geoUtils   from '@/support/geo-utils'
 import { EventBus } from '@/common/event-bus'
 import orsDictionary from '@/resources/ors-dictionary'
@@ -40,12 +36,6 @@ export default {
     },
     hasRoutes () {
       return this.localMapViewData.isRouteData
-    },
-    shareUrl () {
-      return location.href
-    },
-    panelExtended () {
-      return this.localMapViewData.routes.length > 0 ? this.$store.getters.activeRouteIndex : null
     },
     /**
      * Returns the routes with humanized distance/duration labels.
@@ -84,14 +74,6 @@ export default {
     }
   },
   methods: {
-    formatElevation (elevation) {
-      const value = Math.abs(elevation).toFixed(1)
-      return value
-    },
-    routeOpacityChanged (routeIndex) {
-      let opacity = this.localMapViewData.routes[routeIndex].properties.opacity
-      EventBus.$emit('setRouteOpacity', {routeIndex, opacity })
-    },
     /**
      * Get the route summary with humanized
      * distance and duration data
@@ -106,11 +88,6 @@ export default {
       summary.distance = durationAndDistance.distance
       summary.duration = durationAndDistance.duration
       return summary
-    },
-    getWarningTranslated (warning) {
-      let translationKey = 'routeDetails.warningCodes.' + warning.code
-      let trans =  this.$t(translationKey)
-      return trans
     },
     /**
      * get the parsed segments by
@@ -147,10 +124,6 @@ export default {
     }
   },
   components: {
-    Steps,
-    Download,
-    Share,
-    Print,
     RouteExtras
   }
 }

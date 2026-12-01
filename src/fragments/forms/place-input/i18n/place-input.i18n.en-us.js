@@ -6,7 +6,6 @@ export default {
     addRouteStop: 'Add a route stop',
     routePlace: 'Route stop',
     routeDestination: 'Destination',
-    placeNameRequired: 'Place name required',
     yourLocation: 'Your location',
     couldNotDetermineYourLocation: 'Your location could not be determined. Make sure granted the required permissions',
     useYourLocation: 'Use your current location',

@@ -95,73 +95,6 @@ const orsParamsParser = {
   },
 
   /**
-   * Get current bbox based on the stored map bounds
-   * @returns {Array} bbox
-   */
-  getCurrentBbox() {
-    if (!store.getters.mapBounds) {
-      return false
-    }
-    const mapBounds = store.getters.mapBounds
-    let validBbox = true
-
-    // Make sure that min and max lat are valid
-    for (const val of ['min_lat', 'max_lat']) {
-      if (mapBounds.rect[val] > 90 || mapBounds.rect[val] < -90) {
-        validBbox = false
-      }
-    }
-    // Make sure that min and max lng are valid
-    for (const val of ['min_lon', 'max_lon']) {
-      if (mapBounds.rect[val] > 180 || mapBounds.rect[val] < -180) {
-        validBbox = false
-      }
-    }
-    // If the bounding box is valid, then add it to the args
-    if (validBbox) {
-      let bbox = [
-        [mapBounds.rect.min_lat, mapBounds.rect.min_lon],
-        [mapBounds.rect.max_lat, mapBounds.rect.max_lon]
-      ]
-      return bbox
-    } else {
-      return false
-    }
-  },
-
-  /**
-   * Build the args object to be used in search POIs request
-   * @param {Object} filters {
-   *  category_group_ids: Array,
-   *  category_ids: Array,
-   *  name: Array [String],
-   *  wheelchair: Array ['yes','no','limited','designated'],
-   *  smoking: Array ['dedicated','yes','no','separated','isolated','outside'],
-   *  fee: Array ['yes', 'no']
-   * } @see https://openrouteservice.org/dev/#/api-docs/pois/post
-   * @param {Number} limit
-   * @param {Number} distanceBuffer
-   */
-  buildPoisSearchArgs: (filters, limit = 100, distanceBuffer = 100) => {
-    // build the args object
-    const args = {
-      filters: filters,
-      limit: limit,
-      geometry: {
-        geojson: {
-          type: 'Point',
-          coordinates: [store.getters.mapCenter.lng, store.getters.mapCenter.lat]
-        },
-        // bbox: orsParamsParser.getCurrentBbox(),
-        buffer: distanceBuffer
-      }
-    }
-    orsParamsParser.setFilters(args, OrsMapFilters, constants.filterTypes.geocodeSearch)
-    AppLoader.getInstance().appHooks.run('poisSearchArgsCreated', args)
-    return args
-  },
-
-  /**
    * Build reverse search args
    * @param {Number} lat
    * @param {Number} long
@@ -372,28 +305,6 @@ const orsParamsParser = {
       }
     }
     return extraInfo
-  },
-
-  /**
-   * Build routing request args object
-   * @param {Array} places
-   * @returns {Object} args
-   */
-  buildRoutingElevationArgs: (places) => {
-    const coordinates = lodash.map(places, (p) => {
-      return p.getLngLatArr()
-    })
-
-    // build the args object
-    const args = {
-      coordinates: coordinates,
-      instructions_format: 'html',
-      elevation: true,
-      format: 'geojson'
-    }
-    orsParamsParser.setFilters(args, OrsMapFilters, constants.services.directions)
-    AppLoader.getInstance().appHooks.run('routingElevationArgsCreated', args)
-    return args
   },
 
   /**

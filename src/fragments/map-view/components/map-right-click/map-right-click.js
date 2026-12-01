@@ -1,7 +1,5 @@
 import constants from '@/resources/constants'
 import MapViewData from '@/models/map-view-data'
-import appConfig from '@/config/app-config'
-import lodash from 'lodash'
 import {EventBus} from '@/common/event-bus'
 
 /**
@@ -17,7 +15,6 @@ export default {
       showRightClickPopup: false,
       rightClickPopUpX: null,
       rightClickPopUpY: null,
-      clickPoint: null,
       clickLatLng: null,
       data: null
     }
@@ -50,20 +47,9 @@ export default {
     },
     canRoute () {
       return this.$store.getters.mode !== constants.modes.isochrones
-    },
-    canShowInspector () {
-      return false
     }
   },
   methods: {
-    inspectDataOnOSM () {
-      let zoom = lodash.get(this, '$store.getters.appRouteData.options.zoom')
-      if (!zoom) {
-        zoom = appConfig.initialZoomLevel
-      }
-      let url = `https://www.openstreetmap.org/query?lat=${this.clickLatLng.lat}&lon=${this.clickLatLng.lng}#map=${zoom}/${this.clickLatLng.lat}/${this.clickLatLng.lng}`
-      window.open(url, '_blank')
-    },
     /**
      * Deal with close event by hiding the right click pop up
      * and by emitting close event

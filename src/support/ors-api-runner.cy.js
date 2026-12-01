@@ -1,4 +1,4 @@
-import {Directions, Isochrones, PlacesSearch, ReverseGeocode, Pois} from '@/support/ors-api-runner'
+import {Directions, Isochrones, PlacesSearch, ReverseGeocode} from '@/support/ors-api-runner'
 import Place from '@/models/place'
 import mockupPlaces from 'fixtures/places'
 import constants from '@/resources/constants'
@@ -62,17 +62,6 @@ describe('OrsApiRunner test', () => {
       ReverseGeocode(41.060067961642716, -8.543758392333986).then(places => {
         expect(places.length).to.be.greaterThan(9)
         assert.instanceOf(places[0], Place)
-        resolve()
-      }).catch(error => {
-        reject(error)
-      })
-    })
-  })
-
-  it('fetches API data and gets pois', () => {
-    return new Promise((resolve, reject) => {
-      Pois({category_group_ids: [420]}).then(response => {
-        expect(response.features.length).to.be.greaterThan(0)
         resolve()
       }).catch(error => {
         reject(error)

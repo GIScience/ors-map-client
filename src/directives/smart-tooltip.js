@@ -13,7 +13,7 @@ const smartTooltip = {
   },
   unmounted(el, binding) {
     if (binding.instance && binding.instance.popperTooltipGuid) {
-      closeTooltip(binding.instance.popperTooltipGuid)
+      removeTooltipEl(binding.instance.popperTooltipGuid)
     }
   },
   updated(el, binding) {
@@ -40,20 +40,6 @@ const render = (el, binding, updated = false) => {
     }
   } else if (context.popperTooltipGuid) {
     removeTooltipEl(context.popperTooltipGuid)
-  }
-}
-
-/**
- * Handle the close tooltip click
- * @param {*} tooltipGuid
- * @param {*} hidePermanently
- * @param {*} name
- */
-const closeTooltip = (tooltipGuid, hidePermanently, name) => {
-  removeTooltipEl(tooltipGuid)
-
-  if (hidePermanently && name) {
-    storeTooltipAlreadyShown(name)
   }
 }
 
@@ -93,15 +79,12 @@ const showToolTip = (el, options, context) => {
   context.$nextTick(() => {
     let mustBeShown = true
     // Check if tool tip was already shown
-    if ((options.showOnce || options.saveClose) && options.name) {
+    if (options.showOnce && options.name) {
       let mapSettings = store.getters.mapSettings
       mustBeShown = !(mapSettings.shownOnceTooltips && mapSettings.shownOnceTooltips[options.name])
     }
     if (options.showOnce && !appConfig.showInstructionsTooltipsOnFirstLoad) {
       mustBeShown = false
-    }
-    if (options.forceShow) {
-      mustBeShown = true
     }
 
     if (mustBeShown) {
@@ -154,12 +137,12 @@ const showToolTip = (el, options, context) => {
  */
 const buildTooltipEl = (guid, options) => {
   let vueInstance = AppLoader.getInstance()
-  let background = options.dark === true ? '#333;' : 'white'
-  let contentColor = options.dark === true ? 'white' : '#333'
+  let background = '#333;'
+  let contentColor = 'white'
 
   let toolTipCloseEl = document.createElement('a')
   toolTipCloseEl.onclick = () => {
-    closeTooltip(guid, options.saveClose, options.name)
+    removeTooltipEl(guid)
   }
   toolTipCloseEl.innerText = 'close' // material close icon will be rendered
   toolTipCloseEl.title = vueInstance.$t('global.closeAndDoNotShowAgain')
@@ -204,7 +187,7 @@ const setArrowPseudoStyles = (guid, options) => {
   let arrowDivId = `arrow-${guid}`
   let styleElem = document.head.appendChild(document.createElement('style'))
   let positionStyle = buildArrowPosition(options)
-  let arrowColor = options.dark === true ? '#333;' : 'white'
+  let arrowColor = '#333;'
 
   styleElem.innerHTML = `
     #${arrowDivId} {${positionStyle}}
@@ -222,9 +205,6 @@ const buildArrowPosition = (options) => {
   let arrowPosition = ''
 
   switch (options.position) {
-    case 'top':
-      arrowPosition += 'bottom: -4px;'
-      break
     case 'bottom':
       arrowPosition += 'top: -4px;'
       break

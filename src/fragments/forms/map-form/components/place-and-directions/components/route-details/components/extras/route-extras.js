@@ -3,8 +3,7 @@ import orsDictionary from '@/resources/ors-dictionary'
 export default {
   data() {
     return {
-      labelsOverflow: false,
-      showExtraInfoSection: null
+      labelsOverflow: false
     }
   },
   props: {

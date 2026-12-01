@@ -27,7 +27,6 @@
     }
   },
   "dependencies": {
-    "@maphubs/tokml": "^0.6.1",
     "@popperjs/core": "^2.11.8",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "chart.js": "^4.6.2",
@@ -51,7 +50,6 @@
     "vuedraggable": "^4.1.0",
     "vuetify": "^4.3.5",
     "vuex": "^4.1.0",
-    "togpx": "^0.5.4",
     "vue2-dropzone": "^3.6.0",
     "xml2js": "^0.6.0"
   },

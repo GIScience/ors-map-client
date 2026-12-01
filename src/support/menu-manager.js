@@ -1,7 +1,6 @@
 // noinspection HttpUrlsUsage
 
 import menuService from './menu-service'
-import appConfig from '@/config/app-config'
 import Vue from 'vue'
 
 /**
@@ -31,22 +30,6 @@ const getMenu = (slug) => {
         console.log(error)
       })
   })
-}
-
-/**
- * Add external URL to menu item
- * @param {*} item
- */
-const addBaseExternalUrl = (item) => {
-  if (!item.href.startsWith('http')) {
-    item.href = appConfig.appMenu.baseMenuExternalUrl + item.href
-  }
-  if (item.items) {
-    for (const key in item.items) {
-      item.items[key] = addBaseExternalUrl(item.items[key])
-    }
-  }
-  return item
 }
 
 /**
@@ -116,98 +99,6 @@ const setItemActiveStatus = (item, to) => {
         item.active = true
       }
     }
-  }
-}
-
-/**
- * Run over each menu item and set the active status of each one
- * @param {*} menuItems
- * @param to router to object
- */
-const setMenuActiveStatus = (menuItems, to) => {
-  Vue.lodash.each(menuItems, (item) => {
-    setItemActiveStatus(item, to)
-  })
-}
-
-/**
- * Replace a menu item by a replacement according its ending href string
- * @param {*} menu
- * @param {string} itemEnding
- * @param {*} replacement
- */
-const replaceItemEndingWith = (menu, itemEnding, replacement) => {
-  const replaceItemIndex = Vue.lodash.findIndex(menu, (item) => {
-    if (!item.href) return false
-    const href = item.href.endsWith('/') ? item.href.substr(0, (item.href.length - 1)) : item.href
-    return href && href.endsWith(itemEnding)
-  })
-  if (replaceItemIndex !== undefined && replaceItemIndex !== null) {
-    menu[replaceItemIndex] = replacement
-  } else {
-    menu.push(replacement)
-  }
-}
-
-/**
- * Replace a menu item by a replacement by its starting href string
- * @param {*} menu
- * @param {string} itemStart
- * @param {*} replacement
- */
-const replaceItemStartingWith = (menu, itemStart, replacement) => {
-  const replaceItemIndex = Vue.lodash.findIndex(menu, (item) => {
-    if (!item.href) return false
-    const href = item.href.replace('http://', '').replace('https://', '')
-    return href && href.startsWith(itemStart)
-  })
-  if (replaceItemIndex > -1) {
-    menu[replaceItemIndex] = replacement
-  } else {
-    menu.push(replacement)
-  }
-}
-
-/**
- * Inject a menu item before another item, identified by its ending href string
- * @param {*} menu
- * @param {*} beforeItemEnding
- * @param {*} injectItem
- */
-const injectBeforeItemEndingWith = (menu, beforeItemEnding, injectItem) => {
-  const beforeItemIndex = Vue.lodash.findIndex(menu, (item) => {
-    if (!item.href) return false
-    const href = item.href.endsWith('/') ? item.href.substr(0, (item.href.length - 1)) : item.href
-    return href && href.endsWith(beforeItemEnding)
-  })
-  if (beforeItemIndex > 1) {
-    menu.splice(beforeItemIndex, 0, injectItem)
-  }
-}
-
-/**
- * Inject a menu item in a given index
- * @param {*} menu
- * @param {*} atIndex
- * @param {*} injectItem
- */
-const injectAt = (menu, atIndex, injectItem) => {
-  menu.splice(atIndex, 0, injectItem)
-}
-
-/**
- * Remove a menu item by its ending href string
- * @param {*} menu
- * @param {*} itemEnding
- */
-const removeItemEndingWith = (menu, itemEnding) => {
-  const removeItemIndex = Vue.lodash.findIndex(menu, (item) => {
-    if (!item.href) return false
-    const href = item.href.endsWith('/') ? item.href.substr(0, (item.href.length - 1)) : item.href
-    return href && href.endsWith(itemEnding)
-  })
-  if (removeItemIndex > -1) {
-    menu.splice(removeItemIndex, 1)
   }
 }
 

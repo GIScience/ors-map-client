@@ -1,13 +1,7 @@
 export default {
   mapView: {
-    routeTo: 'Route hierher',
-    polygonDetails: 'Polygon-Details',
     polygon: 'Polygon',
-    whatIsHere: 'Was ist hier?',
-    directionsFromHere: 'Route von hier',
     fitAllFeatures: 'Alles anzeigen',
-    addRouteStop: 'Wegpunkt hinzufügen',
-    addDestinationToRoute: 'Als neues Ziel hinzufügen',
     acquirePositionErrors: {
       generic: 'Es war nicht möglich, Ihren Standort zu ermitteln, da der Zugriff nicht erlaubt war oder vom Gerät nicht unterstützt wird.',
       unavailable: 'Ihr Standort ist derzeit nicht verfügbar. Stellen Sie sicher, dass die Ortungsoption ordnungsgemäß konfiguriert ist.',
@@ -15,7 +9,6 @@ export default {
       timeout: 'Ihr Gerät hat beim Versuch, Ihre Position zu ermitteln, eine Zeitüberschreitung zurückgegeben. Sie können es erneut versuchen, indem Sie auf den "Mein Standort" Button klicken'
     },
     yourCurrentLocation: 'Ihr aktueller Standort',
-    options: 'Optionen',
     polylineMeasure: {
       bearingTextIn: 'Ein',
       bearingTextOut: 'Aus',
@@ -46,12 +39,7 @@ export default {
     defineAvoidPolygon: 'Vermeiden Sie Polygone bei der Routen- oder Isochronenberechnung',
     defineAvoidRectangle: 'Vermeiden Sie Rechtecke bei der Routen- oder Isochronenberechnung',
     youCantIntersectPolygons: 'Polygone dürfen sich nicht überschneiden',
-    polygonArea: 'Polygonfläche',
-    highlighting: 'Hervorhebung',
     accuracy: 'Genauigkeit',
-    youCanCenterAtYourLocationLater: 'Sie können die Karte jederzeit auf Ihren aktuellen Standort zentrieren, indem Sie auf die Schaltfläche "Mein Standort" klicken',
-    yourLocation: 'Meinen Standort nutzen',
-    setMyLocationAsMapCenter: 'Möchten Sie die Karte an Ihrem aktuellen Standort zentrieren? Dies verbessert die Genauigkeit der Ortssuche. Wenn Sie dazu aufgefordert werden, müssen Sie dies zulassen.',
     removePlace: 'Ort löschen',
     viewOnORS: 'In ORS anzeigen',
     moveMapPositionToLeft: 'Karte nach links bewegen',
@@ -69,8 +57,6 @@ export default {
     remove: 'Entfernen',
     avoidPolygonSaved: 'Zu vermeidendes Polygon gespeichert',
     avoidPolygonRemoved: 'Zu vermeidendes Polygon entfernt',
-    avoidPolygonNotRemoved: 'Es war nicht möglich, das zu vermeidende Polygon zu entfernen',
-    avoidPolygonNotSaved: 'Es war nicht möglich, das zu vermeidende Polygon zu speichern',
     polygonEditModeEnabled: 'Wenn Sie die Bearbeitung abgeschlossen haben, klicken Sie auf eine beliebige Stelle, um die Änderungen zu speichern',
     customTileProvider: 'Vom Benutzer definierter Kachelanbieter',
     gestureHandling: {

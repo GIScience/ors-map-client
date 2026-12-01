@@ -3,10 +3,7 @@ import constants from '@/resources/constants'
 import DomToImage from 'dom-to-image'
 import { h, render } from 'vue'
 
-// Printing templates
-import PrintDirections from './components/directions-template/PrintDirections'
 import PrintIsochrones from './components/isochrones-template/PrintIsochrones'
-import PrintPlace from './components/place-template/PrintPlace'
 
 export default {
   created() {
@@ -80,30 +77,10 @@ export default {
     },
 
     /**
-     * Set the printing HTML based on the mode template
+     * Set the printing HTML from the isochrones template
      * @param {String} mapImageUrlData
-     * @returns {String}
      */
     setTemplatePrintingHtml(mapImageUrlData) {
-      let PrintTemplateClass
-
-      // Define the printing template based on the `mode`
-      switch (this.localMapViewData.mode) {
-        case constants.modes.directions:
-          PrintTemplateClass = Vue.extend(PrintDirections)
-          break
-        case constants.modes.place:
-          PrintTemplateClass = Vue.extend(PrintPlace)
-          break
-        case constants.modes.isochrones:
-          PrintTemplateClass = Vue.extend(PrintIsochrones)
-          break
-        default:
-          break
-      }
-      if (!PrintTemplateClass) {
-        return
-      }
       let props = {
         mapViewData: this.mapViewData,
         mapViewImage: mapImageUrlData
@@ -111,7 +88,7 @@ export default {
       // Render the template in a detached element, using this app's context
       // so that it has access to i18n, store and the global mixins
       const container = document.createElement('div')
-      const vnode = h(PrintTemplateClass, props)
+      const vnode = h(PrintIsochrones, props)
       vnode.appContext = this.$.appContext
       render(vnode, container)
       const templateEl = container.firstElementChild

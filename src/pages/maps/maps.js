@@ -1,7 +1,6 @@
 import RouteMenuButton from '@/fragments/route-menu-button/RouteMenuButton'
 import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import Settings from '@/fragments/forms/settings/Settings.vue'
-import Altitude from '@/fragments/charts/altitude/Altitude'
 import MapView from '@/fragments/map-view/MapView.vue'
 import PolygonUtils from '@/support/polygon-utils'
 import AppMode from '@/support/app-modes/app-mode'
@@ -16,8 +15,6 @@ import {EventBus} from '@/common/event-bus'
 
 export default {
   data: () => ({
-    mapViewGuid: null,
-    myLocation: false,
     isAltitudeModalOpen: false,
     isSettingsOpen: false,
     isAboutOpen: false,
@@ -32,7 +29,6 @@ export default {
   components: {
     MapView,
     RouteMenuButton,
-    Altitude,
     About,
     Settings
   },
@@ -53,13 +49,6 @@ export default {
         show = false
       }
       return show
-    },
-
-    /**
-     * Returns a reference to the custom map controls container
-     */
-    customMapControlsContainerRef () {
-      return this.$refs.customMapControlsContainer
     },
 
     /**
@@ -228,9 +217,7 @@ export default {
     },
     /**
      * Save the new map center in mapSettings when it changes
-     * and emit a mapCenterChanged event via EventBus
      * @param {*} latLng
-     * @emits mapCenterChanged [via EventBus]
      */
     mapCenterChanged (latLng) {
       let context = this
@@ -238,7 +225,6 @@ export default {
       mapSettings.mapCenter = latLng
       this.$store.dispatch('saveSettings', mapSettings).then(() => {
         context.$root.appHooks.run('mapCenterChanged', mapSettings.mapCenter)
-        EventBus.$emit('mapCenterChanged', mapSettings.mapCenter)
       })
     },
     /**
@@ -331,16 +317,6 @@ export default {
       }
     },
 
-    /**
-     * Store the current map view guid
-     * in a local property. so in case
-     * there are more than one map (future)
-     * we can check which map must be accessed
-     * @param {*} mapViewGuid
-     */
-    orsMapCreated (mapViewGuid) {
-      this.mapViewGuid = mapViewGuid
-    },
     /**
      * When a marker has been dragged
      * emits the markerDragged event (via EventBus)
@@ -539,9 +515,6 @@ export default {
     EventBus.$on('showAboutModal', () => {
       context.isAboutOpen = true
     })
-    EventBus.$on('loadAvoidPolygons', (avoidPolygons) => {
-      context.localAvoidPolygons = avoidPolygons
-    })
 
     EventBus.$on('togglePolygonVisibility', (polygonIndex) => {
       if (context.mapViewData.polygons[polygonIndex]) {
@@ -552,12 +525,6 @@ export default {
     EventBus.$on('setPolygonOpacity', (data) => {
       if (context.mapViewData.polygons[data.polygonIndex]) {
         context.mapViewData.polygons[data.polygonIndex].properties.fillOpacity = data.fillOpacity
-      }
-    })
-
-    EventBus.$on('setRouteOpacity', (data) => {
-      if (context.mapViewData.routes[data.routeIndex]) {
-        context.mapViewData.routes[data.routeIndex].properties.opacity = data.opacity
       }
     })
 

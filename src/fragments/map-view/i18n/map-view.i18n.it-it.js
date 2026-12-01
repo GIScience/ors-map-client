@@ -1,13 +1,7 @@
 export default {
   mapView: {
-    'routeTo': 'Naviga fino a questo luogo',
-    'polygonDetails': 'Dettagli poligono',
     'polygon': 'Poligono',
-    'whatIsHere': 'Cosa c\'è qui?',
-    'directionsFromHere': 'Direzioni da qui',
     'fitAllFeatures': 'Mostra tutto',
-    'addRouteStop': 'Aggiungi una fermata qui',
-    'addDestinationToRoute': 'Aggiungi destinazione all\'itinerario',
     'acquirePositionErrors': {
       'generic': 'Non è stato possibile acquisire la tua posizione perché non è stato autorizzato o il tuo browser/dispositivo non supporta la funzione.',
       'unavailable': 'Secondo il tuo browser/dispositivo, la tua posizione non è momentaneamente disponibile. Assicurati di aver configurato propriamente le impostazioni di geolocalizzazione.',
@@ -15,7 +9,6 @@ export default {
       'timeout': 'Il tuo browser/dispositivo ha restituito un "timeout" acquisendo la tua posizione. Riprova cliccando sul pulsante "La mia positione"'
     },
     'yourCurrentLocation': 'La mia posizione',
-    'options': 'Opzioni',
     'polylineMeasure': {
       'bearingTextIn': 'Entrata',
       'bearingTextOut': 'Uscita',
@@ -46,12 +39,7 @@ export default {
     'defineAvoidPolygon': 'Definisci i poligoni da evitare nel calcolo dell\'itinerario',
     'defineAvoidRectangle': 'Definisci i rettangoli da evitare nel calcolo dell\'itinerario',
     'youCantIntersectPolygons': 'Non puoi intersecare poligoni',
-    'polygonArea': 'Area poligono',
-    'highlighting': 'Evidenziazione',
     'accuracy': 'Accuratezza',
-    'youCanCenterAtYourLocationLater': 'Puoi centrare la mappa alla tua posizione attuale cliccando il pulsante "La mia posizione"',
-    'yourLocation': 'Usa la mia posizione',
-    'setMyLocationAsMapCenter': 'Vuoi centrare la mappa alla tua posizione attuale? Ciò migliorerà la precisione della ricerca. Dovrai autorizzare quando richiesto.',
     'removePlace': 'Rimuovi luogo',
     'viewOnORS': 'Vedi su ORS',
     'moveMapPositionToLeft': 'Muovi verso sinistra',
@@ -69,8 +57,6 @@ export default {
     'remove': 'Rimuovi',
     'avoidPolygonSaved': 'Poligono da evitare salvato',
     'avoidPolygonRemoved': 'Poligono da evitare rimosso',
-    'avoidPolygonNotRemoved': 'Non è stato possibile rimuovere il poligono da evitare',
-    'avoidPolygonNotSaved': 'Non è stato possibile salvare il poligono da evitare',
     'polygonEditModeEnabled': 'Dopo aver finito clicca da qualsiasi parte per salvare i cambiamenti',
     'customTileProvider': 'Mattonella (tile) fornita dall\'utente',
     'gestureHandling': {

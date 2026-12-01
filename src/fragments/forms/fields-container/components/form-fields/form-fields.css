@@ -45,10 +45,6 @@
   padding: 0;
 }
 
-.form-switch {
-  margin-top: 0;
-  margin-bottom: 0;
-}
 
 .form-fields-autocomplete :deep(input) {
   text-transform: capitalize;

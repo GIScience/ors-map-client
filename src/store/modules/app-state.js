@@ -8,9 +8,7 @@ const state = {
   apiDataRequested: false,
   dataAcquired: false,
   mapSettings: {}, // centered at Heidelberg (DE) by default
-  embed: false,
-  accessibleModeActive: false,
-  mainAppInstanceRef: null
+  embed: false
 }
 
 const getters = {
@@ -32,12 +30,6 @@ const getters = {
   },
   embed: state => {
     return state.embed
-  },
-  accessibleModeActive: state => {
-    return state.accessibleModeActive
-  },
-  mainAppInstanceRef: state => {
-    return state.mainAppInstanceRef
   }
 }
 
@@ -57,12 +49,6 @@ const mutations = {
   },
   embed: (state, embed) => {
     state.embed = embed
-  },
-  accessibleModeActive: (state, accessibleModeActive) => {
-    state.accessibleModeActive = accessibleModeActive
-  },
-  mainAppInstanceRef: (state, mainAppInstanceRef) => {
-    state.mainAppInstanceRef = mainAppInstanceRef
   }
 }
 

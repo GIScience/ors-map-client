@@ -1,4 +1,3 @@
-import ProfileSelector from '@/fragments/forms/profile-selector/ProfileSelector.vue'
 import MapForm from '@/fragments/forms/map-form/MapForm'
 import TopMenu from './components/top-menu/TopMenu'
 import resolver from '@/support/routes-resolver'
@@ -49,9 +48,6 @@ export default {
     getConfigVal (key) {
       let configVal = appConfig[key]
       return configVal
-    },
-    getLogo (key) {
-      return utils.getImgSrc(key)
     }
   },
   watch: {
@@ -75,7 +71,6 @@ export default {
     this.getImgSrc = utils.getImgSrc
   },
   components: {
-    ProfileSelector,
     MapForm,
     appFooter: Footer,
     TopMenu

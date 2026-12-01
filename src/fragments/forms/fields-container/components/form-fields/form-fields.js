@@ -2,7 +2,6 @@ import { defineAsyncComponent } from 'vue'
 import dependencyService from '@/support/dependency-service.js'
 import defaultMapSettings from '@/config/default-map-settings'
 import SliderCombo from '../slider-combo/SliderCombo.vue'
-import {EventBus} from '@/common/event-bus'
 
 export default {
   props: {
@@ -24,15 +23,7 @@ export default {
     }
   },
   created () {
-    let context = this
     this.updateFieldsStatus()
-
-    // Every time the active console tab changes
-    // we refresh the single parameter model
-    EventBus.$on('filtersChangedExternally', () => {
-      context.updateFieldsStatus()
-      context.$forceUpdate()
-    })
   },
   updated () {
     this.$emit('updated')
@@ -53,17 +44,6 @@ export default {
     showField (parameter) {
       const show = !parameter.hidden && (!parameter.availableOnModes || parameter.availableOnModes.indexOf(this.$store.getters.mode) > -1)
       return show
-    },
-    /**
-     * Set a new random value for the random component
-     * @param {*} index
-     */
-    setNewRandomValue (index) {
-      const min = this.formParameters[index].min || 0
-      const max = this.formParameters[index].max || 100
-      const random = Math.floor(Math.random() * (max - min + 1) + min)
-      this.formParameters[index].value = random
-      this.fieldUpdated({ index: index })
     },
 
     /**

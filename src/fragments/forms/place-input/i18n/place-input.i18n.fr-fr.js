@@ -6,7 +6,6 @@ export default {
     'addRouteStop': 'Ajouter un arrêt',
     'routePlace': 'Arrêt de l\'itinéraire',
     'routeDestination': 'Destination',
-    'placeNameRequired': 'Nom de lieu requis',
     'yourLocation': 'Votre emplacement',
     'couldNotDetermineYourLocation': 'Votre emplacement n\'a pas pu être déterminé. Assurez-vous que vous avez accordé les autorisations requises',
     'useYourLocation': 'Utilisez votre position actuelle',

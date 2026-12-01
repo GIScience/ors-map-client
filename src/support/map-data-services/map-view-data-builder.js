@@ -42,7 +42,7 @@ class MapViewDataBuilder {
     if (this.dataOrigin && this.dataOrigin === constants.dataOrigins.fileImporter) {
       return this.dataOrigin
     } else {
-      sourceType = RouteData.getSourceType(this.dataOrigin, this.mapRawData)
+      sourceType = RouteData.getSourceType(this.dataOrigin)
     }
     return sourceType
   }

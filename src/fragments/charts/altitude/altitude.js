@@ -29,10 +29,6 @@ export default {
     mapViewData: {
       required: true,
       type: MapViewData
-    },
-    propagateActivePoint: {
-      type: Boolean,
-      default: false
     }
   },
   data: () => ({
@@ -91,11 +87,6 @@ export default {
       if (this.mapViewData.hasRoutes()) {
         const currentRoute = this.mapViewData.routes[this.$store.getters.activeRouteIndex]
         this.parsedData = AltitudeDataParser.parse(currentRoute, this.$t('global.units.meters'))
-      }
-    },
-    chartHoverIndexChanged (index) {
-      if (this.propagateActivePoint) {
-        EventBus.$emit('altitudeChartHoverIndexChanged', index)
       }
     },
     mouseLeftChart () {

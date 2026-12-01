@@ -2,10 +2,6 @@
 /**
  * Box component
  * @emits closed [to parent] passing maximized: boolean
- * @emits boxMaximized [global] passing object {maximized: boolean, guid: unique string}
- * @emits boxMinimized [global] passing object {maximized: boolean, guid: unique string}
- * @emits resized, [to parent] passing object {maximized: boolean, guid: unique string}
- * @emits boxCreated [to parent] passing the box guid
  * @listens boxMaximizedStackChanged
  * @listens closeBox [global, via EventBus] expecting box guid
  * @listens closeBox [global, via EventBus] expecting {guid:<id>, maximized: boolean}
@@ -27,20 +23,7 @@ export default {
     customClass: { // custom classes that must be attached to the box element
       type: String
     },
-    headerBg: { // if the header my have a background color
-      type: String
-    },
-    topBorderPalette: { // the palette to be used to define the color of the top border
-      type: String
-    },
-    topBgColor: { // the color to be used as the top border
-      type: String
-    },
     noTopBorder: { // do not add a top border
-      type: Boolean,
-      default: false
-    },
-    right: { // align the box at the right
       type: Boolean,
       default: false
     },
@@ -60,19 +43,13 @@ export default {
     },
     modelValue: { // model (v-model parameter) that indicates if the box must be shown or not
       default: true
-    },
-    tag: { // the tag that will wrap the box
-      type: String,
-      default: 'div'
     }
   },
   data () {
     return {
       maximized: false,
       closed: false,
-      guid: null,
-      otherBoxIsMaximized: false,
-      styl: null
+      guid: null
     }
   },
   created () {
@@ -107,10 +84,6 @@ export default {
         context.resize(data.maximized)
       }
     })
-
-    // When the box is created, it sends
-    // an event to its parent telling the parent its guid
-    this.$emit('boxCreated', this.guid)
   },
   watch: {
     /**
@@ -130,14 +103,9 @@ export default {
           htmlNode.style.overflow = 'auto'
         }
       }
-    },
-    /**
-     * We watch the box model for changes and update the internal closed data that is used to control the visibility of the box
-     */
-    'value' () {
-      this.closed = !this.value
     }
   },
+  emits: ['closed'],
   methods: {
     /**
      * Returns a boolean that indicates if it was provided a content for the `default` slot
@@ -253,24 +221,15 @@ export default {
 
     /**
      * Resize the box (maximize or minimize)
-     * @emits boxMaximized|boxMinimized - global event, passing an object containing if it was maximized and the box guid
-     * @emits resized [to parent] with an object containing if it was maximized and the box guid
      * @param {*} maximized
      */
     resize (maximized) {
       this.maximized = maximized
 
-      // Tell every body that the box was maximized/minimized
-      const globalEvent = this.maximized ? 'boxMaximized' : 'boxMinimized'
-      EventBus.$emit(globalEvent, { maximized: maximized, guid: this.guid })
-
       // Ff is not maximized, remove this box from the maximized stack
       if (!this.maximized) {
         this.removeFromMaximizedStack()
       }
-
-      // Tell the parent that the box was resized
-      this.$emit('resized', { maximized: maximized, guid: this.guid })
     }
   },
   computed: {
@@ -286,18 +245,10 @@ export default {
       return color || 'transparent'
     },
     /**
-     * Return the color to be applied in the box header background
-     * @returns String
-     */
-    headerBackground () {
-      return this.headerBg ? this.headerBg : 'transparent'
-    },
-    /**
      * Returns the color that must be used to be passed to the topBorder directive
      * If the prop noTopBorder is true, then it will return false, that indicates that no border must be rendered.
      *
-     * If noTopBorder is false, it defines as initial value the primary color from the @/common/theme.js palette
-     * (if the prop topBorderPalette is defined) or based in the topBgColor prop.
+     * If noTopBorder is false, it uses the primary color from the @/common/theme.js palette
      * @return string | false
      */
     topBorderColor () {
@@ -311,16 +262,7 @@ export default {
           thickness: '1px'
         }
       }
-      // the initial color the defined as primary at @/common/theme.js
-      let color = theme.primary || '#cbced1'
-
-      // if the topBorderPalette prop is defined, use it to define the color
-      if (this.topBorderPalette) {
-        color = theme[this.topBorderPalette]
-      } else if (this.topBgColor) { // if not, try to use the topBgColor prop
-        color = theme[this.topBgColor] ? theme[this.topBgColor] : this.topBgColor
-      }
-      return color
+      return theme.primary || '#cbced1'
     },
     /**
      * Build the box style object based in computed attributes
@@ -329,9 +271,6 @@ export default {
     boxStyle () {
       const style = {
         background: this.backgroundColor
-      }
-      if (this.right) {
-        style.float = 'right'
       }
       if (this.maximized) {
         style.height = 'auto'

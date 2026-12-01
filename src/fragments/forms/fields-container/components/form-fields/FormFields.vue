@@ -23,33 +23,6 @@
               closable-chips>
             </v-autocomplete>
 
-            <v-text-field v-else-if="parameter.type === constants.filterTypes.text" :ref="'field'+ index"
-              class="field-input no-input-details"
-              :type="parameter.inputType"
-              :step="parameter.inputTypeStep"
-              @keyup="debounceTextFieldChange(index)"
-              :min="parameter.min"
-              :max="parameter.max"
-              :label="buildLabel(parameter)"
-              :title="buildLabel(parameter)"
-              v-model="formParameters[index].value"
-              :required="parameter.required">
-            </v-text-field>
-
-            <v-text-field v-else-if="parameter.type === constants.filterTypes.random" :ref="'field'+ index"
-              class="field-input random-input no-input-details"
-              readonly
-              :type="parameter.inputType"
-              :step="parameter.inputTypeStep"
-              :label="buildLabel(parameter)"
-              :title="buildLabel(parameter)"
-              v-model="formParameters[index].value"
-              :required="parameter.required">
-              <template slot="append">
-                <v-icon style="cursor:pointer" class="generate-random" @click="setNewRandomValue(index)">autorenew</v-icon>
-              </template>
-            </v-text-field>
-
             <template v-else-if="parameter.type === constants.filterTypes.steps">
               <slider-combo @change="(newVal) => sliderComboUpdated(index, newVal)" :filter="comboFilterParameter(index)" :label="buildLabel(parameter)" ></slider-combo>
             </template>
@@ -60,10 +33,6 @@
               @update:model-value="fieldUpdated({index: index, parameter: parameter})">
               </v-checkbox>
             </template>
-
-            <v-switch class="form-switch" v-else-if="parameter.type === constants.filterTypes.switch"
-              :label="buildLabel(parameter)" @change="fieldUpdated({index: index, parameter: parameter})" v-model="formParameters[index].value"
-            ></v-switch>
 
             <v-expansion-panels v-else-if="parameter.type === constants.filterTypes.wrapper" :model-value="showPanelExpanded(parameter)" class="fields-panel">
               <v-expansion-panel style="background: transparent" :value="0">

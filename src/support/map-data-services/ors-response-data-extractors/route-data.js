@@ -39,37 +39,16 @@ const routeData = {
   },
 
   /**
-   * Get the response data source type based on the endpoint and the type of responseData
+   * Get the response data source type based on the endpoint
    * @param {String} endpoint
-   * @param {Object} responseData
    * @returns {String}  response source type
    */
-  getSourceType (endpoint, responseData) {
-    // In the case of directions and pois, there are
-    // two possibilities. If the response is an object (json) or a gpx (xml)
-    if (endpoint === '/directions') {
-      if (typeof responseData === 'object') {
+  getSourceType (endpoint) {
+    switch (endpoint) {
+      case '/directions':
         return 'directionsJSON'
-      } else {
-        // This DirectionsGPXDataBuilder needs the request data because it will run a second
-        // request (based on the original request) to get the GeoJSON equivalent response
-        return 'directionsGPX'
-      }
-    } else {
-      switch (endpoint) {
-        case '/pelias/v1/search':
-        case '/pelias/v1/autocomplete':
-        case '/pelias/v1/search/structured':
-          return 'geocodeSearch'
-        case '/pelias/v1/reverse':
-          return 'geocodeReverse'
-        case '/isochrones':
-          return 'isochrones'
-        case '/pois':
-          return 'pois'
-        case '/matrix':
-          return 'matrix'
-      }
+      case '/isochrones':
+        return 'isochrones'
     }
   }
 }

@@ -4,7 +4,6 @@ export default {
     pageTitle: 'openrouteservice: Shaded Edition',
     Places: 'Places',
     isochrones: 'Isochrones',
-    placeNameRequired: 'Place name required',
     altitude: 'Altitude variation',
     settings: 'Settings',
     toggleAccessibleMode: 'Toggle accessible mode',

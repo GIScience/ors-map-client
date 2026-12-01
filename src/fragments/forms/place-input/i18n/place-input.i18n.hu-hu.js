@@ -6,7 +6,6 @@ export default {
     'addRouteStop': 'Köztes úticél hozzáadása',
     'routePlace': 'Köztes úticél',
     'routeDestination': 'Úticél',
-    'placeNameRequired': 'Meg kell adni egy helynevet',
     'yourLocation': 'Az Ön tartózkodási helye',
     'couldNotDetermineYourLocation': 'Tartózkodási helyét nem sikerült meghatározni. Győződjék meg róla, hogy megadta a szükséges engedélyeket',
     'useYourLocation': 'Az Ön jelenlegi tartózkodási helyének felhasználása',
