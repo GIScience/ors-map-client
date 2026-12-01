@@ -103,6 +103,13 @@ export default {
 
   methods: {
     /**
+     * Determines if the place input at the given index can be removed
+     * @returns {Boolean}
+     */
+    isPlaceRemovable() {
+      return this.places.length > 2
+    },
+    /**
      * The app is always in directions mode, so make sure there are
      * at least a start and a destination input
      */

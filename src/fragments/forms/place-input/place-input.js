@@ -5,6 +5,7 @@ import Place from '@/models/place'
 import Utils from '@/support/utils'
 import {EventBus} from '@/common/event-bus'
 import lodash from 'lodash'
+import {countIconButtons, hasMapAppendBtn, isPlaceMenuAvailable} from './place-input-buttons'
 
 
 export default {
@@ -60,6 +61,14 @@ export default {
     supportDirections: {
       type: Boolean,
       default: true
+    },
+    reservedBtnCount: {
+      type: Number,
+      default: 0
+    },
+    reserveAppendBtn: {
+      type: Boolean,
+      default: false
     },
     pickPlaceSupported: {
       type: Boolean,
@@ -161,7 +170,7 @@ export default {
      * @returns {String}
      */
     inputColumns () {
-      const columns = 12 - (this.iconsBtnCounter * this.inputColumnFactor)
+      const columns = 12 - this.iconsColumnCount
       return { cols: columns, sm: columns, md: columns, lg: columns }
     },
 
@@ -170,8 +179,17 @@ export default {
      * @returns {String}
      */
     iconsColumns () {
-      const columns = this.iconsBtnCounter * this.inputColumnFactor
+      const columns = this.iconsColumnCount
       return { cols: columns, sm: columns, md: columns, lg: columns }
+    },
+
+    /**
+     * Return the quantity of grid columns taken by the icon buttons, keeping the space
+     * reserved for buttons of sibling inputs so that all inputs share the same width
+     * @returns {Integer}
+     */
+    iconsColumnCount () {
+      return Math.max(this.iconsBtnCounter, this.reservedBtnCount) * this.inputColumnFactor
     },
 
     /**
@@ -187,22 +205,13 @@ export default {
      * @returns {Integer}
      */
     iconsBtnCounter () {
-      let btnColumns = 0
-
-      if (this.removable && !this.placeMenuAvailable) {
-        btnColumns++
-      }
-      if (this.switchCoordsAvailable && !this.placeMenuAvailable) {
-        btnColumns++
-      }
-      if (this.directionsAvailable && !this.placeMenuAvailable) {
-        btnColumns++
-      }
-      if (this.placeMenuAvailable) {
-        btnColumns++
-      }
-
-      return btnColumns
+      return countIconButtons({
+        lowResolution: this.$lowResolution,
+        single: this.single,
+        removable: this.removable,
+        switchCoords: this.switchCoordsAvailable,
+        directions: this.directionsAvailable
+      })
     },
     /**
      * Get the place input label based on the current view mode
@@ -243,7 +252,12 @@ export default {
      * Determines if the place input floating menu button is available for the current place input
      */
     placeMenuAvailable () {
-      return this.$lowResolution && !this.single && (this.removable || this.switchCoordsAvailable)
+      return isPlaceMenuAvailable({
+        lowResolution: this.$lowResolution,
+        single: this.single,
+        removable: this.removable,
+        switchCoords: this.switchCoordsAvailable
+      })
     },
     /**
      * Determines if the place input directions menu button is available for the current place input
@@ -284,7 +298,7 @@ export default {
       return show
     },
     appendBtn () {
-      if (this.$lowResolution || this.localModel.isEmpty()) {
+      if (hasMapAppendBtn({lowResolution: this.$lowResolution, place: this.localModel})) {
         return 'map'
       }
     }

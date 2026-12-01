@@ -6,6 +6,7 @@ import MapViewData from '@/models/map-view-data'
 import constants from '@/resources/constants'
 import Place from '@/models/place'
 import {EventBus} from '@/common/event-bus'
+import {countIconButtons, hasMapAppendBtn} from '@/fragments/forms/place-input/place-input-buttons'
 
 export default {
   props: {
@@ -41,6 +42,28 @@ export default {
      */
     isSidebarOpen() {
       return this.$store.getters.isSidebarVisible
+    },
+    /**
+     * Return the highest quantity of icon buttons among the place inputs
+     * so that every place input reserves the same space and has the same width
+     * @returns {Integer}
+     */
+    placeInputsBtnCount() {
+      const btnCounts = this.places.map((place, index) => countIconButtons({
+        lowResolution: this.$lowResolution,
+        single: this.places.length === 1,
+        removable: this.isPlaceRemovable(index),
+        switchCoords: place.nameIsNumeric()
+      }))
+      return Math.max(0, ...btnCounts)
+    },
+    /**
+     * Determines if any place input shows the map button
+     * so that every place input reserves its space and has the same width
+     * @returns {Boolean}
+     */
+    placeInputsAppendBtn() {
+      return this.places.some(place => hasMapAppendBtn({lowResolution: this.$lowResolution, place}))
     }
   },
   methods: {

@@ -18,8 +18,8 @@
           @focus="inputFocused($event)"
           @keyup="changed($event)"
           @click:clear="() => placeCleared(index)">
-          <template #append v-if="appendBtn === 'map'">
-            <v-btn icon size="small" variant="text" class="append-input-btn" :title="$t('placeInput.clickOnTheMapBtnToPickAPlace')"
+          <template #append v-if="appendBtn === 'map' || reserveAppendBtn">
+            <v-btn icon size="small" variant="text" class="append-input-btn" :class="{'reserved-space': appendBtn !== 'map'}" :title="$t('placeInput.clickOnTheMapBtnToPickAPlace')"
               @click="pickPlaceClick($event)"
               v-smart-tooltip="{show: showInputPickPlaceTooltip, text: $t('placeInput.clickOnTheMapBtnToPickAPlace'), position: 'bottom', dark: true, showOnce: true, name: 'pickAPlaceOnTheMap'}">
               <v-icon>map</v-icon>
@@ -27,7 +27,7 @@
           </template>
         </v-text-field>
       </v-col>
-      <v-col v-if="iconsBtnCounter > 0" v-bind="iconsColumns" class="input-btn-group">
+      <v-col v-if="iconsColumnCount > 0" v-bind="iconsColumns" class="input-btn-group">
         <v-btn variant="text" class="input-btn" :class="{small: $mdAndUpResolution}" v-if="removable && $mdAndUpResolution"  @click="removePlaceInput()">
           <v-icon :title="$t('placeInput.removeInput')" class="input-icon">delete</v-icon>
         </v-btn>

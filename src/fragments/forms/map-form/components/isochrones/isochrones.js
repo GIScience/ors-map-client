@@ -125,6 +125,14 @@ export default {
   },
   methods: {
     /**
+     * Determines if the place input at the given index can be removed
+     * @param {Number} index
+     * @returns {Boolean}
+     */
+    isPlaceRemovable (index) {
+      return index !== 0
+    },
+    /**
      * When the user click on the map and select a point as the route start
      * @param {*} data {latLng: ..., place:...}
      */
