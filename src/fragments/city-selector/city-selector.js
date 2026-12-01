@@ -134,9 +134,15 @@ export default {
         .replace('ue', 'ü')
         .replace(/(^|\/|-)(\S)/g, s => s.toUpperCase())
     },
+    currentMapCoordinates() {
+      const {lng, lat} = this.$store.getters.mapCenter
+      const zoom = this.$store.getters.appRouteData.options.zoom || appConfig.initialZoomLevel
+      return `${lng},${lat},${zoom}`
+    },
     changeCity: function () {
       this.$router.push({
         name: 'MapLocation',
+        params: {coordinates: this.currentMapCoordinates()},
         query: {
           country: this.selectedCountry,
           state: this.selectedState,
