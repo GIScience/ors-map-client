@@ -683,13 +683,27 @@ export default {
     },
 
     /**
-     * Reset a place input at a given index
+     * Store the text typed in the input. Removing the whole text, either by
+     * the clear button or by the keyboard, discards the previously selected place
+     * @param {String|null} text
+     */
+    textChanged (text) {
+      this.model.placeName = text || ''
+      if (!text) {
+        this.placeCleared()
+      }
+    },
+
+    /**
+     * Discard the selected place so that the input can receive a new one
+     * @emits cleared
      */
     placeCleared () {
+      clearTimeout(this.debounceTimeoutId)
+      this.localModel = new Place()
       if (!this.model.isEmpty()) {
         this.$emit('cleared', this.index)
       }
-      this.localModel = new Place()
       this.setFocus(true)
     },
     /**

@@ -835,7 +835,6 @@ export default {
      */
     placeCleared(index) {
       this.places[index] = new Place()
-      this.searching = true
     },
 
     /**

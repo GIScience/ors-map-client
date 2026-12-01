@@ -910,10 +910,8 @@ export default {
      * @param {*} event
      */
     markerMoved(event) {
-      // Only marker changes that are a result of user interaction are treated here.
-      // With vue2-leaflet version 2.5.2 the event.originalEvent is not  an instance of
-      // window.PointerEvent anymore and use parent window.MouseEvent instead
-      if (event.originalEvent instanceof window.MouseEvent || event.originalEvent instanceof window.TouchEvent) {
+      const isTouchEvent = typeof window.TouchEvent === 'function' && event.originalEvent instanceof window.TouchEvent
+      if (event.originalEvent instanceof window.MouseEvent || isTouchEvent) {
         clearTimeout(this.markerMoveTimeoutId)
         this.markerMoveTimeoutId = setTimeout(() => {
           this.markerDragEnd(event)

@@ -4,7 +4,8 @@
       <v-col v-bind="inputColumns">
         <v-text-field class="place-input"
           v-focus="hasAutomaticFocus"
-          v-model="model.placeName"
+          :model-value="model.placeName"
+          @update:model-value="textChanged"
           clearable
           :variant="box ? 'filled' : 'underlined'"
           :density="box ? 'default' : 'compact'"
@@ -16,8 +17,7 @@
           :label="placeInputLabel"
           @click="setFocus(true)"
           @focus="inputFocused($event)"
-          @keyup="changed($event)"
-          @click:clear="() => placeCleared(index)">
+          @keyup="changed($event)">
           <template #append v-if="appendBtn === 'map' || reserveAppendBtn">
             <v-btn icon size="small" variant="text" class="append-input-btn" :class="{'reserved-space': appendBtn !== 'map'}" :title="$t('placeInput.clickOnTheMapBtnToPickAPlace')"
               @click="pickPlaceClick($event)"
