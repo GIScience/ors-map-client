@@ -5,7 +5,7 @@ export default {
     about: 'Über ORS',
     openrouteserviceAPI: 'Openrouteservice API',
     openrouteserviceForDisasters: 'ORS für Katastrophenmanagement',
-    askOpenrouteservice: 'Openrouteservice fragen',
+    askOpenrouteservice: 'Openrouteservice Forum',
     settingsTooltip: 'Klicken Sie hier, um Einstellungen und weitere Optionen anzupassen',
     shadedRoutingLink:'https://heigit.org/auf-schattigem-weg-ans-ziel-hitzemeidende-routing-anwendung-fur-viele-deutsche-stadte-verfugbar',
     shadedRouting: 'Über beschattetes Routing'
