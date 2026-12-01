@@ -55,7 +55,7 @@
 
 /* small class is for md and up resolutions. In small devices, we display bigger buttons to easy the interaction */
 .input-btn.small {
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .input-btn-group .v-btn__content {
@@ -99,6 +99,6 @@
   font-style: italic;
 }
 
-.place-input :deep(.v-field--variant-underlined) {
-  margin-top: 16px;
+.place-input-component:has(.v-field--variant-underlined) {
+  padding-top: 16px;
 }
