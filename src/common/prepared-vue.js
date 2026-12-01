@@ -2,7 +2,6 @@ import wrapperTag from '@/fragments/wrapper/wrapper-tag'
 import clickOutside from '@/directives/click-outside'
 import smartTooltip from '@/directives/smart-tooltip'
 import globalMixins from '@/common/global-mixins'
-import AppVMenu from '@/fragments/v-menu/VMenu'
 import topBorder from '@/directives/top-border'
 import title from '@/directives/title'
 import focus from '@/directives/focus'
@@ -49,7 +48,6 @@ const prepareApp = (app, options = {}) => {
 
   // add global custom components
   app.component('box', box)
-  app.component('app-v-menu', AppVMenu)
   app.component('wrapper-tag', wrapperTag)
 
   return app

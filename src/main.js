@@ -4,7 +4,6 @@ import 'leaflet'
 import 'vuetify/styles'
 import AppLoader from '@/app-loader'
 import AppRootComponent from '@/App.vue'
-import {EventBus} from '@/common/event-bus'
 
 
 const main = {
@@ -17,7 +16,6 @@ let appLoader = new AppLoader()
 appLoader.loadApp(AppRootComponent, '#app').then(async vueInstance => {
   main.vueInstance = vueInstance
   await main.vueInstance.appHooks.loadRegisteredHooks()
-  EventBus.$emit('appLoaded')
   main.vueInstance.appHooks.run('appLoaded', main.vueInstance)
 })
 

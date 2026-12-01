@@ -214,8 +214,7 @@ class AppLoader {
       this.debounceTimeoutId = setTimeout(async () => {
         await Promise.all([
           this.fetchApiInitialData(),
-          AppLoader.checkAndSetEmbedState(),
-          store.dispatch('fetchMainMenu')
+          AppLoader.checkAndSetEmbedState()
         ])
         resolve()
       }, 500)

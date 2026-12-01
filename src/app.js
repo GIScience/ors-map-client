@@ -2,7 +2,6 @@ import Sidebar from '@/fragments/sidebar/Sidebar'
 import Toaster from '@/fragments/toaster/Toaster'
 import Confirm from '@/fragments/dialogs/confirm/Confirm'
 import Info from '@/fragments/dialogs/info/Info'
-import MainMenu from '@/common/main-menu'
 import utils from '@/support/utils'
 import {EventBus} from '@/common/event-bus'
 
@@ -30,10 +29,5 @@ export default {
     })
     const favIcon = document.getElementById('favIcon')
     favIcon.href = utils.getImgSrc('favIcon')
-  },
-  mounted() {
-    EventBus.$on('appLoaded', () => {
-      MainMenu.adjustMenu()
-    })
   },
 }

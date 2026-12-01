@@ -8,17 +8,6 @@ import {EventBus} from '@/common/event-bus'
 
 
 export default {
-  data () {
-    return {
-      clipped: false,
-      drawer: true,
-      right: false,
-      fixed: false,
-      menuItems: [],
-      subMenuOpen: [],
-      activeTab: '0'
-    }
-  },
   computed: {
     isSideBarOpen: {
       get () {
@@ -50,16 +39,7 @@ export default {
       return configVal
     }
   },
-  watch: {
-    '$store.getters.mainMenu': {
-      handler: function () {
-        this.menuItems = this.$store.getters.mainMenu
-      },
-      deep: true
-    }
-  },
   created () {
-    this.menuItems = this.$store.getters.mainMenu
     /**
      * Set sidebar open status
      */

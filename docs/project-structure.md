@@ -36,8 +36,7 @@ The app load cycle follows these steps:
 Data flow, state and requests to services, in a simplified view, happens as follows:
 
 - The app is loaded
-  1. the API data are fetched from ORS website service and if `appConfig.appMenu.useORSMenu` is **true**, the menu items
-     are loaded in `src/main.js` using `src/app-loader.js`.
+  1. the API data are loaded in `src/main.js` using `src/app-loader.js`.
   2. the app `mode` is defined based on the matching URL in the `maps.route.js`
   3. the `maps` page, uses the app mode utility to define the app state using the current `mode`.
      This utility will also populate the values of the `ors-map-filters` based on the URL and build the `AppRouteData`
@@ -110,15 +109,3 @@ defined in the main vue instance app:
 
 - `maps` - the page where the user can search places, routes and create isochrones.
 
-## Menu
-
-The menu displayed in the header and in the sidebar (low resolution and mobile devices) is loaded from the ORS website
-back-end and adjusted to be shown according the resolution.
-
-The menu items are fetched on the app load (`src/app-loader.js`).
-It dispatches the store `fetchMainMenu` and `@/common/main-menu.js` retrieves the menu that uses
-`@/support/menu-manager.js` and `@/support/model-service.js`.
-Once the items from the back-end are loaded, `MenuManager` adds or removes custom items and defines icons for sidebar
-items.
-The items displayed on the menu can be changed by running custom code on the `loadMenuItems` and/or the
-`modifyMenu` hooks. Check the `/src/config-example/hooks-example.js` to see more details.

@@ -28,7 +28,6 @@ describe('<App />', () => {
   it('should toggle progress bar correctly', () => {
     cy.get('@eventBusRegisterSpy').should('have.been.calledWith', 'showLoading')
     cy.get('@eventBusRegisterSpy').should('have.been.calledWith', 'titleChanged')
-    cy.get('@eventBusRegisterSpy').should('have.been.calledWith', 'appLoaded')
     cy.get('@eventBusEmitSpy').should('have.been.calledWith', 'titleChanged')
 
     // check progress bar hidden after initial page load and set loading true

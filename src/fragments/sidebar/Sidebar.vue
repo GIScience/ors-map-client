@@ -30,19 +30,6 @@
       <div class="sidebar-content" :style="{height: sidebarContentHeightFormula}">
         <div class="sidebar-content-form" :style="{'padding-bottom': $store.getters.footerHeight + 'px'}">
           <map-form v-if="$store.getters.mapReady" class="map-search"></map-form>
-          <v-expansion-panel :value="null" v-if="!$highResolution">
-            <v-expansion-panel-content style="background: transparent;">
-              <div slot="header">Menu</div>
-              <v-list>
-                <v-divider></v-divider>
-                <v-list dense>
-                  <template v-for='(item, index) in menuItems'>
-                    <app-v-menu :item="item" :showIcon="true" :key="index"></app-v-menu>
-                  </template>
-                </v-list>
-              </v-list>
-            </v-expansion-panel-content>
-          </v-expansion-panel>
         </div>
         <app-footer></app-footer>
       </div>

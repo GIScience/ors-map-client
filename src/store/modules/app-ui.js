@@ -1,11 +1,8 @@
-import MainMenu from '@/common/main-menu'
-
 const state = {
   leftSideBarOpen: false,
   leftSideBarPinned: false,
   pickPlaceIndex: null,
   pickPlaceId: null,
-  mainMenu: [],
   footerHeight: 89,
   sidebarFullWidth: 400,
   sidebarShrunkWidth: 290,
@@ -19,9 +16,6 @@ const getters = {
   },
   leftSideBarPinned: state => {
     return state.leftSideBarPinned
-  },
-  mainMenu: state => {
-    return state.mainMenu
   },
   footerHeight: state => {
     return state.footerHeight
@@ -67,31 +61,13 @@ const mutations = {
   pickPlaceId: (state, id) => {
     state.pickPlaceId = id
   },
-  mainMenu: (state, items) => {
-    state.mainMenu = items
-  },
   pointerTriggeredAction: (state, value) => {
     return state.pointerTriggeredAction = value
-  }
-}
-
-const actions = {
-  fetchMainMenu ({ getters, commit }) {
-    return new Promise((resolve) => {
-      if (getters.mainMenu.length > 0) {
-        resolve(getters.mainMenu)
-      }
-      MainMenu.loadItems().then((items) => {
-        commit('mainMenu', items)
-        resolve(items)
-      })
-    })
   }
 }
 
 export default {
   state,
   getters,
-  mutations,
-  actions
+  mutations
 }

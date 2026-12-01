@@ -127,46 +127,12 @@ class PluginExample {
     // so that it will update the map view
   }
 
-  loadMenuItems() {
-    // This hook is called if appConfig.appMenu.useORSMenu is not true
-    // A promise is expected to be returned.
-    return new Promise((resolve, reject) => {
-      let items = []; // `items` is expected to contain an array of menu items
-      resolve(items);
-    });
-  }
-
   placeSelected(hookData) {
     // hookData has the following structure {index: Number, place: Place, single: Boolean}
     // A promise is expected to be returned.
     return new Promise((resolve, reject) => {
       resolve(true); // if rejected the place selection will be stopped
     });
-  }
-
-  // If the app is set not to use load and use ORS menu
-  // then add two menu items mock p to show that menu  is working
-  modifyMenu(menu) {
-    // If in app settings is set not  to load/use ORS menu items, then
-    // two items will be added to the menu as a sample. It is just to
-    // demonstrate that the menu is working. You can remove the code
-    // below if you want an empty menu or customize the item of the menu.
-    if (!appConfig.appMenu.useORSMenu) {
-      menu.push({
-        href: "https://domain.tld/path",
-        title: "Menu item 1",
-        target: "_blank",
-        icon: "library_books",
-        requiresBeAuthenticated: false,
-        showIcon: true,
-      });
-      menu.push({
-        href: "https://domain.tld/path2",
-        title: "Menu item 2",
-        target: "_blank",
-        icon: "Links",
-      });
-    }
   }
 
   // The hooks below are just for demonstration about what
