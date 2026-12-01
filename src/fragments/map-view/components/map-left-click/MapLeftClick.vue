@@ -15,11 +15,16 @@
         {{$t('global.units.lng')}}, {{$t('global.units.lat')}}:
         {{placeInfo.latLng.lng.toFixed(6)}}, {{placeInfo.latLng.lat.toFixed(6)}} <br/>
         <div v-if="placeInfo.customHtml" v-html="placeInfo.customHtml"></div>
-        <v-btn variant="text" icon v-if="!placeInfo.hideDirectionsTo"
-          v-smart-tooltip="{show: true, text: $t('mapLeftClick.directionsToClickedPoint'), position: $lowResolution? 'top' : 'left', dark: true, saveClose: true, name: 'directionsToClickedPoint'}"
-          @click="directionsToPoint(placeInfo)"><v-icon
-          :title="$t('mapLeftClick.directionsToClickedPoint')" color="dark" >directions</v-icon>
-        </v-btn>
+        <div v-if="!placeInfo.hideDirectionsTo" class="directions-btns">
+          <v-btn variant="text" size="small" class="directions-btn" prepend-icon="my_location"
+            :title="$t('mapLeftClick.directionsFromHere')" @click="directionsFromPoint(placeInfo)">
+            {{ $t('mapLeftClick.directionsFromHere') }}
+          </v-btn>
+          <v-btn variant="text" size="small" class="directions-btn" prepend-icon="place"
+            :title="$t('mapLeftClick.directionsToHere')" @click="directionsToPoint(placeInfo)">
+            {{ $t('mapLeftClick.directionsToHere') }}
+          </v-btn>
+        </div>
 <!--        <v-btn :title="$t('mapLeftClick.copyLnglat')" flat small icon  @click="copyLngLat()" > <v-icon>content_copy</v-icon> </v-btn>-->
 <!--        <v-btn :title="$t('mapLeftClick.copyLatlng')" flat small color="primary" icon class="copy-inverted" @click="copyLatLng()" > <v-icon>content_copy</v-icon> </v-btn>-->
       </template>

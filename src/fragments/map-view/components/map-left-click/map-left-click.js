@@ -2,6 +2,7 @@
  * Render and deals with left click events
  * @emits closed
  * @emits showLoading [via EventBus] (when resolving place info)
+ * @emits directionsFromPoint
  * @emits directionsToPoint
  * @listens mapRightClicked
  * @listens mapLeftClicked (to close the right click pop up)
@@ -160,15 +161,33 @@ export default {
       return result
     },
     /**
-     * Build a place and emits an event to set the
-     * app in directions mode to the clicked place
+     * Use the clicked place as the route start
+     * @param {*} placeInfo
+     * @emits directionsFromPoint
+     */
+    directionsFromPoint (placeInfo) {
+      this.emitDirectionsEvent('directionsFromPoint', placeInfo)
+    },
+    /**
+     * Use the clicked place as the route destination
      * @param {*} placeInfo
      * @emits directionsToPoint
      */
     directionsToPoint (placeInfo) {
+      this.emitDirectionsEvent('directionsToPoint', placeInfo)
+    },
+    /**
+     * Build and resolve a place out of the clicked point,
+     * close the pop-up and emit the given directions event
+     * @param {String} eventName
+     * @param {*} placeInfo
+     */
+    emitDirectionsEvent (eventName, placeInfo) {
       const place = new Place(placeInfo.latLng.lng, placeInfo.latLng.lat)
+      this.showLeftClickPopup = false
+      this.closePlaceInfo()
       place.resolve().then(() => {
-        this.$emit('directionsToPoint', {place})
+        this.$emit(eventName, {place, latLng: placeInfo.latLng})
       })
     }
   },

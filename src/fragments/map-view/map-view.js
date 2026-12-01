@@ -1219,6 +1219,15 @@ export default {
     },
 
     /**
+     * Emit the event that will set the place
+     * contained in the data object as the route start
+     * @param {*} data
+     * @emits directionsFromPoint
+     */
+    directionsFromPoint(data) {
+      this.$emit('directionsFromPoint', data)
+    },
+    /**
      * Emit the event that will trigger the Set the
      * directions to place contained in the data object
      * @param {*} data

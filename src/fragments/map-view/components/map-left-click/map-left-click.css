@@ -7,3 +7,13 @@
 .right-click-btn {
   text-transform: none !important;
 }
+
+.directions-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.directions-btn {
+  text-transform: none !important;
+}

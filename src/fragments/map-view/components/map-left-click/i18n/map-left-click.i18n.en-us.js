@@ -5,7 +5,8 @@ export default {
     polygonArea: 'Polygon area',
     copyLnglat: 'Copy lng, lat',
     copyLatlng: 'Copy lat, lng',
-    directionsToClickedPoint: 'Directions to clicked place',
+    directionsFromHere: 'Directions from here',
+    directionsToHere: 'Directions to here',
     lnglatCopied: 'Longitude and latitude copied',
     latlngCopied: 'Latitude and longitude copied'
   }

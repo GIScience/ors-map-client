@@ -309,14 +309,6 @@ export default {
      * @param {*} data
      */
     directionsFromPoint(data) {
-      // If there is already a place selected and
-      // directions from a selected point is triggered
-      // then we consider that the existing point is
-      // the destination, and then goes to position 1
-      let filledPlaces = this.getFilledPlaces()
-      if (filledPlaces.length === 1) {
-        this.places[1] = filledPlaces[0]
-      }
       this.places[0] = data.place || new Place(data.latLng.lng, data.latLng.lat, '', {resolve: true})
       const context = this
       this.resolvePlace(this.places[0]).then(() => {
