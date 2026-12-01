@@ -234,7 +234,8 @@ export default {
      * Determines if the delete button is available for the current place input
      */
     deleteAvailable () {
-      return this.index !== 0
+      const isDestinationOfTwoInputs = this.isLast && this.index === 1
+      return this.index !== 0 && !isDestinationOfTwoInputs
     },
     // Switch the coordinates position ([lat, long] -> [long, lat] and [long, lat] -> [lat, long])
     switchCoordsAvailable () {
@@ -245,7 +246,7 @@ export default {
      * Determines if the place input floating menu button is available for the current place input
      */
     placeMenuAvailable () {
-      return this.$lowResolution && !this.single && (this.index > 0 || this.switchCoordsAvailable)
+      return this.$lowResolution && !this.single && (this.deleteAvailable || this.switchCoordsAvailable)
     },
     /**
      * Determines if the place input directions menu button is available for the current place input
