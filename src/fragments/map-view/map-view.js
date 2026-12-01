@@ -221,6 +221,21 @@ export default {
       return this.$store.getters.pickPlaceIndex !== null
     },
     /**
+     * State classes of the map container.
+     * vue-leaflet's LMap copies its attrs only once on setup,
+     * so changes are applied by the mapViewClasses watcher
+     * @returns {Object}
+     */
+    mapViewClasses() {
+      return {
+        'low-resolution': this.$lowResolution,
+        'extra-low-resolution': this.$xlResolution,
+        'embedded': this.$store.getters.embed,
+        'click-to-pick': this.clickToPickActive,
+        'hide-controls': !this.showControls
+      }
+    },
+    /**
      * Returns the non embedded mode URL.
      * When in embedded mode, a 'view on ors' btn is displayed and
      * the target url of this btn is the not embedded versions
@@ -574,6 +589,13 @@ export default {
     }
   },
   watch: {
+    /**
+     * Keep the map container classes in sync,
+     * as LMap does not update its root element attrs
+     */
+    mapViewClasses() {
+      this.applyMapViewClasses()
+    },
     /**
      * Every time the response data changes
      * the map builder is reset and the
@@ -1542,7 +1564,18 @@ export default {
      */
     leafletMapReady(map) {
       this.map = markRaw(map)
+      this.applyMapViewClasses()
       this.resolveLeafletMapReady(this.map)
+    },
+    /**
+     * Apply the state classes to the map container element
+     */
+    applyMapViewClasses() {
+      const container = this.$refs.map?.$el
+      if (!container?.classList) return
+      for (const [className, active] of Object.entries(this.mapViewClasses)) {
+        container.classList.toggle(className, !!active)
+      }
     },
     /**
      * Set the drawing tool. Avoid multiple calls by debouncing

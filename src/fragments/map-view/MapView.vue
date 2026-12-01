@@ -4,13 +4,7 @@
       :id="constants.mapViewElementId"
       ref="map"
       class="map-view"
-      :class="{
-        'low-resolution': $lowResolution,
-        'extra-low-resolution': $xlResolution,
-        'embedded': $store.getters.embed,
-        'click-to-pick': clickToPickActive,
-        'hide-controls': !showControls
-        }"
+      :class="mapViewClasses"
       @click.right="mapRightClick"
       @zoomend="zoomed"
       @baselayerchange="baseLayerChanged"
