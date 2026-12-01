@@ -27,7 +27,6 @@
                     :directions-button-tooltip="$store.getters.isSidebarVisible && active"
                     directions-button-tooltip-position="right"
                     :pick-place-supported="places.length > 1"
-                    :support-search="places.length === 1"
                     :box="places.length === 1"
                     :index="index"
                     :autofocus="autofocusEnabled(index)"

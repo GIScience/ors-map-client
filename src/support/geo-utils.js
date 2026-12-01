@@ -69,10 +69,9 @@ const geoUtils = {
    * Build the markers based in an array of coordinates
    * @param {Array} places - coordinates of the marker
    * @param {Boolean} isRoute - default true
-   * @param {Place|null} highlightedPlace - place to have a corresponding marker highlighted (red)
    * @returns {Array} of markers
    */
-  buildMarkers: (places, isRoute = false, highlightedPlace = null) => {
+  buildMarkers: (places, isRoute = false) => {
     const markers = []
     if (!places || places.length === 0) {
       return []
@@ -83,11 +82,7 @@ const geoUtils = {
         const lastIndexKey = places.length - 1
         let coloredMarkerName = geoUtils.getMarkerColor(key, lastIndexKey, isRoute)
 
-        if (highlightedPlace) {
-          if (place.equals(highlightedPlace)) {
-            coloredMarkerName = 'red'
-          }
-        } else if (Number(key) === 0 && !isRoute || places.length === 1) {
+        if (Number(key) === 0 && !isRoute || places.length === 1) {
           coloredMarkerName = 'red'
         }
 

@@ -1,5 +1,4 @@
-import SimplePlaceSearch from '@/fragments/forms/simple-place-search/SimplePlaceSearch'
-import PlacesCarousel from '@/fragments/places-carousel/PlacesCarousel'
+import RouteMenuButton from '@/fragments/route-menu-button/RouteMenuButton'
 import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import Settings from '@/fragments/forms/settings/Settings.vue'
 import Altitude from '@/fragments/charts/altitude/Altitude'
@@ -17,38 +16,29 @@ import {EventBus} from '@/common/event-bus'
 
 export default {
   data: () => ({
-    minimumMapViewHeight: 100,
     mapViewGuid: null,
     myLocation: false,
     isAltitudeModalOpen: false,
     isSettingsOpen: false,
     isAboutOpen: false,
-    simpleMapSearchHeight: 65,
     defaultZoom: appConfig.initialZoomLevel,
     mapViewData: new MapViewData(),
-    bottomNavActive: false,
-    bottomNavHeight: 310,
-    mapHeightOffset: 60,
-    activePlaceIndex: 0,
     viewHeight: null,
     touchmoveDebounceTimeoutId: null,
-    searchBtnAvailable: false,
     firstLoad: true,
-    refreshingSearch: false,
     localAvoidPolygons: [],
     previousMapViewDataTimeStamp: null
   }),
   components: {
     MapView,
-    SimplePlaceSearch,
+    RouteMenuButton,
     Altitude,
     About,
-    Settings,
-    PlacesCarousel,
+    Settings
   },
   computed: {
     showMapViewClickPopups () {
-      let show = ((!this.$store.getters.isSidebarVisible || this.$mdAndUpResolution) || (this.$mdAndUpResolution && this.$store.getters.leftSideBarPinned)) && !this.showBottomNav
+      let show = ((!this.$store.getters.isSidebarVisible || this.$mdAndUpResolution) || (this.$mdAndUpResolution && this.$store.getters.leftSideBarPinned))
       return show
     },
     /**
@@ -80,11 +70,11 @@ export default {
       return this.localAvoidPolygons
     },
     /**
-     * Determines if the simple search component is visible
+     * Determines if the route menu button (shown instead of the collapsed sidebar) is visible
      * based on the embed mode value, the mapReady state and the sidebar visibility state
      * @returns {Boolean} isVisible
      */
-    simpleSearchIsVisible () {
+    routeMenuButtonIsVisible () {
       let isVisible = !this.$store.getters.embed && this.$store.getters.mapReady && !this.$store.getters.isSidebarVisible
       return isVisible
     },
@@ -110,50 +100,12 @@ export default {
       }
     },
     /**
-     * Determines the map view height based on the view height,
-     * the bottom nav visibility and the map height offset
-     * @returns {Number} height
-     */
-    mapHeight () {
-      let height = this.viewHeight
-      if (this.showBottomNav) {
-        height = (this.viewHeight - this.bottomNavHeight + this.mapHeightOffset)
-      }
-      return height
-    },
-    /**
      * Returns the zoom level tha must be used based on
      * the app route options and the default zoom level
      * @returns {Number} zoom
      */
     zoom () {
-      const zoom = this.$store.getters.appRouteData.options.zoom || this.defaultZoom
-      return zoom
-    },
-    /**
-     * Determines if the bottom nav must be visible based on
-     * the availability of the bottom nav
-     * @returns {Boolean}
-     */
-    showBottomNav () {
-      return this.bottomNavActive && appConfig.supportsSearchBottomCarousel
-    },
-    /**
-     * Returns the bottom nav element top position value
-     * based on the view height and the bottom nav height
-     * @returns {Number}
-     */
-    bottomNavTop () {
-      return this.viewHeight - this.bottomNavHeight
-    },
-    /**
-     * Determines if the refresh search should be visible
-     * based on the app mode and if the search btn is available
-     * @returns {Boolean} available
-     */
-    refreshSearchAvailable () {
-      const available = this.$store.getters.mode === constants.modes.search && this.searchBtnAvailable
-      return available
+      return this.$store.getters.appRouteData.options.zoom || this.defaultZoom
     },
     /**
      * Determines if the bounds of the map
@@ -226,18 +178,12 @@ export default {
       }
     },
     /**
-     * Stores the new zoom value and set the
-     * searchBtnAvailable flag as true, since
-     * once the map has been moved, the user may want to
-     * refresh the search to get features within the
-     * visible map view
+     * Stores the new zoom value
      * @param {Object} data { zoom: Object, map: Object, context: Object}
      */
     zoomChanged (data) {
       this.$root.appHooks.run('zoomChanged', data)
       this.storeZoomValue(data.zoom)
-      // Set searchBtnAvailable as true if in search mode
-      this.searchBtnAvailable = this.$store.getters.mode === constants.modes.search
 
       if (this.$route.name === 'MapLocation') {
         const appMode = new AppMode(constants.modes.place)
@@ -252,26 +198,6 @@ export default {
       }
     },
     /**
-     * Set the refreshing search flag as true,
-     * the searchBtnAvailable flag as false
-     * and emits the refreshSearch event
-     * @emits refreshSearch via EventBus
-     */
-    refreshSearch () {
-      // the refresh search event will
-      // trigger a flow that will make other
-      // components to redo the search
-      // and update the data. During this cycle
-      // we need a flag that tells us we are on
-      // this state so that the computed fitMapBounds
-      // can avoid returning the `fitMapBounds` as true
-      // what should not happen in the case that
-      // the map bounds have been already defined by the user
-      this.refreshingSearch = true
-      this.searchBtnAvailable = false
-      EventBus.$emit('refreshSearch')
-    },
-    /**
      * Get current map place center
      * @returns {Array} okf Places
      */
@@ -284,8 +210,7 @@ export default {
       return places
     },
     /**
-     * Defines if the searchBtnAvailable based on
-     * how much the map has been moved
+     * Keep the url in sync with the map position when there is no place
      * @param {Object} data
      */
     mapCenterMoved (data) {
@@ -299,12 +224,6 @@ export default {
         if (route.params && Object.keys(route.params).length > 0) { // params contains data and placeName? props
           this.$router.push(route)
         }
-      }
-
-      // Only enables the refresh search btn
-      // if the map has been moved more than 500 meters
-      if (data.distance > 500) {
-        this.searchBtnAvailable = true
       }
     },
     /**
@@ -343,21 +262,6 @@ export default {
       }, 100)
     },
     /**
-     * Deal with the marker click event
-     * by opening the bottom nav, setting the active place
-     * and running the setViewHeight
-     * @param {*} place
-     */
-    markerClicked (place) {
-      // At least 100px height must be available for the map view
-      if ((window.innerHeight > this.bottomNavHeight + this.minimumMapViewHeight) && this.$store.getters.mode === constants.modes.search) {
-        const index = place.findIndex(this.mapViewData.places)
-        this.activePlaceIndex = index
-        this.bottomNavActive = true
-        this.setViewHeight()
-      }
-    },
-    /**
      * Remove place
      * @param {*} data
      */
@@ -365,27 +269,10 @@ export default {
       EventBus.$emit('removePlace', data)
     },
     /**
-     * Close bottom nav component
-     */
-    closedBottomNav () {
-      this.bottomNavActive = false
-      this.setViewHeight()
-    },
-    /**
-     * Handle place index selected and emits event via EventBus
-     * @param {*} index
-     * @emits placeFocusChanged [via EventBus]
-     */
-    placeIndexSelectedInBottomNav (index) {
-      EventBus.$emit('placeFocusChanged', this.mapViewData.places[index])
-    },
-    /**
      * Set the map view data object and emit an event to redraw the map
      * @param {MapViewData} mapViewData
      */
     setMapDataAndUpdateMapView (mapViewData) {
-      this.searchBtnAvailable = false
-
       // If the previous state of mapViewData
       // already had places, then it is changing
       // from to a new set of data and is not
@@ -401,26 +288,6 @@ export default {
       // when it changes. So, by changing it here
       // the map component is refreshed
       this.mapViewData = mapViewData
-
-      // Once the mapViewData is changed, the
-      // possible refreshing search event
-      // cycle is concluded
-      this.refreshingSearch = false
-    },
-
-    /**
-     * Set the view height and the bottom nav status
-     */
-    setViewHeightAndBottomNav () {
-      // Make sure that bottom nav is closed if the app is not in search mode
-      // At list 100px must available for the map view
-      if (this.$store.getters.mode === constants.modes.search && window.innerHeight > this.bottomNavHeight + 100) {
-        this.bottomNavActive = true
-        this.activePlaceIndex = this.activePlaceIndex || 0
-        this.setViewHeight()
-      } else {
-        this.closedBottomNav()
-      }
     },
 
     /**
@@ -509,7 +376,6 @@ export default {
         this.mapViewData.places = [data.place]
         EventBus.$emit('directionsToPoint', data)
       }, 100)
-      this.bottomNavActive = false
     },
 
     /**
@@ -522,24 +388,6 @@ export default {
       if (data.pickPlaceIndex !== null) {
         EventBus.$emit('setInputPlace', data)
       }
-    },
-    /**
-     * Navigate the app to the single place mode
-     * @param {Place} place
-     */
-    gotToPlace (place) {
-      this.$store.commit('mode', constants.modes.place)
-      const appMode = new AppMode(this.$store.getters.mode)
-
-      // Define new app route
-      const route = appMode.getRoute([place])
-      route.query = {
-        ...this.$route.query
-      }
-      this.$store.commit('cleanMap', this.$store.getters.appRouteData.places.length === 0)
-      this.$router.push(route)
-      this.$store.commit('setLeftSideBarIsOpen', true)
-      this.bottomNavActive = false
     },
     /**
      * When an `add isochrones center` option is hit,
@@ -678,7 +526,6 @@ export default {
     EventBus.$on('mapViewDataChanged', function (mapViewData) {
       context.$root.appHooks.run('mapViewDataChanged', mapViewData)
       context.setMapDataAndUpdateMapView(mapViewData)
-      context.setViewHeightAndBottomNav()
     })
 
     // Set the modal open flags to true when

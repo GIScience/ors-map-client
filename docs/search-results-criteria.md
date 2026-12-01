@@ -2,20 +2,15 @@
 
 ## Understand the case and need
 
-The ORS maps client has search suggestion and search results.
-While the suggestion recommend results based on the text inputted, the search results show "all" the results with a
-maximum of 100 items.
-For consistency, items shown as suggestions should be among the results when the user decides to see "all" items,
-by hitting `Enter` or by clicking on the search button.
+The ORS maps client shows search suggestions while the user types in a place input.
 As the results of the `autocomplete` ORS service brings different results, in some cases, when compared to the ORS
-`geocode/search`, we are using `geocode/search` for both cases.
+`geocode/search`, we are using `geocode/search` for the suggestions.
 
 In the tests we conducted we noticed that in many cases `geocode/search` does not bring the items in the `venue` layer
 (that represents POIs or "things" people search for, like a café, a bakery or a school) among the first items.
 It seems this happens because in many cases other layers are prioritized and when we have only 10 slots
 (in the case of search suggestion), they just don't appear in many cases.
-The `autocomplete` does bring them in many cases, but let's remember that we want to keep the consistence,
-that is why we are using the same endpoint/service for both (`geocode/search`).
+The `autocomplete` does bring them in many cases, but its results differ from `geocode/search`.
 
 ## The perfect match for everyone
 

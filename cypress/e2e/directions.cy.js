@@ -10,7 +10,7 @@ describe('Directions component', () => {
       cy.get('.sidebar')
 
       // shows the map view correctly
-      cy.get('.simple-place-search').should('not.exist')
+      cy.get('.route-menu-button').should('not.exist')
       cy.get('.view-on-ors').should('not.exist')
       cy.get('.v-snackbar__content')
       cy.get('.ors-toolbar').should('not.be.visible')

@@ -18,12 +18,6 @@
           @focus="inputFocused($event)"
           @keyup="changed($event)"
           @click:clear="() => placeCleared(index)">
-          <template v-slot:append v-if="searchAvailable">
-            <v-btn v-if="appendBtn === 'search'" icon small flat class="append-input-btn search" :title="$t('placeInput.clickToSearchAndShowResultsOnTheMap')"
-              @click="sendToSearchMode()">
-              <v-icon left>search</v-icon>
-            </v-btn>
-          </template>
           <template #append v-if="appendBtn === 'map'">
             <v-btn icon size="small" variant="text" class="append-input-btn" :title="$t('placeInput.clickOnTheMapBtnToPickAPlace')"
               @click="pickPlaceClick($event)"

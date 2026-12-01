@@ -26,15 +26,13 @@
 
       <map-view-markers :mode="mode" :markers="markers"
         @markerMoved="markerMoved"
-        @markerClicked="markerClicked"
         @removePlace="removePlace">
       </map-view-markers>
 
        <map-view-markers
         :mode="mode"
         :markers="pois"
-        is-poi
-        @markerClicked="markerClicked">
+        is-poi>
       </map-view-markers>
 
       <!--render polygons -->

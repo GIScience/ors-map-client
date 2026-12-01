@@ -3,15 +3,3 @@
 .maps {
   position: relative;
 }
-
-.maps .places-nav {
-  z-index: 5;
-  padding-bottom: 5px !important;
-  position: absolute !important;
-}
-
-.maps .refresh-search-btn {
-  position: absolute;
-  min-width: 170px;
-  z-index: 5;
-}

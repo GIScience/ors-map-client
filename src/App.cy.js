@@ -21,7 +21,7 @@ describe('<App />', () => {
   it('renders the app component', () => {
     cy.get('.app-content')
     cy.get('#map-view')
-    cy.get('.simple-place-search')
+    cy.get('.route-menu-button')
     cy.get('.progress-linear').should('have.class', 'progress-linear-disabled')
   })
 

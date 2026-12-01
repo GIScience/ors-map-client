@@ -116,7 +116,7 @@ describe('<PlaceInput />', () => {
     cy.get('.place-suggestion').should('not.exist')
   })
 
-  it('switches to search mode on enter', () => {
+  it('shows the suggestions on enter', () => {
     mock_geocode()
     mock_reverse_geocode()
     new AppLoader().fetchApiInitialData()
@@ -130,9 +130,6 @@ describe('<PlaceInput />', () => {
     cy.get('input').type('heidelberg')
     cy.get('.place-suggestion').should('have.length.gt', 2)
     cy.get('input').type('{enter}')
-    cy.get('.place-suggestion').should('have.length', 0)
-
-    // TODO: test emits
-    // expect(wrapper.emitted().switchedToSearchMode).to.beTruthy()
+    cy.get('.place-suggestion').should('have.length.gt', 2)
   })
 })

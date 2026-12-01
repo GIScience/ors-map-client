@@ -15,7 +15,7 @@ describe('Ors map client', () => {
   it('has correct layout', () => {
     cy.get('.app-content')
     cy.get('#app')
-    cy.get('.simple-place-search')
+    cy.get('.route-menu-button')
     cy.get('#map-view')
     cy.get('.leaflet-control-layers')
     cy.get('.leaflet-control-zoom')
@@ -35,7 +35,7 @@ describe('Ors map client', () => {
     // wait for top menu to hide as menu button lies behind it
     cy.get('.ors-toolbar').should('be.hidden')
     cy.get('.sidebar').should('not.be.visible')
-    cy.get('.open-menu').click()
+    cy.get('.open-route-menu').click()
     cy.get('.sidebar').should('be.visible')
     cy.get('.places-and-directions-tab-form')
   })

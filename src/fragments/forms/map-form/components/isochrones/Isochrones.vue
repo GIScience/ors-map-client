@@ -13,7 +13,6 @@
                     <place-input :ref="'place'+index"
                       id-postfix="isochrones"
                       :support-directions="false"
-                      :support-search="false"
                       :box="places.length === 1"
                       :index="index"
                       :model="places[index]"

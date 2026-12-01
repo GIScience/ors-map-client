@@ -7,7 +7,7 @@ describe('embedded mode', () => {
     cy.get('.view-on-ors').should('be.visible')
 
     cy.get('.leaflet-control-layers-toggle').should('not.be.visible')
-    cy.get('.simple-place-search').should('not.exist')
+    cy.get('.route-menu-button').should('not.exist')
     cy.get('.leaflet-control-zoom').should('not.exist')
     cy.get('.leaflet-draw').should('not.exist')
     cy.get('#polyline-measure-control').should('not.exist')

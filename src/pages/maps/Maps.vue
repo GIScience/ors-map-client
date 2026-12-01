@@ -1,12 +1,6 @@
 <template>
   <div class="maps" :style="{height: viewHeight + 'px'}">
-    <simple-place-search :height="simpleMapSearchHeight" v-if="simpleSearchIsVisible"></simple-place-search>
-    <v-btn round v-if="refreshSearchAvailable"
-      :style="{top: mapHeight - 50 + 'px !important'}"
-      :title="$t('maps.updateSearchAfterZoomOrCenterChange')"
-      class="refresh-search-btn"
-      @click="refreshSearch()" > {{$t('maps.updateSearch')}}
-    </v-btn>
+    <route-menu-button v-if="routeMenuButtonIsVisible"></route-menu-button>
     <map-view
       ref="mapView"
       :initial-zoom="zoom"
@@ -14,7 +8,7 @@
       :map-view-data="mapViewData"
       :center="mapViewCenter"
       :show-popups="showMapViewClickPopups"
-      :height="mapHeight"
+      :height="viewHeight"
       :fit-bounds="fitMapBounds"
       :custom-tile-provider-url="$store.getters.mapSettings.customTileProviderUrl"
       :shrunk="$store.getters.leftSideBarOpen"
@@ -35,20 +29,8 @@
       @addAsIsochroneCenter="addAsIsochroneCenter"
       @removePlace="removePlace"
       @mapCenterChanged="mapCenterChanged"
-      @setInputPlace="setInputPlace"
-      @markerClicked="markerClicked">
+      @setInputPlace="setInputPlace">
     </map-view>
-
-    <v-bottom-nav v-if="showBottomNav && !$store.getters.embed" :style="{height: bottomNavHeight + 'px !important', top: bottomNavTop + 'px !important'}" class="places-nav" absolute color="white" >
-      <places-carousel
-        :active-index="activePlaceIndex"
-        :map-view-data="mapViewData"
-        @close="closedBottomNav"
-        @placeSelected="placeIndexSelectedInBottomNav"
-        @gotToPlace="gotToPlace"
-        @directionsToPoint="directionsToPoint">
-      </places-carousel>
-    </v-bottom-nav>
 
     <v-dialog v-model="isSettingsOpen" max-width="600" :persistent="true" attach="body">
       <box background="white" v-if="isSettingsOpen" class="settings-modal" resizable closable @closed="closeSettingsModal()">

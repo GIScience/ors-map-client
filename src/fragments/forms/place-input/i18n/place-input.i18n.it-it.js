@@ -23,10 +23,8 @@ export default {
     'unknownSearchPlaceError': 'Errore sconosciuto durante la ricerca',
     'approximateDistance': 'Distanza approssimata in una linea retta dal centro della mappar',
     'couldNotDetermineYourPreciseLocationUsingPreviousLocation': 'Non è stato possibile determinare la tua attuale posizione. Sarà usata la tua posizione precedente',
-    'pleaseTypeSomething': 'Inserisci qualcosa da cercare',
     'clickOnTheMapToSelectAPlace': 'Clicca sulla mappa per selezionare un luogo',
     'clickOnTheMapBtnToPickAPlace': 'Clicca su questo pulsante per scegliere un luogo sulla mappa',
     'goToDirectionsMode': 'Clicca sul pulsante direzioni per passare alla modalità itinerario',
-    'clickToSearchAndShowResultsOnTheMap': 'Clicca per cercare e mostrare i risultati sulla mappa'
   }
 }

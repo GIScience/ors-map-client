@@ -76,13 +76,6 @@ export default {
       return isDraggable
     },
 
-    /**
-     * Show the marker popup
-     */
-    showMarkerPopup () {
-      const show = this.mode !== constants.modes.search || appConfig.supportsSearchBottomCarousel !== true
-      return show
-    },
   },
   methods: {
     markerMoved (event) {
@@ -93,14 +86,7 @@ export default {
       let matchesClusteringRule = clustered === markerIsClustered
       return matchesClusteringRule
     },
-    markerClicked (index, marker, event) {
-      // Only prevent the default click, that shows the
-      // place name if the app is not in the search mode
-      if (this.mode === constants.modes.search && appConfig.supportsSearchBottomCarousel === true) {
-        event.originalEvent.preventDefault()
-        event.originalEvent.stopPropagation()
-      }
-      this.$emit('markerClicked', marker.place)
+    markerClicked (index, marker) {
       let markerPopupContainerRef = this.$refs[`markerPopupContainer${index}`]
       markerPopupContainerRef = Array.isArray(markerPopupContainerRef) ? markerPopupContainerRef[0] : markerPopupContainerRef
       this.$root.appHooks.run('beforeOpenMarkerPopup', {markerPopupContainerRef, marker})

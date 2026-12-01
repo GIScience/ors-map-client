@@ -520,9 +520,7 @@ export default {
      * and calculating the directions or seeing a single place state
      */
     updateMapViewAndData() {
-      // This method does not deal with search mode, because when in search mode
-      // th SimplePlaceSearch component will catch this case and list the results
-      if (this.$store.getters.mode !== constants.modes.search && this.places.length > 0) {
+      if (this.places.length > 0) {
         // A single place (e.g. from an old `/place/...` link)
         // becomes the destination of a new route
         if (this.places.length === 1) {
@@ -787,11 +785,6 @@ export default {
      * url synchronized with the current map status
      */
     updateAppRoute() {
-      // It the app is tin the search mode but the only place name is
-      // empty then switch to the default `place` mode
-      if (this.$store.getters.mode === constants.modes.search && this.places[0].placeName === '') {
-        this.setViewMode(constants.modes.directions)
-      }
       // Without any filled place there is no route to show,
       // so go back to the plain map instead of an empty directions url
       if (this.$store.getters.mode === constants.modes.directions && this.getFilledPlaces().length === 0) {

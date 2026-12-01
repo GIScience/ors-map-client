@@ -7,7 +7,6 @@ import appConfig from '@/config/app-config'
 const rootPath = RoutesResolver.homeUrl()
 const placePath = RoutesResolver.place()
 const directionsPath = RoutesResolver.directions()
-const searchPath = RoutesResolver.search()
 const isochronesPath = RoutesResolver.isochronesPath()
 const embedParameters = '/:embed?/:locale?'
 
@@ -70,14 +69,6 @@ const mapRoutes = [
     component: Maps,
     beforeEnter: () => {
       store.commit('mode', constants.modes.directions)
-    }
-  },
-  {
-    path: `${searchPath}:term/@:center/z/:zoom${embedParameters}`,
-    name: 'MapSearch',
-    component: Maps,
-    beforeEnter: (to, from, next) => {
-      store.commit('mode', constants.modes.search)
     }
   },
   {

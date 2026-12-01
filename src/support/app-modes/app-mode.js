@@ -8,7 +8,6 @@ import lodash from 'lodash'
 
 // Modes
 import directionsMode from './strategies/directions-mode'
-import searchMode from './strategies/search-mode'
 import placeMode from './strategies/place-mode'
 import isochronesMode from './strategies/isochrones-mode'
 import constants from '@/resources/constants'
@@ -25,7 +24,7 @@ class AppMode {
    */
   constructor (modeTo) {
     this.modeTo = modeTo
-    const modes = { directionsMode, placeMode, searchMode, isochronesMode }
+    const modes = { directionsMode, placeMode, isochronesMode }
 
     const mode = `${this.modeTo}Mode`
     this.targetMode = new modes[mode]()

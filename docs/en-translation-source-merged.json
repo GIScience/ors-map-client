@@ -112,8 +112,6 @@
     "settings": "Settings",
     "toggleAccessibleMode": "Toggle accessible mode",
     "aboutTitle": "About ORS",
-    "updateSearch": "Search this area",
-    "updateSearchAfterZoomOrCenterChange": "Update search after zoom or center change",
     "pageNotFound": "Page not not found. Check if the URL is not malformed"
   },
   "about": {
@@ -325,11 +323,9 @@
     "unknownSearchPlaceError": "Unknown place search error",
     "approximateDistance": "Approximate distance in a straight line from current map center",
     "couldNotDetermineYourPreciseLocationUsingPreviousLocation": "It was not possible to determine your precise location. Your previous location will be used instead",
-    "pleaseTypeSomething": "Please type something to search",
     "clickOnTheMapToSelectAPlace": "Pick a place by clicking on a map location",
     "clickOnTheMapBtnToPickAPlace": "Click on this button to pick a place on the map for this input",
-    "goToDirectionsMode": "Click the directions button to switch to routing mode",
-    "clickToSearchAndShowResultsOnTheMap": "Click to search and show results on the map"
+    "goToDirectionsMode": "Click the directions button to switch to routing mode"
   },
   "profileSelector": {
     "activeProfile": "Active"
@@ -392,10 +388,9 @@
     "convertStopAfterRouteEndingToDestination": "Convert stop added at the end of the route to final destination",
     "useStopOptimization": "Optimize the route when a stop is created via drag-and-drop"
   },
-  "simplePlaceSearch": {
-    "noPlaceFound": "No place found with the imputed content",
-    "openSidebarToSeeRouteDetails": "Open the sidebar to see route details",
-    "unknownSearchPlaceError": "Unknown search place error"
+  "routeMenuButton": {
+    "planRoute": "Plan a route",
+    "openSidebarToSeeRouteDetails": "Open the sidebar to see route details"
   },
   "header": {
     "hideMenuBar": "Hide menu bar",
@@ -517,19 +512,6 @@
       "scroll": "Use ctrl + scroll to zoom the map",
       "scrollMac": "Use \u2318 + scroll to zoom the map"
     }
-  },
-  "placesCarousel": {
-    "layer": "Layer",
-    "lat": "Lat.",
-    "lon": "Lon.",
-    "notAvailable": "Not available",
-    "placeDetails": "Place details",
-    "next": "Next block",
-    "prev": "Previous block",
-    "directionsTo": "Directions to",
-    "distance": "Distance",
-    "distanceFromLocationMarkedOnTheMap": "Approximate distance from location marked on the map",
-    "selectPlace": "Select"
   },
   "floatingTopMenu": {
     "openSettings": "Settings",

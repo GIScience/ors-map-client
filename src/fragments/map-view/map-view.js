@@ -7,7 +7,6 @@
  * @listens redrawAndFitMap [via EventBus] - event that will trigger a map redraw and refit bounds - expects {isMaximized: Boolean, guid: String}
  * @listens clearMap [via EventBus] - event that will trigger a map clear
  * @listens changeActiveRouteIndex [via EventBus] - event that will trigger active route index change
- * @listens placeFocusChanged [via EventBus] - updates the map center when a new place is selected *
  * Events emitted via EventBus:
  * @emits activeRouteIndexChanged
  * @emits setSideBarStatus
@@ -17,7 +16,6 @@
  * Local events emitted:
  * @emits zoomChanged
  * @emits markerDragged
- * @emits markerClicked
  * @emits onCreate
  * @emits mapCenterChanged
  * @emits directionsFromPoint
@@ -175,7 +173,6 @@ export default {
       showAlternativeRouteTooltip: true,
       dataBounds: null, // the current bounds of features displayed on the map
       myLocationMenuOpen: false,
-      focusedPlace: null, // the place that must be focused among the ones visible on the map view (for search mode)
       highlightedRoutePointIndex: null, // a point on the route that must be highlighted (a Leaflet latLng)
       isAltitudeModalOpen: false,
       extraInfo: null, // Extra route info (waytype, surface, steepness etc)
@@ -395,7 +392,7 @@ export default {
       let markersMapViewData = this.localMapViewData.clone()
       if (markersMapViewData.places.length > 0) {
         let isRoute = markersMapViewData.hasRoutes() || this.mode === constants.modes.directions
-        let markers = GeoUtils.buildMarkers(markersMapViewData.places, isRoute, this.focusedPlace)
+        let markers = GeoUtils.buildMarkers(markersMapViewData.places, isRoute)
         markers = this.$root.appHooks.run('markersCreated', markers)
         return markers
       }
@@ -750,23 +747,12 @@ export default {
       if (this.center) {
         this.setMapCenter(this.center)
         // If current location is defined, update it
-        if (this.$store.getters.currentLocation || this.mode === constants.modes.search) {
+        if (this.$store.getters.currentLocation) {
           const currentLocation = {lat: this.center.lat, lng: this.center.lng, accuracy: 50}
           this.$store.commit('currentLocation', currentLocation)
         }
       }
     },
-    /**
-     * Handles the marker clicked event by
-     * preventing the propagation and emitting
-     * a local event
-     * @param {*} place
-     * @emits markerClicked
-     */
-    markerClicked(place) {
-      this.$emit('markerClicked', place)
-    },
-
     /**
      * Handle the isochrone polygon clicked event
      * @param {Number} index
@@ -1925,22 +1911,6 @@ export default {
       this.$store.commit('currentLocation', null)
     },
     /**
-     * When a place focus is changed (a new place is selected among the
-     * ones listed on the map) updates the map center if the distance
-     * between the old center and the new is greater than 50 meters
-     */
-    placeFocusChanged(place) {
-      this.focusedPlace = place
-
-      const distance = GeoUtils.calculateDistanceBetweenLocations(this.$store.getters.mapCenter, place.getLatLng(), 'm')
-
-      // We only consider that the center changed if it
-      // changes more than 50 meters from the previous center
-      if (distance > 50) {
-        this.setFocusedPlace(place)
-      }
-    },
-    /**
      * Highlight polyline sections on the map view by fitting the zoom to focus only the passed extra info
      * @param {*} extraInfo
      */
@@ -2003,7 +1973,6 @@ export default {
      * @listens redrawAndFitMap (via EventBus)
      * @listens clearMap (via EventBus)
      * @listens clearMap (via EventBus)
-     * @listens placeFocusChanged (via EventBus)
      * @listens changeActiveRouteIndex (via EventBus)
      * @listens altitudeChartHoverIndexChanged (via EventBus)
      * @listens mouseLeftChartAltitudeChart (via EventBus)
@@ -2026,8 +1995,6 @@ export default {
       })
 
       EventBus.$on('mapSettingsChanged', context.setProviders)
-
-      EventBus.$on('placeFocusChanged', context.placeFocusChanged)
 
       EventBus.$on('highlightPolylineSections', context.highlightPolylineSections)
 

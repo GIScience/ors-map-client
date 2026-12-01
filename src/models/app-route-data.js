@@ -8,7 +8,7 @@ class AppRouteData {
    * @param {*} places
    * @param {*} options
    */
-  constructor (places = [], options = { fitBounds: true, search: false }) {
+  constructor (places = [], options = { fitBounds: true }) {
     this.places = places
     this.options = options
   }

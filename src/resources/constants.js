@@ -35,7 +35,6 @@ const constants = {
   modes: {
     directions: 'directions',
     place: 'place',
-    search: 'search',
     isochrones: 'isochrones',
     pageNotFound: 'pageNotFound',
     timeBasedDirections: 'timeBasedDirections'

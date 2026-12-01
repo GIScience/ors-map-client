@@ -21,9 +21,6 @@ const resolver = {
   directions: () => {
     return '/directions/'
   },
-  search: () => {
-    return '/search/'
-  },
   isochronesPath: () => {
     return '/reach/'
   }

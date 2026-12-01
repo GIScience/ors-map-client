@@ -24,10 +24,8 @@ export default {
     'unknownSearchPlaceError': 'Ismeretlen helykeresési hiba',
     'approximateDistance': 'Hozzávetőleges távolság egyenes vonalban a térkép jelenlegi középpontjától',
     'couldNotDetermineYourPreciseLocationUsingPreviousLocation': 'Nem sikerült meghatározni a pontos tartózkodási helyét. Helyette az előző tartózkodási helyét fogjuk használni',
-    'pleaseTypeSomething': 'A kereséshez írjon be valamit',
     'clickOnTheMapToSelectAPlace': 'Válasszon egy helyet a térképre kattintva',
     'clickOnTheMapBtnToPickAPlace': 'Erre a gombra kattintva kiválaszthat egy helyet a térképen ehhez az útponthoz',
     'goToDirectionsMode': 'Kattintson az irányok gombra az útvonaltervezési módra váltáshoz',
-    'clickToSearchAndShowResultsOnTheMap': 'Kattintson a kereséshez és az eredmények megjelenítéséhez a térképen'
   }
 }

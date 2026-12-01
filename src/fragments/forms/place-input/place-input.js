@@ -1,6 +1,4 @@
 import {PlacesSearch, ReverseGeocode} from '@/support/ors-api-runner'
-import AppMode from '@/support/app-modes/app-mode'
-import constants from '@/resources/constants'
 import appConfig from '@/config/app-config'
 import GeoUtils from '@/support/geo-utils'
 import Place from '@/models/place'
@@ -56,10 +54,6 @@ export default {
       default: false
     },
     supportDirections: {
-      type: Boolean,
-      default: true
-    },
-    supportSearch: {
       type: Boolean,
       default: true
     },
@@ -247,10 +241,6 @@ export default {
       const canSwitch = this.model.nameIsNumeric()
       return canSwitch
     },
-    searchAvailable () {
-      let available = appConfig.supportsSearchMode
-      return available
-    },
     /**
      * Determines if the place input floating menu button is available for the current place input
      */
@@ -296,9 +286,7 @@ export default {
       return show
     },
     appendBtn () {
-      if (this.supportSearch) {
-        return 'search'
-      } else if (this.$lowResolution || this.localModel.isEmpty()) {
+      if (this.$lowResolution || this.localModel.isEmpty()) {
         return 'map'
       }
     }
@@ -403,10 +391,10 @@ export default {
       this.$store.commit('pickPlaceId', null)
     },
     /**
-     * Run search if in search mode or resolve place if model is unresolved
+     * Resolve place if model is unresolved
      */
     resolveModel () {
-      if (this.$store.getters.mode !== constants.modes.search && this.localModel.unresolved === true) {
+      if (this.localModel.unresolved === true) {
         this.resolvePlace()
       }
     },
@@ -575,59 +563,21 @@ export default {
 
             if (addresses.length === 1) {
               context.selectSuggestion(addresses[0])
-            } else { // if not call the search handler
-              context.handleGoToSearchMode()
+            } else { // if not just show the autocomplete suggestions
+              context.autocompleteSearch()
             }
           }).catch(response => {
             console.log(response)
-            // In case of any fail, call the search mode handler
-            context.handleGoToSearchMode()
+            // In case of any fail, show the autocomplete suggestions
+            context.autocompleteSearch()
           }).finally(() => {
             EventBus.$emit('showLoading', false)
           })
         } else {
-          context.handleGoToSearchMode()
+          context.autocompleteSearch()
         }
       } else { // If a coordinate was inputted, call the auto complete
         this.autocompleteSearch()
-      }
-    },
-
-    /**
-     * Handle go to search mode
-     */
-    handleGoToSearchMode () {
-      // If search mode is supported and available
-      if (this.supportSearch && this.searchAvailable) {
-        this.sendToSearchMode()
-      } else { // if not just show the autocomplete suggestions
-        this.autocompleteSearch()
-      }
-    },
-
-    /**
-     * Send the app to search mode
-     * @emits switchedToSearchMode
-     * @emits searchChanged
-     */
-    sendToSearchMode () {
-      if (!this.model.placeName || this.model.placeName.length === 0) {
-        this.showError(this.$t('placeInput.pleaseTypeSomething'))
-
-      } else {
-        if (previousMode === constants.modes.search) {
-          this.$emit('searchChanged')
-        } else {
-          this.$emit('switchedToSearchMode')
-        }
-        const previousMode = this.$store.getters.mode
-        this.$store.commit('mode', constants.modes.search)
-        const appMode = new AppMode(this.$store.getters.mode)
-        const route = appMode.getRoute([this.localModel])
-        route.query = {
-          ...this.$route.query
-        }
-        this.$router.push(route)
       }
     },
 
@@ -752,11 +702,6 @@ export default {
       // interaction event then it is not anymore in automatic mode
       if (this.focused) {
         this.focusIsAutomatic = false
-      }
-      // If the app is in the search mode, then run
-      // the autocompleteSearch that will show the suggestions
-      if (this.focused && this.$store.getters.mode === constants.modes.search) {
-        this.autocompleteSearch()
       }
     },
     /**
