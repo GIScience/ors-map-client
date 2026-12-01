@@ -906,16 +906,9 @@ export default {
      * @emits addRouteStop
      */
     addStopViaPolylineDrag(data) {
-      let closestPlaceIndex
       data.latlng = data.event.target.getLatLng()
-      // Get the closest index based on the use stop/route optimization setting
-      if (this.$store.getters.mapSettings.useStopOptimization) {
-        closestPlaceIndex = GeoUtils.getClosestPlaceIndex(data.latlng, this.localMapViewData.places)
-      } else {
-        const activeRouteDataPolyline = this.activeRouteData.geometry.coordinates
-        closestPlaceIndex = GeoUtils.getStopIndexFromSourcePoint(this.localMapViewData.places, activeRouteDataPolyline, data.draggedFromIndex)
-      }
-      data.injectIndex = closestPlaceIndex
+      const activeRouteDataPolyline = this.activeRouteData.geometry.coordinates
+      data.injectIndex = GeoUtils.getStopIndexFromSourcePoint(this.localMapViewData.places, activeRouteDataPolyline, data.draggedFromIndex)
       this.$emit('addRouteStop', data)
     },
     /**

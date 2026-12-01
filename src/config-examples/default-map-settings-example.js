@@ -26,7 +26,6 @@ const defaultMapSettings = {
   defaultProfile: 'foot-walking',
   compressDataUrlSegment: true,
   convertStopAfterRouteEndingToDestination: false,
-  useStopOptimization: false,
   accessibleModeActive: false,
   shownOnceTooltips: {},
   mapCenter: {lat: 49.410757, lng: 8.681120}, // Default center is at Heidelberg, Germany
