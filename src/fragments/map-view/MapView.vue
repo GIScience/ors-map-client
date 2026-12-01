@@ -97,14 +97,6 @@
         :attribution="tileProvider.attribution"
         :options="{maxZoom: tileProvider.maxZoom}"
         layer-type="base"/>
-      <l-tile-layer
-        v-for="layer in overlayerTileProviders"
-        :key="layer.name"
-        :name="layer.name"
-        :visible="layer.visible"
-        :url="layer.url"
-        :attribution="layer.attribution"
-        layer-type="overlay"/>
       <l-wms-tile-layer
         v-for="layer in wmsOverlayerTileProviders"
         :key="layer.name"

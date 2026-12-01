@@ -23,7 +23,6 @@ export default {
     options: 'Opções',
     parameters: 'Parâmetros',
     custom: 'Personalizado',
-    customOverlayer: 'Camada adicional personalizada',
     months: {
       january: 'Janeiro',
       february: 'Fevereiro',

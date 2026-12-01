@@ -23,7 +23,6 @@ export default {
     options: 'Opciones',
     parameters: 'Parámetros',
     custom: 'Personalizado',
-    customOverlayer: 'Capa adicional personalizada',
     months: {
       january: 'Enero',
       february: 'Febrero',

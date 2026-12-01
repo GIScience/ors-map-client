@@ -142,7 +142,6 @@ export default {
       regionLayer: null,
       region: {},
       tileProviders: [], // list of tiles provider that will be set via setProviders
-      overlayerTileProviders: [], // list of overlay tiles provider that will be set via setProviders
       wmsOverlayerTileProviders: [], // list of WMS overlay tiles provider that will be set via setProviders
       layersPosition: 'topright',
       map: null, // map object reference
@@ -862,12 +861,10 @@ export default {
      */
     setProviders() {
       this.tileProviders = mapDefinitions.getProviders()
-      this.overlayerTileProviders = mapDefinitions.getOverlayerProviders()
       this.wmsOverlayerTileProviders = mapDefinitions.getWmsOverlayerTileProviders()
 
       let hookData = {
         tileProviders: this.tileProviders,
-        overlayerTileProviders: this.overlayerTileProviders,
         wmsOverlayerTileProviders: this.wmsOverlayerTileProviders,
         context: this
       }

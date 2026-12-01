@@ -23,7 +23,6 @@ export default {
     'options': 'Options',
     'parameters': 'Paramètres',
     'custom': 'Personnalisé',
-    'customOverlayer': 'Superposition personnalisée',
     'months': {
       'january': 'Janvier',
       'february': 'Février',

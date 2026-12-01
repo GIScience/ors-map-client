@@ -118,25 +118,6 @@ const mapDefinitions = {
     }
     return providers
   },
-  getOverlayerProviders () {
-    let providers = []
-    // Add custom over layer tile service if defined in settings
-    const customOverlayerTileProviderUrl = store.getters.mapSettings.customOverlayerTileProviderUrl
-    let vueInstance = AppLoader.getInstance()
-    if (customOverlayerTileProviderUrl) {
-      const overlayerTileService =
-      {
-        name: vueInstance.$t('global.customOverlayer'),
-        id: 'custom-overlayer',
-        visible: true,
-        attribution: vueInstance.$t('mapView.customTileProvider'),
-        url: customOverlayerTileProviderUrl.toString()
-      }
-
-      providers.push(overlayerTileService)
-    }
-    return providers
-  },
   getWmsOverlayerTileProviders () {
     const providers = appConfig.wpsOverlayerTileProviders || []
     return providers

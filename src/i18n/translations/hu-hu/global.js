@@ -23,7 +23,6 @@ export default {
     'options': 'Beállítások',
     'parameters': 'paraméterek',
     'custom': 'Egyedi',
-    'customOverlayer': 'Egyedi fedőréteg',
     'months': {
       'january': 'Január',
       'february': 'Február',

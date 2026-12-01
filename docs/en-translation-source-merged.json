@@ -23,7 +23,6 @@
     "options": "Options",
     "parameters": "Parameters",
     "custom": "Custom",
-    "customOverlayer": "Custom overlayer",
     "months": {
       "january": "January",
       "february": "February",
@@ -374,7 +373,6 @@
     "routeExtraInfo": "Route extra info",
     "mapViewOptions": "Map view options",
     "advancedSettingsWarning": "Do not change the settings below if you do not know what you are doing!",
-    "customOverlayerTileProviderUrl": "Custom overlayer provider URL",
     "customTileProviderUrl": "Custom tiles provider URL",
     "defaultTilesProvider": "Default tiles provider",
     "customTileProviderUrlHint": "https://domain.tld/path/{z}/{x}/{y}.ext?optionalKey=value",

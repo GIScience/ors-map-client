@@ -23,7 +23,6 @@ export default {
     options: 'Optionen',
     parameters: 'Parameter',
     custom: 'Benutzerdefiniert',
-    customOverlayer: 'Benutzerdefinierte Überschicht',
     months: {
       january: 'Januar',
       february: 'Februar',

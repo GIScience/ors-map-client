@@ -23,7 +23,6 @@ const defaultMapSettings = {
   areaUnit: 'km',
   defaultTilesProvider: 'osm',
   customTileProviderUrl: '',
-  customOverlayerTileProviderUrl: '',
   defaultProfile: 'foot-walking',
   compressDataUrlSegment: true,
   convertStopAfterRouteEndingToDestination: false,

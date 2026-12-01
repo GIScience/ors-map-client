@@ -394,7 +394,7 @@ class PluginExample {
   }
 
   layerProvidersLoaded(hookData) {
-    // hookData has the following structure = {tileProviders: Object, overlayerTileProviders: Object, context: Object}
+    // hookData has the following structure = {tileProviders: Object, wmsOverlayerTileProviders: Object, context: Object}
     // Do something
   }
 

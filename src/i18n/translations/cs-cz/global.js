@@ -23,7 +23,6 @@ export default {
     options: 'Možnosti',
     parameters: 'Parametry',
     custom: 'Vlastní',
-    customOverlayer: 'Vlastní překryvná vrstva',
     months: {
       january: 'Leden',
       february: 'Únor',

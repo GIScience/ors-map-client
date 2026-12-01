@@ -23,7 +23,6 @@ export default {
     'options': 'Opzioni',
     'parameters': 'Parametri',
     'custom': 'Personalizzato',
-    'customOverlayer': 'Strato personalizzato',
     'months': {
       'january': 'Gennaio',
       'february': 'Febbraio',

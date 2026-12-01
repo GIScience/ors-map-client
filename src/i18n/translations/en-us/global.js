@@ -23,7 +23,6 @@ export default {
     options: 'Options',
     parameters: 'Parameters',
     custom: 'Custom',
-    customOverlayer: 'Custom overlayer',
     months: {
       january: 'January',
       february: 'February',

@@ -23,7 +23,6 @@ export default {
     'options': 'Opțiuni',
     'parameters': 'Parametrii',
     'custom': 'Personalizat',
-    'customOverlayer': 'Strat de acoperire personalizat',
     'months': {
       'january': 'Ianuarie',
       'february': 'Februarie',
