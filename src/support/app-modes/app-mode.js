@@ -12,7 +12,7 @@ import placeMode from './strategies/place-mode'
 import isochronesMode from './strategies/isochrones-mode'
 import constants from '@/resources/constants'
 
-const PLACE_FORMAT_ROUTES = ['Maps', 'MapPlace', 'MapLocation', 'MapSettings', 'MapAbout']
+const PLACE_FORMAT_ROUTES = ['Maps', 'MapPlace', 'MapSettings', 'MapAbout']
 
 /**
  * AppState

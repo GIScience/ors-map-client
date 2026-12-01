@@ -4,7 +4,6 @@ import RoutesResolver from '@/support/routes-resolver'
 import constants from '@/resources/constants'
 import appConfig from '@/config/app-config'
 
-const rootPath = RoutesResolver.homeUrl()
 const placePath = RoutesResolver.place()
 const directionsPath = RoutesResolver.directions()
 const isochronesPath = RoutesResolver.isochronesPath()
@@ -21,28 +20,8 @@ const mapRoutes = [
     path: '/',
     name: 'Maps',
     component: Maps,
-    beforeEnter: (to, from) => {
-      // The root route is being matched only
-      //  when a more specific route is being loaded (MapPlace, MapDirections ...)
-      // As this was causing a weird redirection we had to tell vue router to
-      // go the target route in this case
-      const currentPath = location.hash.replace('#', '')
-      // Only load the root route if the cleanMap flag is true
-      if (currentPath !== '' && currentPath !== '/' && currentPath !== rootPath && !store.getters.cleanMap) {
-        // In case of loading root route, set the
-        // default mode as directions mode
-        store.commit('mode', constants.modes.directions)
-        // Go to the child route
-        return currentPath
-      } else {
-        // Otherwise load the map in the default or previous location
-        let zoom = store.getters.appRouteData.options.zoom || appConfig.initialZoomLevel
-        let newMapLocation = `${placePath}@${store.getters.mapCenter.lng},${store.getters.mapCenter.lat},${zoom}`
-        // Only redirect if we are not already there (it would loop otherwise)
-        if (newMapLocation !== from.path) {
-          return newMapLocation
-        }
-      }
+    beforeEnter: () => {
+      store.commit('mode', constants.modes.directions)
     }
   },
   {
@@ -55,11 +34,7 @@ const mapRoutes = [
   },
   {
     path: `${placePath}@:coordinates`,
-    name: 'MapLocation',
-    component: Maps,
-    beforeEnter: () => {
-      store.commit('mode', constants.modes.directions)
-    }
+    redirect: (to) => ({name: 'Maps', query: to.query})
   },
   {
     // The maximum number of places/points of a route is 15. so, we can have 15 places more the data parameter that

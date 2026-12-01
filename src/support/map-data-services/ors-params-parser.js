@@ -6,10 +6,9 @@ import AppLoader from '@/app-loader'
 import Utils from '@/support/utils'
 import store from '@/store/store'
 import lodash from 'lodash'
-import appConfig from '@/config/app-config'
 import Leaflet from 'leaflet'
 import {EventBus} from '@/common/event-bus'
-import {getTimeOfDay, monthToDOY} from '@/support/heal-utils'
+import {getRegionFromUrl, getTimeOfDay, monthToDOY} from '@/support/heal-utils'
 
 function adjustCSVColumn(input) {
   var column = input
@@ -55,14 +54,7 @@ EventBus.$on('city-change', (path) => {
 })
 
 try {
-  const url = window.location.href.split('?')
-  let urlParams = new URLSearchParams()
-  if (url.length > 1) {
-    urlParams = new URLSearchParams(url[1])
-  }
-  const country = urlParams.get('country') || appConfig.defaultCountry
-  const state = urlParams.get('state') || appConfig.defaultState
-  const city = urlParams.get('city') || appConfig.defaultCity
+  const {country, state, city} = getRegionFromUrl()
   if (![country, state, city].every(isValidAoiSegment)) {
     throw new Error(`Invalid country/state/city in URL: ${country}/${state}/${city}`)
   }

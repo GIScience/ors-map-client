@@ -67,7 +67,7 @@ import lodash from 'lodash'
 // Import leaflet-related styles
 import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
 import 'leaflet/dist/leaflet.css'
-import {buildExtraHighlightPolylineData} from '@/support/heal-utils'
+import {buildExtraHighlightPolylineData, getRegionFromUrl} from '@/support/heal-utils'
 
 const MIN_VISIBLE_REGION_PX = 100
 
@@ -766,7 +766,6 @@ export default {
      * component. Get the current map center, set it via setMapCenter and
      * define the current myLocationActive based on the last map center
      * @param {*} event
-     * @emits mapCenterMoved
      */
     mapMoved(event) {
       const center = event.target.getCenter()
@@ -777,8 +776,6 @@ export default {
       if (distance > 50) {
         this.setMapCenter(center)
         this.storeMapBoundsAndSetMapAsReady()
-        const data = {center: this.$store.getters.mapCenter, distance: distance}
-        this.$emit('mapCenterMoved', data)
       }
       // If the map is moved by the user the myLocation is reset it in order to define if
       // my location circle should continue to appear as map center
@@ -2040,16 +2037,8 @@ export default {
     this.setProviders()
     this.setMapCenter()
     try {
-      const url = window.location.href.split('?')
-      let urlParams = new URLSearchParams()
-      if (url.length > 1) {
-        urlParams = new URLSearchParams(url[1])
-      }
-      const initialCountry = urlParams.get('country') || appConfig.defaultCountry
-      const initialState = urlParams.get('state') || appConfig.defaultState
-      const initialCity = urlParams.get('city') || appConfig.defaultCity
-
-      this.loadRegion(initialCountry, initialState, initialCity)
+      const {country, state, city} = getRegionFromUrl()
+      this.loadRegion(country, state, city)
     } catch (e) {
       console.error('Error loading region config:', e)
     }

@@ -4,7 +4,6 @@ import AppLoader from '@/app-loader'
 const state = {
   appRouteData: new AppRouteData(),
   mapReady: false,
-  cleanMap: false,
   openSettings: false,
   openAbout: false
 }
@@ -15,9 +14,6 @@ const getters = {
   },
   mapReady: state => {
     return state.mapReady
-  },
-  cleanMap: state => {
-    return state.cleanMap
   },
   openSettings: state => {
     return state.openSettings
@@ -34,9 +30,6 @@ const mutations = {
   },
   mapReady: (state, value) => {
     state.mapReady = value
-  },
-  cleanMap: (state, value) => {
-    state.cleanMap = value
   },
   openAbout: (state, value) => {
     state.openAbout = value

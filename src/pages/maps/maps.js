@@ -9,7 +9,6 @@ import resolver from '@/support/routes-resolver'
 import About from '@/fragments/about/About.vue'
 import appConfig from '@/config/app-config'
 import constants from '@/resources/constants'
-import Place from '@/models/place'
 import lodash from 'lodash'
 import {EventBus} from '@/common/event-bus'
 
@@ -108,7 +107,7 @@ export default {
         && this.previousMapViewDataTimeStamp !== this.mapViewData.timestamp
         && this.$store.getters.mapSettings.alwaysFitBounds) {
         return true
-      } else if (this.firstLoad && (this.$route.name !== 'MapLocation' || !this.$store.getters.appRouteData.options.zoom)) {
+      } else if (this.firstLoad) {
         return true
       }
       return false
@@ -173,47 +172,6 @@ export default {
     zoomChanged (data) {
       this.$root.appHooks.run('zoomChanged', data)
       this.storeZoomValue(data.zoom)
-
-      if (this.$route.name === 'MapLocation') {
-        const appMode = new AppMode(constants.modes.place)
-        let places = this.getCurrentMapPlaces()
-        const route = appMode.getRoute(places, {zoom: data.zoom})
-        route.query = {
-          ...this.$route.query
-        }
-        if (route.params && Object.keys(route.params).length > 0) { // params contains data and placeName? props
-          this.$router.push(route)
-        }
-      }
-    },
-    /**
-     * Get current map place center
-     * @returns {Array} okf Places
-     */
-    getCurrentMapPlaces () {
-      let places = this.$store.getters.appRouteData.places || []
-      if (places.length === 0) {
-        let centerPlace = new Place(this.$store.getters.mapCenter.lng, this.$store.getters.mapCenter.lat, 'null')
-        places.push(centerPlace)
-      }
-      return places
-    },
-    /**
-     * Keep the url in sync with the map position when there is no place
-     * @param {Object} data
-     */
-    mapCenterMoved (data) {
-      if (this.$store.getters.appRouteData.places.length === 0) {
-        const appMode = new AppMode(this.$store.getters.mode)
-        let places = this.getCurrentMapPlaces()
-        const route = appMode.getRoute(places, {zoom: data.zoom})
-        route.query = {
-          ...this.$route.query
-        }
-        if (route.params && Object.keys(route.params).length > 0) { // params contains data and placeName? props
-          this.$router.push(route)
-        }
-      }
     },
     /**
      * Save the new map center in mapSettings when it changes
@@ -309,7 +267,7 @@ export default {
         } else {
           // TODO: When the zoom changes, the map moves a bit!
           this.$store.commit('appRouteData', appRouteData)
-          if (this.$route.name !== 'MapLocation') {
+          if (this.$route.name !== 'Maps') {
             this.storeZoomValue()
             EventBus.$emit('appRouteDataChanged', appRouteData)
           }
@@ -408,7 +366,6 @@ export default {
     closeSettingsModal () {
       this.isSettingsOpen = false
       if (this.$route.name === 'MapSettings') {
-        this.$store.commit('cleanMap', true)
         this.$router.push({
           name: 'Maps', query: {
             ...this.$route.query
@@ -425,7 +382,6 @@ export default {
     closeAboutModal () {
       this.isAboutOpen = false
       if (this.$route.name === 'MapAbout') {
-        this.$store.commit('cleanMap', true)
         this.$router.push({
           name: 'Maps',
           query: {

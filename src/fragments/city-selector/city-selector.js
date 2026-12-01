@@ -1,5 +1,5 @@
 import {EventBus} from '@/common/event-bus'
-import appConfig from '@/config/app-config'
+import {getRegionFromUrl} from '@/support/heal-utils'
 
 const NO_STATE = '_'
 
@@ -7,16 +7,11 @@ export default {
   name: 'city-selector',
 
   data() {
-    const url = window.location.href.split('?')
-    let urlParams = new URLSearchParams()
-    if (url.length > 1) {
-      urlParams = new URLSearchParams(url[1])
-    }
-
+    const {country, state, city} = getRegionFromUrl()
     return {
-      selectedCountry: urlParams.get('country') || appConfig.defaultCountry,
-      selectedState: urlParams.get('state') || appConfig.defaultState,
-      selectedCity: urlParams.get('city') || appConfig.defaultCity,
+      selectedCountry: country,
+      selectedState: state,
+      selectedCity: city,
       countries: {}
     }
   },
@@ -134,15 +129,9 @@ export default {
         .replace('ue', 'ü')
         .replace(/(^|\/|-)(\S)/g, s => s.toUpperCase())
     },
-    currentMapCoordinates() {
-      const {lng, lat} = this.$store.getters.mapCenter
-      const zoom = this.$store.getters.appRouteData.options.zoom || appConfig.initialZoomLevel
-      return `${lng},${lat},${zoom}`
-    },
-    changeCity: function () {
-      this.$router.push({
-        name: 'MapLocation',
-        params: {coordinates: this.currentMapCoordinates()},
+    async changeCity() {
+      await this.$router.push({
+        name: 'Maps',
         query: {
           country: this.selectedCountry,
           state: this.selectedState,

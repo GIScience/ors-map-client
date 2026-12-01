@@ -143,7 +143,6 @@ export default {
         // Define new app route
         const route = appMode.getRoute(this.places)
         if (Object.keys(route.params).length > 1) { // params contains data and placeName? props
-          this.$store.commit('cleanMap', this.$store.getters.appRouteData.places.length === 0)
           this.$router.push(route)
         }
       }

@@ -23,7 +23,6 @@
       @addDestinationToRoute="addDestinationToRoute"
       @avoidPolygonsChanged="avoidPolygonsChanged"
       @zoomChanged="zoomChanged"
-      @mapCenterMoved="mapCenterMoved"
       @addAsIsochroneCenter="addAsIsochroneCenter"
       @removePlace="removePlace"
       @mapCenterChanged="mapCenterChanged"

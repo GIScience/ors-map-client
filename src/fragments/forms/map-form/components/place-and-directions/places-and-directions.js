@@ -660,14 +660,12 @@ export default {
       // so go back to the plain map instead of an empty directions url
       if (this.$store.getters.mode === constants.modes.directions && this.getFilledPlaces().length === 0) {
         this.$store.commit('appRouteData', new AppRouteData())
-        this.$store.commit('cleanMap', true)
         this.$router.push({name: 'Maps', query: {...this.$route.query}})
         return
       }
       const appMode = new AppMode(this.$store.getters.mode)
       const route = appMode.getRoute(this.places)
       if (Object.keys(route.params).length > 1) { // params contains data and placeName? props
-        this.$store.commit('cleanMap', this.$store.getters.appRouteData.places.length === 0)
         this.$router.push({
           ...route,
           query: {

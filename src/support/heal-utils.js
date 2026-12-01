@@ -1,4 +1,5 @@
 import orsDictionary from '@/resources/ors-dictionary'
+import appConfig from '@/config/app-config'
 import lodash from 'lodash'
 
 function getExtraValueLabel(extraKey, value, $tm) {
@@ -102,5 +103,21 @@ export function getTimeOfDay(hour, minute) {
     return timesOfTheDay[2].value // Afternoon
   } else {
     return timesOfTheDay[3].value // Evening
+  }
+}
+
+function urlQueryParams() {
+  const hashQuery = window.location.hash.split('?')[1] || ''
+  const params = new URLSearchParams(window.location.search)
+  new URLSearchParams(hashQuery).forEach((value, key) => params.set(key, value))
+  return params
+}
+
+export function getRegionFromUrl() {
+  const params = urlQueryParams()
+  return {
+    country: params.get('country') || appConfig.defaultCountry,
+    state: params.get('state') || appConfig.defaultState,
+    city: params.get('city') || appConfig.defaultCity
   }
 }
