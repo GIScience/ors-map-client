@@ -4,7 +4,7 @@
       <v-col v-bind="inputColumns">
         <v-text-field class="place-input"
           v-focus="hasAutomaticFocus"
-          :model-value="model.placeName"
+          :model-value="localModel.placeName"
           @update:model-value="textChanged"
           clearable
           :variant="box ? 'filled' : 'underlined'"

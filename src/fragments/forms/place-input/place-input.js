@@ -216,7 +216,7 @@ export default {
 
     // Switch the coordinates position ([lat, long] -> [long, lat] and [long, lat] -> [lat, long])
     switchCoordsAvailable () {
-      const canSwitch = this.model.nameIsNumeric()
+      const canSwitch = this.localModel.nameIsNumeric()
       return canSwitch
     },
     /**
@@ -255,7 +255,7 @@ export default {
       }
       let suggestions = []
       if (this.localModel.nameIsNumeric()) {
-        const latLng = this.model.getLatLng()
+        const latLng = this.localModel.getLatLng()
         const rawCoordinatesPlace = new Place(latLng.lng, latLng.lat, `${latLng.lng},${latLng.lat}`, { properties: { layer: 'rawCoordinate' } })
         rawCoordinatesPlace.rawCoordinate = true
         suggestions.push(rawCoordinatesPlace)
@@ -342,7 +342,7 @@ export default {
      */
     pickPlaceClick (event) {
       this.showInfo(this.$t('placeInput.clickOnTheMapToSelectAPlace'))
-      this.localModel = new Place()
+      this.localModel = this.model.clone()
       this.setPickPlaceSource()
       if(this.$lowResolution) {
         this.$store.commit('setLeftSideBarIsOpen', false)
@@ -389,7 +389,7 @@ export default {
      *
      */
     autocompleteByName () {
-      if (!this.localModel.placeName || this.model.placeName.length === 0) {
+      if (!this.localModel.placeName) {
         this.localModel = new Place()
       } else {
         const context = this
@@ -419,11 +419,12 @@ export default {
      *
      */
     autocompleteByCoords () {
-      const latLng = this.model.getLatLng()
+      const latLng = this.localModel.getLatLng()
+      const typedCoordinates = this.localModel.placeName
       EventBus.$emit('showLoading', true)
       const context = this
       ReverseGeocode(latLng.lat, latLng.lng, 10).then(places => {
-        const place = new Place(latLng.lng, latLng.lat)
+        const place = new Place(latLng.lng, latLng.lat, typedCoordinates)
         place.setSuggestions(places)
         context.localModel = place
         context.focused = true
@@ -461,10 +462,6 @@ export default {
 
           // Make sure that the changes in the input are debounced
           this.debounceTimeoutId = setTimeout(function () {
-            if (context.localModel.nameIsNumeric()) {
-              let latLng = context.localModel.getLatLng()
-              context.model.setLngLat(latLng.lng, latLng.lat)
-            }
             if (event.key === 'Enter') {
               context.focused = false
               context.handleSearchInputEnter()
@@ -592,12 +589,13 @@ export default {
     },
 
     /**
-     * Store the text typed in the input. Removing the whole text, either by
-     * the clear button or by the keyboard, discards the previously selected place
+     * Store the text typed in the input locally, so that the selected place and
+     * the map stay untouched until a new place is chosen. Removing the whole text,
+     * either by the clear button or by the keyboard, discards the selected place
      * @param {String|null} text
      */
     textChanged (text) {
-      this.model.placeName = text || ''
+      this.localModel.placeName = text || ''
       if (!text) {
         this.placeCleared()
       }
@@ -709,12 +707,9 @@ export default {
      * @returns void
      */
     switchCoords () {
-      if (this.model.nameIsNumeric()) {
-        let latLng = this.model.getLatLng()
-        this.model.lat = latLng.lng
-        this.model.lng = latLng.lat
-        this.model.setCoordsAsName()
-        this.model.placeName = `${latLng.lat},${latLng.lng}`
+      if (this.localModel.nameIsNumeric()) {
+        const latLng = this.localModel.getLatLng()
+        this.localModel.placeName = `${latLng.lat},${latLng.lng}`
         this.autocompleteByCoords()
       }
     },
