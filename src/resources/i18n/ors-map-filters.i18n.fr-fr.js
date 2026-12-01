@@ -109,21 +109,6 @@ export default {
         'label': 'Qualité minimale de l\'itinéraire',
         'description': 'Spécifie la qualité minimale d\'entretien de l\'itinéraire. Plus d\'infos: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      'round_trip': {
-        'label': 'Route circulaire'
-      },
-      'round_trip_length': {
-        'label': 'Durée de la route circulaire',
-        'description': 'La longueur cible de l\'itinéraire (il s\'agit d\'une valeur cible, les résultats peuvent être différents).'
-      },
-      'points': {
-        'label': 'Points',
-        'description': 'Le nombre de points à utiliser sur l\'itinéraire. Des valeurs plus élevées créent plus d\'itinéraires circulaires.'
-      },
-      'seed': {
-        'label': 'Graine aléatoire',
-        'description': 'Une graine aléatoire à utiliser pour ajouter une randomisation à l\'itinéraire généré (min: 0, max: 90)'
-      },
       'avoid_polygons': {
         'label': 'Polygones à éviter',
         'description': 'Polygones à éviter dans la route'

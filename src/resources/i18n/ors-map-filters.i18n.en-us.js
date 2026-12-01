@@ -109,21 +109,6 @@ export default {
         label: 'Minimum route grade',
         description: 'Specifies the minimum grade of the route. Grade values: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      round_trip: {
-        label: 'Round trip'
-      },
-      round_trip_length: {
-        label: 'Length of the round trip',
-        description: 'The target length of the route (note that this is a preferred value, but results may be different).'
-      },
-      points: {
-        label: 'Points',
-        description: 'The number of points to use on the route. Larger values create more circular routes.'
-      },
-      seed: {
-        label: 'Random seed',
-        description: 'A random seed to use for adding randomisation to the generated route (min:0, max: 90)'
-      },
       avoid_polygons: {
         label: 'Avoid polygons',
         description: 'Avoid polygons'

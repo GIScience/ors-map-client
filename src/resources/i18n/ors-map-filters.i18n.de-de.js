@@ -110,21 +110,6 @@ export default {
         label: 'Min. Wegzustand',
         description: 'Schlechtester nutzbarer Zustand des Weges. Informationen über Wegzustand: https://wiki.openstreetmap.org/wiki/DE:Key:tracktype'
       },
-      round_trip: {
-        label: 'Rundweg'
-      },
-      round_trip_length: {
-        label: 'Länge des Rundweges',
-        description: 'Längenvorgabe für den Rundweg (Dies ist ein Richtwert. Die resultierende Länge kann abweichen.).'
-      },
-      points: {
-        label: 'Punkte',
-        description: 'Anzahl der erzeugten Wegpunkte. Mit höherer Anzahl wird die Route kreisförmiger.'
-      },
-      seed: {
-        label: 'Zufallsindex',
-        description: 'Zufallswert, welcher die Ausrichtung des Rundweges beeinflusst. Ganze Zahl > 0.'
-      },
       avoid_polygons: {
         label: 'Polygone vermeiden',
         description: 'Route oder Isochrone wird den definierten Bereich vermeiden.'

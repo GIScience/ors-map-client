@@ -27,7 +27,6 @@ describe('Directions component', () => {
       cy.get('.add-place-btn')
       cy.get('.clear-route-btn')
       cy.get('.reverse-route-btn')
-      cy.get('.round-trip-btn')
       cy.get('.route-importer-btn')
 
       cy.get('.routes-header')
@@ -85,24 +84,4 @@ describe('Directions component', () => {
     })
   })
 
-  context('loads round trip from url link', () => {
-    it('shows the page setup correctly', () => {
-      cy.visit('/#/directions/Heidelberg,BW,Germany/data/%7B"coordinates":"8.769869,49.37625","options":%7B"profile":"foot-walking","options":%7B"round_trip":%7B"length":10000,"points":3,"seed":0%7D%7D,"zoom":18%7D%7D')
-      cy.viewport(1848, 980)
-      cy.get('#app')
-      cy.get('.app-content')
-      cy.get('#map-view')
-      cy.get('.sidebar')
-
-      // shows the round trip correctly
-      cy.get('.custom-html-icon-div').eq(0).should('have.css', 'background-color', 'rgb(255, 0, 0)')
-      cy.get('.custom-html-icon-div').eq(1).should('not.exist')
-
-      // shows the sidebar correctly
-      cy.get('.sidebar-header')
-      cy.get('.round-trip-btn')
-      cy.get('.round-trip-btn .opt-btn i.primary--text').should('have.css', 'color', 'rgb(198, 40, 40)') // TODO: use primary theme color variable
-      cy.get('.routes-header')
-    })
-  })
 })

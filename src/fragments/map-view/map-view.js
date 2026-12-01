@@ -637,8 +637,8 @@ export default {
      * based on the current mode
      */
     mode() {
-      // Altitude modal must be hidden if mode is not directions or roundTrip
-      if (this.mode !== constants.modes.directions && this.mode !== constants.modes.roundTrip) {
+      // Altitude modal must be hidden if mode is not directions
+      if (this.mode !== constants.modes.directions) {
         this.isAltitudeModalOpen = false
       }
     },

@@ -15,7 +15,6 @@ export default {
     'yourLocation': 'Votre emplacement',
     'expandAltitudeChart': 'Agrandir le graphique',
     'errorRenderingContentUploaded': 'Erreur lors du rendu du contenu téléchargé. Vérifiez le format et le contenu du fichier',
-    'roundTrip': 'Route circulaire',
     'notPossibleToCalculateRoute': 'Un itinéraire n\'a pas pu être calculé en utilisant l\'un des lieux sélectionnés',
     'apiError': {
       '2000': 'Impossible d\'analyser la demande JSON',

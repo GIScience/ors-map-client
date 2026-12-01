@@ -9,7 +9,6 @@ import AppMode from '@/support/app-modes/app-mode'
 import MapViewData from '@/models/map-view-data'
 import resolver from '@/support/routes-resolver'
 import About from '@/fragments/about/About.vue'
-import RouteUtils from '@/support/route-utils'
 import appConfig from '@/config/app-config'
 import constants from '@/resources/constants'
 import Place from '@/models/place'
@@ -196,18 +195,17 @@ export default {
      * @returns {Boolean}
      */
     supportsDrawingTool () {
-      const modeWithDrawingTools = [constants.modes.directions, constants.modes.roundTrip]
+      const modeWithDrawingTools = [constants.modes.directions]
       // If the app is in one of the modes that supports drawing tool
       return modeWithDrawingTools.includes(this.$store.getters.mode)
     }
   },
   beforeRouteUpdate (to) {
     // Although the mode is defined in the beforeEnter route event
-    // when te browser back button is pressed, and we are changing from
-    // similar types of route - like directions with two places and
-    // directions with one (for round trip), then the beforeEnter is not triggered
+    // when te browser back button is pressed, and we are changing
+    // between two directions routes, then the beforeEnter is not triggered
     if (to.fullPath.startsWith(resolver.directions())) {
-      RouteUtils.setDirectionsModeBasedOnRoute(to)
+      this.$store.commit('mode', constants.modes.directions)
     }
   },
   watch: {

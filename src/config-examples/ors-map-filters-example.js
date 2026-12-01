@@ -250,7 +250,7 @@ const filters = [
     name: 'options',
     type: constants.filterTypes.wrapper,
     useInServices: [constants.services.directions, constants.services.isochrones],
-    availableOnModes: [constants.modes.roundTrip, constants.modes.directions, constants.modes.isochrones],
+    availableOnModes: [constants.modes.directions, constants.modes.isochrones],
     valueAsObject: true,
     props: [
       {
@@ -264,7 +264,7 @@ const filters = [
         name: 'profile_params',
         type: constants.filterTypes.wrapper,
         useInServices: [constants.services.directions],
-        availableOnModes: [constants.modes.roundTrip, constants.modes.directions],
+        availableOnModes: [constants.modes.directions],
         valueAsObject: true,
         validWhen: [
           {
@@ -283,8 +283,8 @@ const filters = [
             name: 'restrictions',
             type: constants.filterTypes.wrapper,
             valueAsObject: true,
-            availableOnModes: [constants.modes.roundTrip, constants.modes.directions],
-            useInServices: [constants.services.directions, constants.services.roundTrip],
+            availableOnModes: [constants.modes.directions],
+            useInServices: [constants.services.directions],
             validWhen: [
               {
                 ref: 'profile',
@@ -643,70 +643,6 @@ const filters = [
             visibleWhen: [ { ref: 'profile', value: 'wheelchair' } ],
             default: false,
             value: false
-          }
-        ]
-      },
-      {
-        name: 'round_trip',
-        type: constants.filterTypes.wrapper,
-        valueAsObject: true,
-        hidden: false,
-        availableOnModes: [constants.modes.roundTrip],
-        useInServices: [constants.services.directions],
-        props: [
-          {
-            name: 'length',
-            translation_key: 'round_trip_length',
-            unit: 'km',
-            multiplyValueBy: 1000,
-            required: false,
-            type: constants.filterTypes.steps,
-            default: null,
-            value: 10,
-            min: 0,
-            max: 100,
-            step: 1,
-            validWhen: [
-              {
-                ref: 'self',
-                min: 0
-              }
-            ],
-            useInServices: [constants.services.directions]
-          },
-          {
-            name: 'points',
-            useInServices: [constants.services.directions],
-            required: false,
-            default: 3,
-            value: 3,
-            min: 3,
-            max: 30,
-            step: 1,
-            type: constants.filterTypes.steps,
-            validWhen: [
-              {
-                ref: 'options.props.round_trip.props.length',
-                min: 0
-              }
-            ],
-          },
-          {
-            name: 'seed',
-            required: false,
-            type: constants.filterTypes.random,
-            inputType: 'number',
-            default: 0,
-            value: 0,
-            min: 0,
-            max: 90,
-            useInServices: [constants.services.directions],
-            validWhen: [
-              {
-                ref: 'options.props.round_trip.props.length',
-                min: 0
-              }
-            ]
           }
         ]
       },

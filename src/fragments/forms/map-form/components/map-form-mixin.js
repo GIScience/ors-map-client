@@ -55,12 +55,6 @@ export default {
       }
     },
     /**
-     * Toggle round trip
-     */
-    toggleRoundTrip() {
-      this.roundTripActive = !this.roundTripActive
-    },
-    /**
      * Add a place input
      * @param place object
      */

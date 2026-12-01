@@ -11,11 +11,6 @@
       <v-col :class="{'high-resolution': $highResolution}" v-if="$store.getters.mode === constants.modes.directions && isEnabled('reverseRoute')">
         <map-form-btn @clicked="reverseRoute" :icon="'repeat'" class="reverse-route-btn" :title="$t('formActions.reverseRoute')"></map-form-btn>
       </v-col>
-      <v-col :class="{'high-resolution': $highResolution}" v-if="isEnabled('roundtrip')">
-        <map-form-btn :text="$t('formActions.roundTrip')" class="round-trip-btn" :title="$t('formActions.toggleRoundTrip')"
-          @clicked="toggleRoundTrip" :icon="'settings_backup_restore'"
-          :color="roundTripActive ? 'primary' : 'default'"></map-form-btn>
-      </v-col>
       <v-col :class="{'high-resolution': $highResolution}" v-if="isEnabled('routeImporter')">
         <route-importer class="route-importer" @contentUploaded="contentUploaded"></route-importer>
       </v-col>

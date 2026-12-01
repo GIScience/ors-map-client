@@ -110,21 +110,6 @@ export default {
         label: 'Nota mínima da rota',
         description: 'Especifica uma nota mínima para a rota. Valores das notas: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      round_trip: {
-        label: 'Rota circular'
-      },
-      round_trip_length: {
-        label: 'Distância da rota circular',
-        description: 'A distância alvo para a rota circular (note que este é um valor desejado, mas os resultados podem ser diferentes).'
-      },
-      points: {
-        label: 'Pontos',
-        description: 'O número de pontos a serem utilizados na rota. Os valores maiores criam mais rotas circulares.'
-      },
-      seed: {
-        label: 'Semente aleatória',
-        description: 'Uma semente aleatória a ser utilizada para adicionar aleatoriedade à rota gerada (min:0, max: 90)'
-      },
       avoid_polygons: {
         label: 'Polígonos a evitar',
         description: 'Polígonos a evitar'

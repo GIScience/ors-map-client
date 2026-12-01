@@ -22,9 +22,7 @@ const constants = {
     pois: 'pois',
     reverseGeocode: `${nominatimApiUrl}/reverse`
   },
-  roundTripFilterName: 'round_trip',
   avoidPolygonsFilterName: 'avoid_polygons',
-  roundTripOptionsPath: 'options.round_trip',
   avoidPolygonsOptionsPath: 'options.options.avoid_polygons',
   profileFilterName: 'profile',
   vehicleTypeFilterName: 'vehicle_type',
@@ -35,7 +33,6 @@ const constants = {
     fileImporter: 'fileImporter'
   },
   modes: {
-    roundTrip: 'roundtrip',
     directions: 'directions',
     place: 'place',
     search: 'search',
@@ -44,7 +41,6 @@ const constants = {
     timeBasedDirections: 'timeBasedDirections'
   },
   importableModes: {
-    roundTrip: 'roundtrip',
     directions: 'directions',
     isochrones: 'isochrones'
   },

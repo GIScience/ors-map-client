@@ -2,7 +2,6 @@ import Maps from '@/pages/maps/Maps'
 import store from '@/store/store'
 import RoutesResolver from '@/support/routes-resolver'
 import constants from '@/resources/constants'
-import RouteUtils from '@/support/route-utils'
 import appConfig from '@/config/app-config'
 
 const rootPath = RoutesResolver.homeUrl()
@@ -66,12 +65,11 @@ const mapRoutes = [
   {
     // The maximum number of places/points of a route is 15. so, we can have 15 places more the data parameter that
     // contains the coordinates for all the places in que query encoded in base64 format
-    // The minimum is one (because of round trip needs only one place)
     path: `${directionsPath}:placeName1${optionalPlaceNamesPath}/data/:data${embedParameters}`,
     name: 'MapDirections',
     component: Maps,
-    beforeEnter: (to) => {
-      RouteUtils.setDirectionsModeBasedOnRoute(to)
+    beforeEnter: () => {
+      store.commit('mode', constants.modes.directions)
     }
   },
   {

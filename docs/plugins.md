@@ -187,10 +187,6 @@ class PluginExample {
     // Do something when the app is loaded
   }
 
-  afterRoundtripPathDecoded(appRouteData) {
-    // Do something
-  }
-
   afterPlacePathDecoded(appRouteData) {
     // Do something
   }

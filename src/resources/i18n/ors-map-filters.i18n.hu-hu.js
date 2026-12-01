@@ -110,21 +110,6 @@ export default {
         'label': 'Legrosszabb úttípus',
         'description': 'Mezőgazdasági/erdészeti utak legrosszabb típusa. Értékek: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      'round_trip': {
-        'label': 'Körutazás'
-      },
-      'round_trip_length': {
-        'label': 'Körutazás hossza',
-        'description': 'Az útvonal kívánt hossza (ez csupán egy előnyben részesített érték, az eredmény azonban ettől eltérhet).'
-      },
-      'points': {
-        'label': 'Pontok',
-        'description': 'Az útvonal kitűzéséhez használt pontok száma. Minél több a pont, annál jobban hasonlít az út egy körre.'
-      },
-      'seed': {
-        'label': 'Véletlenszerűségi tényező',
-        'description': 'Véletlenszerűségi tényező (random seed) a létrehozott útvonal véletlenszerűségének meghatásozásához (érték: 0–90)'
-      },
       'avoid_polygons': {
         'label': 'Elkerülendő sokszögek',
         'description': 'Elkerülendő sokszögek'

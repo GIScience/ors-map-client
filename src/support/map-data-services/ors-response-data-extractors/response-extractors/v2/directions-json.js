@@ -28,7 +28,7 @@ class DirectionsJSONBuilder {
       mapViewData.routes = context.buildRoutes()
       mapViewData.isRouteData = mapViewData.hasRoutes()
       mapViewData.timestamp = context.responseData.metadata.timestamp
-      mapViewData.mode = mapViewData.places.length > 1 ? constants.modes.directions : constants.modes.roundTrip
+      mapViewData.mode = constants.modes.directions
       resolve(mapViewData)
     })
   }

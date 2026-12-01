@@ -1,4 +1,3 @@
-import OrsFilterUtil from '@/support/map-data-services/ors-filter-util'
 import OrsMapFilters from '@/config/ors-map-filters'
 import constants from '@/resources/constants'
 import utils from '@/support/utils'
@@ -82,17 +81,6 @@ const getChildrenFilterValue = (filter) => {
     }
   }
   return Object.keys(childFilter).length > 0 ? childFilter : null
-}
-
-/**
- * Determines if the round trip filter is active
- * @returns {Boolean} isRoundTrip
- */
-const isRoundTripFilterActive = () => {
-  const roundTripFilter = OrsFilterUtil.getFilterRefByName(constants.roundTripFilterName)
-  const roundTripValue = getFilterValue(roundTripFilter)
-  const isRoundTrip = roundTripValue !== null
-  return isRoundTrip
 }
 
 
@@ -591,7 +579,6 @@ const dependencyService = {
   setAvailability,
   getFilterValue,
   getChildrenFilterValue,
-  isRoundTripFilterActive,
   getFilterWithValueUpdated,
   isAvailable,
   getDependencyRelationTargetObj

@@ -2,7 +2,6 @@ import Utils from '@/support/utils'
 import Place from '@/models/place'
 import lodash from 'lodash'
 import store from '@/store/store'
-import constants from '@/resources/constants'
 
 const RouteUtils = {
 
@@ -122,20 +121,6 @@ const RouteUtils = {
       parsedData = str
     }
     return parsedData
-  },
-
-  /**
-   * Set the directions mode based on the target route
-   * considering the places on the URL params
-   * @param {*} routeTo
-   */
-  setDirectionsModeBasedOnRoute (routeTo) {
-    const placeNameParams = lodash.pickBy(routeTo.params, function (value, key) {
-      return key.startsWith('placeName') && value !== undefined
-    })
-    const placeNameParamsAmount = Object.keys(placeNameParams).length
-    const currentMode = placeNameParamsAmount === 1 ? constants.modes.roundTrip : constants.modes.directions
-    store.commit('mode', currentMode)
   }
 }
 

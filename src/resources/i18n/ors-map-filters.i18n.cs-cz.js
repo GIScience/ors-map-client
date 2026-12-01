@@ -109,21 +109,6 @@ export default {
         label: 'Minimální stupeň trasy',
         description: 'Určuje minimální stoupání trasy. Hodnoty stupně: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      round_trip: {
-        label: 'Cesta tam a zpět'
-      },
-      round_trip_length: {
-        label: 'Délka cesty tam a zpět',
-        description: 'Cílová délka trasy (upozorňujeme, že se jedná o preferovanou hodnotu, ale výsledky se mohou lišit).'
-      },
-      points: {
-        label: 'Body',
-        description: 'Počet bodů, které se mají na trase použít. Větší počty bodů vytvářejí více kruhové trasy.'
-      },
-      seed: {
-        label: 'Náhodné rozmístění',
-        description: 'Náhodné rozmístění, které se použije pro přidání náhodnosti do generované trasy (min:0, max: 90).'
-      },
       avoid_polygons: {
         label: 'Vyhnout se polygonům',
         description: 'Vyhnout se polygonům'

@@ -44,8 +44,8 @@ const appConfig = {
 
   autoSelectFirstExactAddressMatchOnSearchEnter: true, // If the first exact address match must be auto selected when the user type a text and in the place search and hit enter/return
 
-  disabledActionsForIsochrones: ['roundtrip', 'routeImporter'], // Possible values: `addPlaceInput`, `clearPlaces`, `reverseRoute`, `roundtrip`, `routeImporter`
-  disabledActionsForPlacesAndDirections: ['routeImporter'], // // Possible values: `addPlaceInput`, `clearPlaces`, `reverseRoute`, `roundtrip`, `routeImporter`
+  disabledActionsForIsochrones: ['routeImporter'], // Possible values: `addPlaceInput`, `clearPlaces`, `reverseRoute`, `routeImporter`
+  disabledActionsForPlacesAndDirections: ['routeImporter'], // Possible values: `addPlaceInput`, `clearPlaces`, `reverseRoute`, `routeImporter`
   supportsPlacesAndDirections: true, // If the whole places and directions feature is supported/enabled in the application
   supportsIsochrones: false, // If isochrones is supported/enabled in the application
   supportsMapFiltersOnSidebar: true, // if the filters options box is present/enabled in the app

@@ -99,16 +99,4 @@ describe('<FormFields />', () => {
     cy.get('@updatedSpy').should('have.been.called')
   })
 
-  it('should render form-fields in roundtrip', () => {
-    new AppLoader().fetchApiInitialData()
-    store.commit('mode', constants.modes.roundTrip)
-    OrsParamsParser.setFilters({zoom: 10}, OrsMapFilters, constants.services.directions)
-    const props = { parameters: OrsMapFilters, parentIndex: 0, level: 0 }
-
-    cy.mount(FormFields, {propsData: props, i18n: i18n, store: store})
-    cy.spy(FormFields.methods, 'fieldUpdated').as('fieldUpdatedSpy')
-    cy.get('.form-fields')
-    cy.get('.generate-random').click()
-    cy.get('@fieldUpdatedSpy').should('have.been.calledOnce')
-  })
 })

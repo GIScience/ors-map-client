@@ -109,21 +109,6 @@ export default {
         'label': 'Condizione minimale del percorso',
         'description': 'Specifica il grado minimo di condizione del percorso. Valore dei gradi: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      'round_trip': {
-        'label': 'Andata e ritorno'
-      },
-      'round_trip_length': {
-        'label': 'Lunghezza del viaggio di andata e ritorno',
-        'description': 'Valore predefinito di lunghezza del percorso di andata e ritorno (nota che questo è un valore di preferenza, la lunghezza risultata potrebbe essere diversa).'
-      },
-      'points': {
-        'label': 'Punti',
-        'description': 'Il numero di punti da usare su un percorso. Valori alti creano percorsi circolari.'
-      },
-      'seed': {
-        'label': 'Indice casuale',
-        'description': 'Indice casuale da usare per aggiungere un grado di casualità al percorso da generare (minimo: 0, massimo: 90)'
-      },
       'avoid_polygons': {
         'label': 'Poligoni da evitare',
         'description': 'Il percorso o le isocrone eviteranno il campo specificato'

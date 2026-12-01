@@ -57,8 +57,9 @@ export default {
     departHourChange() {
       const column = `${this.doy}_${this.selectedTOD}`
       let appRouteData = this.$store.getters.appRouteData
-      if (appRouteData.options.options) {
-        appRouteData.options.options.profile_params.weightings.csv_column = column
+      const weightings = appRouteData.options.options?.profile_params?.weightings
+      if (weightings) {
+        weightings.csv_column = column
         EventBus.$emit('appRouteDataChanged', appRouteData)
       } else {
         EventBus.$emit('new-csv-column', column)
@@ -66,14 +67,16 @@ export default {
     }
   },
   created() {
-    if (!this.$store.getters.appRouteData.options.options) {
+    // Urls without a stored csv column (e.g. old links) fall back to the current time
+    const storedColumn = this.$store.getters.appRouteData.options.options?.profile_params?.weightings?.csv_column
+    if (!storedColumn) {
       const currentTime = new Date()
       const currentHour = currentTime.getHours()
       const currentMinute = currentTime.getMinutes()
       this.doy = monthToDOY(currentTime.getMonth())
       this.selectedTOD = getTimeOfDay(currentHour, currentMinute)
     } else {
-      const stored = this.$store.getters.appRouteData.options.options.profile_params.weightings.csv_column.split('_')
+      const stored = storedColumn.split('_')
       this.doy = parseInt(stored[0])
       this.selectedTOD = parseInt(stored[1])
     }

@@ -22,8 +22,7 @@ export default {
   data: () => ({
     mode: constants.modes.isochrones,
     mapViewData: new MapViewData(),
-    places: [new Place()],
-    roundTripActive: false
+    places: [new Place()]
   }),
   components: {
     PlaceInput,
@@ -140,13 +139,6 @@ export default {
       })
     },
     /**
-     * Toggle round trip
-     */
-    toggleRoundTrip () {
-      this.roundTripActive = !this.roundTripActive
-    },
-
-    /**
      * Set a suggested place as the selected one for a given place input
      * @param {*} data - can be the place object or an object containing the place
      */
@@ -254,7 +246,7 @@ export default {
             EventBus.$emit('showLoading', false)
           })
         } else {
-          // There are no enough places or round trip to be routed
+          // There are not enough places to be routed
           resolve({})
         }
       })

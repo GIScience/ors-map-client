@@ -137,7 +137,7 @@ field = {
   ],
   items: List[Object], // containing the options that will be present in the field. This mostly used to outsource the items, when it is a big list.
   itemValue: String, // like 'value' - used in combination with items and to determine which property in each item from items should be used as the option value.
-  translation_key: String, // an specific key in the translation resource that should be used to generate the UI text, like 'round_trip_length',
+  translation_key: String, // an specific key in the translation resource that should be used to generate the UI text, like 'avoid_polygons',
   multiplyValueBy: Number, // the multiplier that must be used to multiply the value for before the API request is built. It is used to avoid big numbers in the UI, like meters/kilometers
 };
 ```

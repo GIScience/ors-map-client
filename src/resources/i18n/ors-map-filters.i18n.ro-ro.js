@@ -103,21 +103,6 @@ export default {
         label: 'Gradul minim al traseului',
         description: 'Specifică nivelul minim al traseului. Valori ale gradului: https://wiki.openstreetmap.org/wiki/Key:tracktype',
       },
-      round_trip: {
-        label: 'Călătorie dus-întors',
-      },
-      round_trip_length: {
-        label: 'Lungimea călătoriei dus-întors',
-        description: 'Lungimea țintă a traseului (rețineți că aceasta este o valoare preferată, dar rezultatele pot fi diferite).',
-      },
-      points: {
-        label: 'Puncte',
-        description: 'Numărul de puncte care trebuie utilizate pe traseu. Valorile mai mari creează trasee mai circulare.',
-      },
-      seed: {
-        label: 'Sămânță aleatorie',
-        description: 'O sămânță aleatorie care să fie utilizată pentru a adăuga aleatorism la ruta generată (min:0, max: 90)',
-      },
       avoid_polygons: {
         label: 'Evitați poligoanele',
         description: 'Evitați poligoanele',

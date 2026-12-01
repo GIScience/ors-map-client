@@ -110,21 +110,6 @@ export default {
         'label': 'Puntuación mínima de la ruta',
         'description': 'Especifica una puntuación mínima para la ruta. Valores de las notas: https://wiki.openstreetmap.org/wiki/Key:tracktype'
       },
-      'round_trip': {
-        'label': 'Ruta circular'
-      },
-      'round_trip_length': {
-        'label': 'Distancia de la ruta circular',
-        'description': 'La distancia objetivo para la ruta circular (tenga en cuenta que este es un valor deseado, pero los resultados pueden ser diferentes).'
-      },
-      'points': {
-        'label': 'Puntos',
-        'description': 'El número de puntos a utilizar para la ruta. Los valores más grandes crean rutas más circulares.'
-      },
-      'seed': {
-        'label': 'Semilla aleatoria',
-        'description': 'Una semilla aleatoria que se utilizará para añadir aleatoriedad a la ruta generada (min:0, max: 90)'
-      },
       'avoid_polygons': {
         'label': 'Polígonos a evitar',
         'description': 'Polígonos a evitar'

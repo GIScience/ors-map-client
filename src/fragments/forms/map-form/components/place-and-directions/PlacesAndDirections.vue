@@ -52,7 +52,6 @@
             @addPlaceInput="addInput"
             @clearPlaces="clearPlaces"
             @reverseRoute="reverseRoute"
-            @toggleRoundTrip="toggleRoundTrip"
             @contentUploaded="contentUploaded">
           </form-actions>
       </v-row>
@@ -61,7 +60,6 @@
         <route-details :map-view-data="mapViewData"></route-details>
         <br/>
       </template>
-      <round-trip v-if="$store.getters.mode === constants.modes.roundTrip" @changed="roundTripFilterChanged"></round-trip>
       <!--<box v-if="$store.getters.mode === constants.modes.directions" background="white" no-shadow>
         <div slot="header">
           <h3>{{$t('global.parameters')}}</h3>

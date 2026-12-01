@@ -1,6 +1,5 @@
 import RouteImporter from '@/fragments/forms/route-importer/RouteImporter.vue'
 import MapFormBtn from '@/fragments/forms/map-form-btn/MapFormBtn.vue'
-import constants from '@/resources/constants'
 import appConfig from '@/config/app-config'
 
 export default {
@@ -29,21 +28,12 @@ export default {
      */
     canAddPlaceInput () {
       return this.placeInputs < appConfig.maxPlaceInputs
-    },
-    roundTripActive () {
-      return this.$store.getters.mode === constants.modes.roundTrip
     }
   },
   methods: {
     isEnabled (action) {
       const disabled = this.disabledActions
       return !disabled.includes(action)
-    },
-    /**
-     * Toggle round trip
-     */
-    toggleRoundTrip () {
-      this.$emit('toggleRoundTrip')
     },
     /**
      * Add a place input

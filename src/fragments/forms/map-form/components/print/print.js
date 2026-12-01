@@ -90,7 +90,6 @@ export default {
       // Define the printing template based on the `mode`
       switch (this.localMapViewData.mode) {
         case constants.modes.directions:
-        case constants.modes.roundTrip:
           PrintTemplateClass = Vue.extend(PrintDirections)
           break
         case constants.modes.place:

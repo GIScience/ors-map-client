@@ -15,7 +15,6 @@ export default {
     orderByClosestPlaces: 'Comandați prin locuri mai apropiate de locația dumneavoastră',
     expandAltitudeChart: 'Extindeți graficul',
     errorRenderingContentUploaded: 'Eroare la redarea conținutului încărcat. Verificați formatul și conținutul fișierului',
-    roundTrip: 'Călătorie dus-întors',
     notPossibleToCalculateRoute: 'O rută nu a putut fi calculată folosind unul dintre locurile selectate',
     apiError: {
       2000: 'Nu se poate analiza cererea JSON',

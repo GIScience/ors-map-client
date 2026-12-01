@@ -18,7 +18,6 @@ import lodash from 'lodash'
 import AltitudePreview from './components/altitude-preview/AltitudePreview'
 import RouteDetails from './components/route-details/RouteDetails.vue'
 import PlaceDetails from './components/place-details/PlaceDetails.vue'
-import RoundTrip from './components/round-trip/RoundTrip.vue'
 import TimeBasedRoute from './components/time-based-route/TimeBasedRoute.vue'
 import FormActions from '../form-actions/FormActions'
 import MapFormMixin from '../map-form-mixin'
@@ -30,7 +29,6 @@ export default {
   data: () => ({
     mapViewData: new MapViewData(),
     places: [new Place()],
-    roundTripActive: false,
     placeFocusIndex: null
   }),
   components: {
@@ -41,7 +39,6 @@ export default {
     Draggable,
     FieldsContainer,
     AltitudePreview,
-    RoundTrip,
     FormActions,
     MapFormBtn,
     TimeBasedRoute
@@ -228,10 +225,8 @@ export default {
         // and. If the app is, for example in place mode
         // there is nothing to be done
         let readyToDirections = (context.$store.getters.mode === constants.modes.directions)
-        let hasRoundTripInAppRoute = lodash.get(context, '$store.getters.appRouteData.options.options.round_trip')
-        let readyToRoundTrip = (context.$store.getters.mode === constants.modes.roundTrip && hasRoundTripInAppRoute)
 
-        if (context.active && (readyToDirections || readyToRoundTrip)) {
+        if (context.active && readyToDirections) {
           context.updateAppRoute()
         }
       })
@@ -516,7 +511,7 @@ export default {
      * and render the map with these data (place or route)
      */
     loadData() {
-      const validModes = [constants.modes.place, constants.modes.directions, constants.modes.roundTrip]
+      const validModes = [constants.modes.place, constants.modes.directions]
       this.places = this.$store.getters.appRouteData.places.slice(0)
       if (validModes.includes(this.$store.getters.mode) && this.places.length > 0) {
         // Gets the data extracted from the app route (from the url) and parse and populate
@@ -552,18 +547,7 @@ export default {
       // This method does not deal with search mode, because when in search mode
       // th SimplePlaceSearch component will catch this case and list the results
       if (this.$store.getters.mode !== constants.modes.search) {
-        const isRoundTrip = this.$store.getters.mode === constants.modes.roundTrip
-
-        // Just enter here if we are dealing with directions round trip.
-        // If there are more than 1 place, then it is directions mode.
-        // If there is only one place, and it is round trip, then we are also
-        // dealing with directions, but a special directions (a round trip directions!)
-        let context = this
-        if (isRoundTrip && this.getFilledPlaces().length === 1) {
-          this.calculateDirections().then((mapViewData) => {
-            context.mapViewData = mapViewData
-          })
-        } else if (this.places.length > 1) {
+        if (this.places.length > 1) {
           this.prepareDirectionsViewAndData()
         } else if (this.places.length === 1) {
           this.setViewMode(constants.modes.place)
@@ -673,7 +657,7 @@ export default {
       return new Promise((resolve) => {
         const places = context.getFilledPlaces()
 
-        if (places.length > 1 || context.$store.getters.mode === constants.modes.roundTrip) {
+        if (places.length > 1) {
           context.showInfo(context.$t('placesAndDirections.calculatingRoute'), {timeout: 0})
           EventBus.$emit('showLoading', true)
 
@@ -704,7 +688,7 @@ export default {
             EventBus.$emit('showLoading', false)
           })
         } else {
-          // There are no enough places or round trip to be routed
+          // There are not enough places to be routed
           resolve({})
         }
       })
@@ -750,20 +734,11 @@ export default {
 
     /**
      * Set the view mode
-     * @param {String} mode directions|place|roundTrip|null
+     * @param {String} mode directions|place|null
      */
     setViewMode(mode = null) {
       if (mode === null) {
-        if (this.places.length === 1) {
-          // Set roundTrip mode if appRouteData options contains round trip data
-          if (this.lodash.get(this.$store.getters.appRouteData.options, constants.roundTripOptionsPath)) {
-            mode = constants.modes.roundTrip
-          } else {
-            mode = constants.modes.place
-          }
-        } else {
-          mode = constants.modes.directions
-        }
+        mode = this.places.length === 1 ? constants.modes.place : constants.modes.directions
       }
       this.$store.commit('mode', mode)
     },
@@ -952,44 +927,6 @@ export default {
         this.resetStateToSinglePlace()
       }
       this.searching = true
-    },
-
-    /**
-     * Toggle the round trip state view mode
-     */
-    toggleRoundTrip() {
-      // If it is in roundTrip mode, we must be reset to single place mode
-      // If it is in single place or directions mode, it must be reset
-      // to single place. So, in all cases, we must run resetStateToSinglePlace
-      this.mapViewData = new MapViewData()
-      const appRouteData = this.$store.getters.appRouteData
-
-      if (this.$store.getters.mode === constants.modes.roundTrip) {
-        // Remove round trip from appRouteData if present
-        let filterPath = `appRouteData.options.options[${constants.roundTripFilterName}]`
-        if (this.lodash.get(appRouteData, filterPath)) {
-          delete appRouteData.options.options[constants.roundTripFilterName]
-        }
-        this.$store.commit('appRouteData', appRouteData)
-        this.setViewMode(constants.modes.place)
-      } else {
-        if (this.$store.getters.mode === constants.modes.directions) {
-          appRouteData.places = this.places = this.getFilledPlaces().slice(0, 1)
-          this.$store.commit('appRouteData', appRouteData)
-        }
-        this.setViewMode(constants.modes.roundTrip)
-      }
-      this.updateAppRoute()
-    },
-
-    /**
-     * Handles the round trip filter change
-     * If only one place is filled, update the app route
-     */
-    roundTripFilterChanged() {
-      if (this.places.length === 1 && !this.places[0].isEmpty()) {
-        this.updateAppRoute()
-      }
     },
 
     /**
