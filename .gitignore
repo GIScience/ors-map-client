@@ -41,3 +41,4 @@ yarn-error.log*
 
 # aois geojsons:
 /public/aois/*
+.env
