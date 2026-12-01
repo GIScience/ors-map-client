@@ -69,6 +69,13 @@ import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
 import 'leaflet/dist/leaflet.css'
 import {buildExtraHighlightPolylineData} from '@/support/heal-utils'
 
+const MIN_VISIBLE_REGION_PX = 100
+
+function hasEnoughOverlap(viewMin, viewMax, regionMin, regionMax) {
+  const requiredOverlap = Math.min(MIN_VISIBLE_REGION_PX, regionMax - regionMin)
+  return Math.min(viewMax, regionMax) - Math.max(viewMin, regionMin) >= requiredOverlap
+}
+
 export default {
   components: {
     LMap,
@@ -140,6 +147,8 @@ export default {
   data() {
     return {
       regionLayer: null,
+      regionBounds: null,
+      isFittingRegion: false,
       region: {},
       tileProviders: [], // list of tiles provider that will be set via setProviders
       wmsOverlayerTileProviders: [], // list of WMS overlay tiles provider that will be set via setProviders
@@ -1890,8 +1899,10 @@ export default {
           const coords = [[[90, -180], [90, 180], [-90, 180], [-90, -180]], ...holes]
 
           const bounds = Leaflet.geoJSON(context.region).getBounds()
-          map.setMaxBounds(bounds)
-          map.fitBounds(bounds, {padding: [20, 20], maxZoom: 18})
+          context.regionBounds = markRaw(bounds)
+          map.off('moveend', context.keepRegionInView)
+          map.on('moveend', context.keepRegionInView)
+          context.fitRegion(map)
 
           context.regionLayer = markRaw(Leaflet.polygon(coords, {
             color: 'red', fillColor: '#000', opacity: 1, weight: 1, fillOpacity: 0.3
@@ -1899,6 +1910,36 @@ export default {
 
         })
       }
+    },
+    fitRegion(map) {
+      map.fitBounds(this.regionBounds, {padding: [20, 20], maxZoom: 18})
+    },
+    isRegionVisible(map) {
+      const zoom = map.getZoom()
+      const view = map.getPixelBounds()
+      const region = Leaflet.bounds(
+        map.project(this.regionBounds.getNorthWest(), zoom),
+        map.project(this.regionBounds.getSouthEast(), zoom)
+      )
+      return hasEnoughOverlap(view.min.x, view.max.x, region.min.x, region.max.x) &&
+        hasEnoughOverlap(view.min.y, view.max.y, region.min.y, region.max.y)
+    },
+    /**
+     * Snap back to the whole region of interest when it is (almost) out of view
+     */
+    keepRegionInView(event) {
+      const map = event.target
+      if (!this.regionBounds || this.isFittingRegion || this.isRegionVisible(map)) {
+        return
+      }
+      // Leaflet starts the drag inertia animation in the next frame. Fitting
+      // after that stops it instead of letting it move the map away again.
+      requestAnimationFrame(() => {
+        // fitBounds stops a running pan animation, which fires moveend synchronously
+        this.isFittingRegion = true
+        this.fitRegion(map)
+        this.isFittingRegion = false
+      })
     },
     loadRegion(country, state, city) {
       try {
