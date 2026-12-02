@@ -33,8 +33,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-      fixtures: fileURLToPath(new URL('./cypress/fixtures', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url))
     },
     extensions: ['.mjs', '.js', '.json', '.vue']
   },

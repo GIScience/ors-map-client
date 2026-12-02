@@ -1,7 +1,6 @@
 allowBuilds:
   '@parcel/watcher': false
   core-js: false
-  cypress: true
   es5-ext: false
 minimumReleaseAgeExclude:
   - vue-router@5.6.0

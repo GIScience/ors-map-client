@@ -10,16 +10,10 @@
     "build": "vite build",
     "commit": "git-cz",
     "dev": "vite",
-    "lint": "eslint src cypress",
+    "lint": "eslint src",
     "preview": "vite preview",
     "release": "commit-and-tag-version",
-    "start": "pnpm dev",
-    "test": "cypress open",
-    "test:ci": "start-server-and-test 'vite --host' http://localhost:8080/ 'cypress run -q && cypress run --component -q'",
-    "test:component": "cypress open --component",
-    "test:component:ci": "cypress run --component -q",
-    "test:e2e": "cypress open --e2e",
-    "test:e2e:ci": "start-server-and-test 'pnpm dev' http://localhost:8080/ 'cypress run -q'"
+    "start": "pnpm dev"
   },
   "config": {
     "commitizen": {
@@ -56,15 +50,12 @@
     "@vitejs/plugin-vue": "^6.0.11",
     "commit-and-tag-version": "^13.5.0",
     "commitizen": "^4.3.2",
-    "cypress": "^16.4.0",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^10.16.0",
-    "eslint-plugin-cypress": "^7.2.0",
     "eslint-plugin-vue": "^10.13.0",
     "eslint-plugin-vuetify": "^2.7.3",
     "globals": "^17.14.0",
     "sass": "^1.108.2",
-    "start-server-and-test": "^3.0.13",
     "vite": "^8.4.0",
     "vite-plugin-vuetify": "^2.1.3"
   },

@@ -33,10 +33,6 @@ yarn-error.log*
 
 /images
 
-# cypress tests
-/cypress/videos/
-/cypress/screenshots/
-/cypress/downloads/
 /nginx/
 
 # aois geojsons:

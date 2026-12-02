@@ -4,7 +4,6 @@
 .editorconfig
 .gitignore
 .versionrc
-cypress
 tests
 docs
 node_modules

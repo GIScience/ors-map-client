@@ -10,8 +10,6 @@ RUN apk --no-cache add 'git>=2.38' \
 # Add diretories with necessary config files
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json /opt/client/
 
-# The Cypress binary is only needed for tests
-ENV CYPRESS_INSTALL_BINARY=0
 RUN pnpm install --frozen-lockfile
 
 COPY src /opt/client/src

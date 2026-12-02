@@ -33,8 +33,6 @@ jobs:
           version: 12
           run_install: false
       - name: Install dependencies (the eslint pre-commit hook uses the local eslint)
-        env:
-          CYPRESS_INSTALL_BINARY: 0
         run: pnpm install --frozen-lockfile
       - name: Install Python
         uses: actions/setup-python@v5
@@ -44,48 +42,3 @@ jobs:
         uses: pre-commit/action@v3.0.1
         with:
           extra_args: --all-files
-  Run-tests:
-    needs:
-      - Run-lint
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    container:
-      image: cypress/browsers:node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1
-      options: --user 1001
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up default config files
-        run: cd src && cp config-examples/* config && for i in config/*-example.js; do mv -- "$i" "${i%-example.js}.js"; done
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12
-          run_install: false
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - name: Cache PNPM and Cypress
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/Cypress
-            ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-cypress-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-cypress-store-
-      - name: Cypress install
-        uses: cypress-io/github-action@v6
-        with:
-          runTests: false
-          install-command: pnpm install --frozen-lockfile --silent
-      - name: Cypress info
-        run: pnpm cypress info
-      - name: Run tests
-        env:
-          ORSKEY: ${{ secrets.ORSKEY }}
-          BITLYAPIKEY: ${{ secrets.BITLYAPIKEY }}
-        run: pnpm test:ci

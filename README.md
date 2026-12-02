@@ -127,42 +127,6 @@ pnpm preview
 The optional `ORSKEY` and `BITLYAPIKEY` environment variables are read when the dev server
 or the build starts (`.env` files are not loaded).
 
-## Tests
-
-Testing is done using the [cypress](https://docs.cypress.io) testing framework.
-
-All tests (End-to-end(e2e), component and unit) can be executed by running:
-
-```sh
-pnpm test:ci
-```
-
-During development, you start the development server and use the following command which opens the cypress UI interface
-to view the test output and hot reload after making changes:
-
-```shell
-# and do 'pnpm dev' before
-pnpm test
-```
-
-You can run tests in any standard browser that you have installed.
-If you are new to cypress check out
-the "[Getting started](https://docs.cypress.io/guides/getting-started/opening-the-app)"
-documentation, and keep it close.
-An overview on the usable [assertions](https://docs.cypress.io/guides/references/assertions) will help with simple
-test cases.
-
-### Structure
-
-Component tests should be written in the component itself e.g.
-`../fragments/MyComponent.cy.js` for `../fragments/MyComponent.vue`
-
-Unit tests for js source files should be created in a separate `./__tests__` folder next to the source file and for the
-sake of
-clarity be named the same e.g. `../support/__tests__/utils.cy.js` for `../support/utils.js`
-
-End-to-end tests should be created in `./cypress/e2e/test-name.cy.js`
-
 ## Report a bug
 
 If you identified a bug, please [create an issue](https://github.com/GIScience/ors-map-client/issues/new) with thorough
