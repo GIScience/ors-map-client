@@ -74,6 +74,7 @@
         <ors-l-polyline not-active
           :color="alternativeRouteColor"
           @click="alternativeRouteIndexSelected(alternativeRoute.properties.index, $event)"
+          :title="routeTitle(alternativeRoute.properties.index)"
           :route="alternativeRoute" >
         </ors-l-polyline>
       </template>
@@ -83,6 +84,7 @@
           :focused-poly-index="highlightedRoutePointIndex"
           @addStopViaPolylineDrag="addStopViaPolylineDrag"
           :route="activeRouteData"
+          :title="routeTitle($store.getters.activeRouteIndex)"
           :tooltip-icon="routingProfileIcon">
         </ors-l-polyline>
       </template>

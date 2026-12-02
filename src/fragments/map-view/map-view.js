@@ -802,6 +802,10 @@ export default {
       EventBus.$emit('activeRouteIndexChanged', index)
       this.setActiveRouteIndex(index)
     },
+
+    routeTitle(index) {
+      return index === 0 ? this.$t('routeDetails.heatRoute') : this.$t('routeDetails.fastestRoute')
+    },
     /**
      * Change the current active route index
      * @param {*} index

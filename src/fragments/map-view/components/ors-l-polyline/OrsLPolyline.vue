@@ -12,6 +12,7 @@
       :weight="weight"
       :opacity="routeOpacity"
       :color="color">
+      <l-tooltip v-if="notActive && title" :options="{sticky: true}">{{ title }}</l-tooltip>
     </l-polyline>
   </div>
 </template>

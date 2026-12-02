@@ -1,5 +1,5 @@
 import OrsExtendedPolyline from './ors-extended-polyline'
-import {LPolyline} from '@vue-leaflet/vue-leaflet'
+import {LPolyline, LTooltip} from '@vue-leaflet/vue-leaflet'
 import GeoUtils from '@/support/geo-utils'
 import Utils from '@/support/utils'
 import lodash from 'lodash'
@@ -13,7 +13,8 @@ export default {
     }
   },
   components: {
-    LPolyline
+    LPolyline,
+    LTooltip
   },
   props: {
     options: {
@@ -49,6 +50,10 @@ export default {
       default: false
     },
     tooltipIcon: {
+      type: String,
+      required: false
+    },
+    title: {
       type: String,
       required: false
     }
@@ -185,6 +190,9 @@ export default {
         const summaryCopy = Object.assign({}, this.route.summary)
         const humanizedData = GeoUtils.getHumanizedTimeAndDistance(summaryCopy, this.$tm('global.units'))
         let tooltipInnerContent = ''
+        if (this.title) {
+          tooltipInnerContent += `<div style="font-weight:bold;margin-bottom:4px;">${this.title}</div>`
+        }
         if (humanizedData.duration) {
           tooltipInnerContent += `<b>${humanizedData.duration}</b><br>`
         }

@@ -1,9 +1,9 @@
-import { defineAsyncComponent } from 'vue'
 import dependencyService from '@/support/dependency-service.js'
 import defaultMapSettings from '@/config/default-map-settings'
 import SliderCombo from '../slider-combo/SliderCombo.vue'
 
 export default {
+  name: 'FormFields',
   props: {
     parameters: {
       required: true
@@ -248,8 +248,6 @@ export default {
     }
   },
   components: {
-    SliderCombo,
-    // Avoid cyclic dependency by loading components asynchronously
-    'form-fields': defineAsyncComponent(() => import('./FormFields.vue'))
+    SliderCombo
   }
 }
