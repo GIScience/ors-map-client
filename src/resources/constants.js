@@ -1,6 +1,6 @@
-// Geocoding (search, autocomplete and reverse) uses the HeiGIT Nominatim API.
+// Geocoding (search, autocomplete and reverse) uses the HeiGIT Photon API.
 // Full urls are used, so it does not depend on the `apiBaseUrl` map setting
-const nominatimApiUrl = 'https://api.heigit.org/nominatim/v1'
+const photonApiUrl = 'https://api.heigit.org/photon/v1'
 
 const constants = {
   apiVersion: '5.0',
@@ -9,9 +9,9 @@ const constants = {
   endpoints: {
     directions: 'directions',
     isochrones: 'isochrones',
-    geocodeSearch: `${nominatimApiUrl}/search`,
-    autocomplete: `${nominatimApiUrl}/search`,
-    reverseGeocode: `${nominatimApiUrl}/reverse`
+    geocodeSearch: `${photonApiUrl}/api`,
+    autocomplete: `${photonApiUrl}/api`,
+    reverseGeocode: `${photonApiUrl}/reverse`
   },
   avoidPolygonsFilterName: 'avoid_polygons',
   avoidPolygonsOptionsPath: 'options.options.avoid_polygons',

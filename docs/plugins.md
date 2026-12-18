@@ -241,7 +241,7 @@ class PluginExample {
 
   placeSearchArgsCreated(args) {
     // args = {text: String, size: Number, boundary_bbox: [[minLat, minLng], [maxLat, maxLng]]}
-    // used for the Nominatim search (https://api.heigit.org/nominatim/v1/search)
+    // used for the Photon search (https://api.heigit.org/photon/v1/api)
   }
 
   autocompleteArgsCreated(args) {
@@ -351,7 +351,7 @@ class PluginExample {
   }
 
   placeSearchPromisesDefined(promises) {
-    // One promise, for the Nominatim search, is created. It resolves a GeoJSON FeatureCollection.
+    // One promise, for the Photon search, is created. It resolves a GeoJSON FeatureCollection.
     // You could potentially replace it or add more promises that resolve feature collections.
     return promises;
   }

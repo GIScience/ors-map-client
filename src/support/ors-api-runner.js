@@ -7,7 +7,7 @@ import store from '@/store/store'
 import lodash from 'lodash'
 
 import OrsApiClient from 'openrouteservice-js'
-import NominatimGeocoder from '@/support/nominatim-geocoder'
+import PhotonGeocoder from '@/support/photon-geocoder'
 
 function getCustomEndpointSettings(apiBaseUrl, endpoint) {
   let host
@@ -93,7 +93,7 @@ const Directions = (places, customArgs = null) => {
 }
 
 /**
- * Get the settings used for the geocoding requests (Nominatim)
+ * Get the settings used for the geocoding requests (Photon)
  * @param {String} endpointKey - key of the endpoint in mapSettings.endpoints
  * @returns {Object} {apiBaseUrl, endpoint, apiKey, language}
  */
@@ -118,7 +118,7 @@ const Geocode = (term, size = 10) => {
   const args = OrsParamsParser.buildPlaceSearchArgs(term)
   args.size = size
   return new Promise((resolve, reject) => {
-    NominatimGeocoder.search({
+    PhotonGeocoder.search({
       ...getGeocoderSettings('geocodeSearch'),
       text: args.text,
       size: args.size,
@@ -144,7 +144,7 @@ const ReverseGeocode = (lat, lng, size = 10) => {
   const args = OrsParamsParser.buildReverseSearchArgs(lat, lng)
   const [argsLat, argsLng] = args.point.lat_lng
   return new Promise((resolve, reject) => {
-    NominatimGeocoder.reverse({
+    PhotonGeocoder.reverse({
       ...getGeocoderSettings('reverseGeocode'),
       lat: argsLat,
       lng: argsLng
@@ -161,7 +161,7 @@ const ReverseGeocode = (lat, lng, size = 10) => {
  * Run a search for places given a term, restricted to the
  * area (bounding box) of the selected city
  * @param {*} term
- * @param {*} quantity - default 40 (the maximum returned by Nominatim)
+ * @param {*} quantity - default 40
  * @returns {Promise}
  */
 const PlacesSearch = (term, quantity = 40) => {
@@ -169,7 +169,7 @@ const PlacesSearch = (term, quantity = 40) => {
     const args = OrsParamsParser.buildPlaceSearchArgs(term)
     args.size = quantity
 
-    let promises = [NominatimGeocoder.search({
+    let promises = [PhotonGeocoder.search({
       ...getGeocoderSettings('geocodeSearch'),
       text: args.text,
       size: args.size,
