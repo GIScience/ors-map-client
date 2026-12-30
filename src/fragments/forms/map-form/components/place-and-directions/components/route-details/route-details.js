@@ -43,9 +43,6 @@ export default {
     hasRoutes () {
       return this.localMapViewData.isRouteData
     },
-    shareUrl () {
-      return location.href
-    },
     panelExtended () {
       return this.localMapViewData.routes.length > 0 ? this.$store.getters.activeRouteIndex : null
     },

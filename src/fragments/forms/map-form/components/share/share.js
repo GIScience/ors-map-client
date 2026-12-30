@@ -5,6 +5,7 @@ import constants from '@/resources/constants'
 export default {
   data: () => ({
     isShareModalOpen: false,
+    currentUrl: null,
     shareUrl: null,
     isShortened: false
   }),
@@ -15,9 +16,6 @@ export default {
     }
   },
   computed: {
-    currentUrl () {
-      return this.url || location.href
-    },
     embedCode () {
       let code = `<iframe style='border:none' width='100%' height='100%'  src="${this.currentUrl}/embed/${this.$store.getters.mapSettings.locale}"></iframe>`
       return code
@@ -47,6 +45,8 @@ export default {
       this.isShortened = !this.isShortened
     },
     openShare () {
+      this.currentUrl = this.url || location.href
+      this.isShortened = false
       this.shareUrl = this.currentUrl
       this.isShareModalOpen = true
     },
