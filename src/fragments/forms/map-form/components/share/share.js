@@ -7,6 +7,7 @@ export default {
     isShareModalOpen: false,
     currentUrl: null,
     shareUrl: null,
+    shortRequestId: 0,
     isShortened: false
   }),
   props: {
@@ -30,27 +31,31 @@ export default {
      * Toggle the url short/full
      */
     toggleShortUrl () {
-      if (this.isShortened) {
-        this.shareUrl = this.currentUrl
-      } else {
-        let context = this
-        this.short().then((shortUrl => {
-          context.shareUrl = shortUrl
-          context.isShortened = true
-          context.showSuccess(context.$t('share.urlShortened'), { timeout: 2000 })
-        })).catch(() => {
-          context.showError(context.$t('share.shorteningNotPossible'), { timeout: 2000 })
-        })
-      }
+      const requestId = ++this.shortRequestId
       this.isShortened = !this.isShortened
+      if (!this.isShortened) {
+        this.shareUrl = this.currentUrl
+        return
+      }
+      this.short().then(shortUrl => {
+        if (requestId !== this.shortRequestId) return
+        this.shareUrl = shortUrl
+        this.showSuccess(this.$t('share.urlShortened'), { timeout: 2000 })
+      }).catch(() => {
+        if (requestId !== this.shortRequestId) return
+        this.isShortened = false
+        this.showError(this.$t('share.shorteningNotPossible'), { timeout: 2000 })
+      })
     },
     openShare () {
+      this.shortRequestId++
       this.currentUrl = this.url || location.href
       this.isShortened = false
       this.shareUrl = this.currentUrl
       this.isShareModalOpen = true
     },
     closeShare () {
+      this.shortRequestId++
       this.isShareModalOpen = false
     },
     /**
@@ -96,13 +101,13 @@ export default {
       const apiKey = appConfig.bitlyApiKey
       const login = appConfig.bitlyLogin
 
-      let publicUrl = location.href
+      let publicUrl = this.currentUrl
 
       // The bit.ly service does not work with localhost.
       // So we always replace the current host by the public host
       if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
         const baseUrl = `${location.protocol}//${location.host}`
-        publicUrl = location.href.replace(baseUrl, constants.orsPublicHost)
+        publicUrl = publicUrl.replace(baseUrl, constants.orsPublicHost)
       }
 
       const longUrl = encodeURIComponent(publicUrl)
